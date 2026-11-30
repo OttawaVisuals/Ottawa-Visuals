@@ -1656,51 +1656,97 @@
 },
 "fp": "e63ac672af63"
 },
-"30295": {
+"30297": {
 "event": {
-"cause": "traffic signals not working",
-"created": "2026-11-30 11:16:00",
-"cross_street_1": "Scrivens",
-"cross_street_2": null,
+"cause": "",
+"created": "2026-11-30 12:27:00",
+"cross_street_1": "PINECREST AVE / GREENBANK RD (IC 129)",
+"cross_street_2": "WOODROFFE AVE (IC 127)",
 "direction": null,
-"event_id": "30295",
-"event_type": "INCIDENT",
+"event_id": "30297",
+"event_type": "CONSTRUCTION",
 "full_closure": false,
-"headline": "Carling traffic disruptions at Scrivens due to traffic signals not working.",
-"lanes": "traffic disruptions",
-"lat": 45.356093,
-"lon": -75.802757,
-"planned_end": null,
-"planned_start": null,
-"priority": "MEDIUM",
-"road": "Carling",
+"headline": "Highway 417 Eastbound from PINECREST AVE / GREENBANK RD to WOODROFFE AVE - Daily Construction. 1 Right Lane(s). 2026-12-02 10:00 to 2026-12-04 14:00",
+"lanes": "1 Right Lane(s)",
+"lat": 45.34951,
+"lon": -75.78987,
+"planned_end": "2026-12-04T14:00",
+"planned_start": "2026-12-02T10:00",
+"priority": "UNKNOWN",
+"road": "HWY 417",
 "source": "city",
-"updated": "2026-11-30 11:16:00"
+"updated": "2026-11-30 12:27:00"
 },
-"fp": "ffcbe5b94b6d"
+"fp": "e26bcdd565f8"
 },
-"30296": {
+"30298": {
 "event": {
-"cause": "a collision",
-"created": "2026-11-30 11:22:00",
-"cross_street_1": "Voie Maritime Way",
-"cross_street_2": "Earl Grey",
+"cause": "",
+"created": "2026-11-30 12:27:00",
+"cross_street_1": "MAITLAND AVE (IC 126)",
+"cross_street_2": "WOODROFFE AVE (IC 127)",
 "direction": null,
-"event_id": "30296",
-"event_type": "INCIDENT",
+"event_id": "30298",
+"event_type": "CONSTRUCTION",
 "full_closure": false,
-"headline": " Kanata Ave northbound lane reduction between Maritime Way and Earl Grey due to a collision.",
-"lanes": "lane reduction",
-"lat": 45.312266,
-"lon": -75.908282,
+"headline": "Highway 417 Westbound from MAITLAND AVE to WOODROFFE AVE - Daily Construction. 1 Right Lane(s). 2026-12-02 10:00 to 2026-12-04 14:00",
+"lanes": "1 Right Lane(s)",
+"lat": 45.37042,
+"lon": -75.75457,
+"planned_end": "2026-12-04T14:00",
+"planned_start": "2026-12-02T10:00",
+"priority": "UNKNOWN",
+"road": "HWY 417",
+"source": "city",
+"updated": "2026-11-30 12:27:00"
+},
+"fp": "478bfb6f4c73"
+},
+"30300": {
+"event": {
+"cause": "flooding",
+"created": "2026-11-30 12:46:00",
+"cross_street_1": "YORKS CORNERS",
+"cross_street_2": "GREGOIRE",
+"direction": null,
+"event_id": "30300",
+"event_type": "INCIDENT",
+"full_closure": true,
+"headline": "RAY WILSON closed between YORKS CORNERS and GREGOIRE due to flooding.",
+"lanes": "closed",
+"lat": 45.237376,
+"lon": -75.419884,
 "planned_end": null,
 "planned_start": null,
 "priority": "LOW",
-"road": "Av Kanata Ave",
+"road": "RAY WILSON",
 "source": "city",
-"updated": "2026-11-30 11:22:00"
+"updated": "2026-11-30 12:46:00"
 },
-"fp": "74e0bfb6921a"
+"fp": "187b8f7222d0"
+},
+"30301": {
+"event": {
+"cause": "construction",
+"created": "2026-11-30 12:52:00",
+"cross_street_1": "MAIN",
+"cross_street_2": "ROSEMERE",
+"direction": null,
+"event_id": "30301",
+"event_type": "CONSTRUCTION",
+"full_closure": true,
+"headline": "SPRINGHURST closed between MAIN and ROSEMERE due to construction, until Friday December 11th. Access for local traffic maintained.",
+"lanes": "closed",
+"lat": 45.410361,
+"lon": -75.678747,
+"planned_end": "2026-12-11T17:00",
+"planned_start": "2026-11-30T00:00",
+"priority": "MEDIUM",
+"road": "SPRINGHURST",
+"source": "city",
+"updated": "2026-11-30 12:56:00"
+},
+"fp": "a4d1ea27e577"
 }
 }
 }
