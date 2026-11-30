@@ -1426,29 +1426,6 @@
 },
 "fp": "2c5afde97c73"
 },
-"30263": {
-"event": {
-"cause": "construction",
-"created": "2026-11-27 12:21:00",
-"cross_street_1": "CUMBERLAND",
-"cross_street_2": "DALHOUSIE",
-"direction": null,
-"event_id": "30263",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "CLARENCE westbound closed between CUMBERLAND and DALHOUSIE due to construction, Monday November 30th between 7:00am and 12:00pm.",
-"lanes": "closed",
-"lat": 45.430527,
-"lon": -75.689575,
-"planned_end": "2026-11-30T12:00",
-"planned_start": "2026-11-27T07:00",
-"priority": "MEDIUM",
-"road": "CLARENCE",
-"source": "city",
-"updated": "2026-11-27 12:24:00"
-},
-"fp": "0fd8b4152987"
-},
 "30269": {
 "event": {
 "cause": "",
@@ -1678,6 +1655,52 @@
 "updated": "2026-11-30 10:56:00"
 },
 "fp": "e63ac672af63"
+},
+"30295": {
+"event": {
+"cause": "traffic signals not working",
+"created": "2026-11-30 11:16:00",
+"cross_street_1": "Scrivens",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30295",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Carling traffic disruptions at Scrivens due to traffic signals not working.",
+"lanes": "traffic disruptions",
+"lat": 45.356093,
+"lon": -75.802757,
+"planned_end": null,
+"planned_start": null,
+"priority": "MEDIUM",
+"road": "Carling",
+"source": "city",
+"updated": "2026-11-30 11:16:00"
+},
+"fp": "ffcbe5b94b6d"
+},
+"30296": {
+"event": {
+"cause": "a collision",
+"created": "2026-11-30 11:22:00",
+"cross_street_1": "Voie Maritime Way",
+"cross_street_2": "Earl Grey",
+"direction": null,
+"event_id": "30296",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": " Kanata Ave northbound lane reduction between Maritime Way and Earl Grey due to a collision.",
+"lanes": "lane reduction",
+"lat": 45.312266,
+"lon": -75.908282,
+"planned_end": null,
+"planned_start": null,
+"priority": "LOW",
+"road": "Av Kanata Ave",
+"source": "city",
+"updated": "2026-11-30 11:22:00"
+},
+"fp": "74e0bfb6921a"
 }
 }
 }
