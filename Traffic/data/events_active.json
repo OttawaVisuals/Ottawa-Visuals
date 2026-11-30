@@ -1633,28 +1633,51 @@
 },
 "fp": "c81b0c3961aa"
 },
-"30286": {
+"30288": {
 "event": {
 "cause": "a collision",
-"created": "2026-11-30 07:26:00",
-"cross_street_1": "Jeanne d'Arc",
-"cross_street_2": null,
+"created": "2026-11-30 08:23:00",
+"cross_street_1": "417 E/B on-ramp",
+"cross_street_2": "417 W/B on-ramp",
 "direction": null,
-"event_id": "30286",
+"event_id": "30288",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "St-Joseph lane reductions at Jeanne d'Arc due to a collision.",
-"lanes": "lane reductions",
-"lat": 45.464217,
-"lon": -75.539945,
+"headline": "Carp reduced to 1 lane in each direction between 417 E/B on-ramp and 417 W/B on-ramp due to a collision.",
+"lanes": "reduced to 1 lane in each direction",
+"lat": 45.281165,
+"lon": -75.957149,
 "planned_end": null,
 "planned_start": null,
-"priority": "HIGH",
-"road": "St-Joseph",
+"priority": "MEDIUM",
+"road": "Carp",
 "source": "city",
-"updated": "2026-11-30 07:41:00"
+"updated": "2026-11-30 08:23:00"
 },
-"fp": "bcfaee01e4e5"
+"fp": "8dc21037b75e"
+},
+"30290": {
+"event": {
+"cause": "a disabled vehicle",
+"created": "2026-11-30 09:09:00",
+"cross_street_1": "Prince of Wales",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30290",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Strandherd westbound bus lane closed at Prince of Wales due to a disabled vehicle.",
+"lanes": "bus lane closed",
+"lat": 45.270696,
+"lon": -75.704957,
+"planned_end": null,
+"planned_start": null,
+"priority": "MEDIUM",
+"road": "Strandherd",
+"source": "city",
+"updated": "2026-11-30 09:09:00"
+},
+"fp": "803c0483707c"
 }
 }
 }
