@@ -1610,74 +1610,28 @@
 },
 "fp": "f55fd86c9348"
 },
-"30283": {
+"30291": {
 "event": {
-"cause": "a collision",
-"created": "2026-11-30 06:17:00",
-"cross_street_1": "Flora",
-"cross_street_2": null,
+"cause": "",
+"created": "2026-11-30 09:18:00",
+"cross_street_1": "OTTAWA RD 29 (IC 180)",
+"cross_street_2": "WHITE LAKE RD (IC184)/CR 2 (Antrim Truck Stop)",
 "direction": null,
-"event_id": "30283",
-"event_type": "INCIDENT",
+"event_id": "30291",
+"event_type": "CONSTRUCTION",
 "full_closure": false,
-"headline": "Bronson northbound lane reduction at Flora due to a collision.",
-"lanes": "lane reduction",
-"lat": 45.406628,
-"lon": -75.702946,
-"planned_end": null,
-"planned_start": null,
-"priority": "LOW",
-"road": "Bronson",
+"headline": "Highway 417 Westbound from OTTAWA RD 29 to WHITE LAKE RD (IC184)/CR 2 (Antrim Truck Stop) - Daily Maintenance. 1 Right Lane(s). Right lane closure. (Arnprior). 2026-12-01 08:00 to 2026-12-01 15:00",
+"lanes": "1 Right Lane(s)",
+"lat": 45.41889,
+"lon": -76.32891,
+"planned_end": "2026-12-01T15:00",
+"planned_start": "2026-12-01T08:00",
+"priority": "UNKNOWN",
+"road": "HWY 417",
 "source": "city",
-"updated": "2026-11-30 06:17:00"
+"updated": "2026-11-30 09:18:00"
 },
-"fp": "c81b0c3961aa"
-},
-"30288": {
-"event": {
-"cause": "a collision",
-"created": "2026-11-30 08:23:00",
-"cross_street_1": "417 E/B on-ramp",
-"cross_street_2": "417 W/B on-ramp",
-"direction": null,
-"event_id": "30288",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Carp reduced to 1 lane in each direction between 417 E/B on-ramp and 417 W/B on-ramp due to a collision.",
-"lanes": "reduced to 1 lane in each direction",
-"lat": 45.281165,
-"lon": -75.957149,
-"planned_end": null,
-"planned_start": null,
-"priority": "MEDIUM",
-"road": "Carp",
-"source": "city",
-"updated": "2026-11-30 08:23:00"
-},
-"fp": "8dc21037b75e"
-},
-"30290": {
-"event": {
-"cause": "a disabled vehicle",
-"created": "2026-11-30 09:09:00",
-"cross_street_1": "Prince of Wales",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30290",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Strandherd westbound bus lane closed at Prince of Wales due to a disabled vehicle.",
-"lanes": "bus lane closed",
-"lat": 45.270696,
-"lon": -75.704957,
-"planned_end": null,
-"planned_start": null,
-"priority": "MEDIUM",
-"road": "Strandherd",
-"source": "city",
-"updated": "2026-11-30 09:09:00"
-},
-"fp": "803c0483707c"
+"fp": "c6442e06089d"
 }
 }
 }
