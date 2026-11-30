@@ -46,52 +46,6 @@
 },
 "fp": "0c46eec4839a"
 },
-"26415": {
-"event": {
-"cause": "construction",
-"created": "2026-03-26 18:06:00",
-"cross_street_1": "Cornell",
-"cross_street_2": "McWatters",
-"direction": null,
-"event_id": "26415",
-"event_type": "CONSTRUCTION",
-"full_closure": false,
-"headline": "Baseline lane reductions in both directions between Cornell and McWatters due to construction. Follow the signed detour. From Monday, March 30 to Monday, November 30.",
-"lanes": "lane reductions in both directions",
-"lat": 45.339839,
-"lon": -75.790677,
-"planned_end": "2026-11-30T17:00",
-"planned_start": "2026-03-30T07:00",
-"priority": "MEDIUM",
-"road": "Baseline",
-"source": "city",
-"updated": "2026-09-22 15:24:00"
-},
-"fp": "577c8589aec9"
-},
-"26416": {
-"event": {
-"cause": "construction",
-"created": "2026-03-26 18:57:00",
-"cross_street_1": "Lisa",
-"cross_street_2": "Monterey",
-"direction": null,
-"event_id": "26416",
-"event_type": "CONSTRUCTION",
-"full_closure": false,
-"headline": "Greenbank lane reductions in both directions between Lisa and Monterey due to construction. Follow the signed detour. From Monday, March 30 to Monday, November 30.",
-"lanes": "lane reductions in both directions",
-"lat": 45.343768,
-"lon": -75.788536,
-"planned_end": "2026-11-30T17:00",
-"planned_start": "2026-03-30T07:00",
-"priority": "HIGH",
-"road": "Greenbank",
-"source": "city",
-"updated": "2026-09-04 08:36:00"
-},
-"fp": "407884df8930"
-},
 "26434": {
 "event": {
 "cause": "construction",
@@ -299,29 +253,6 @@
 },
 "fp": "2b84362452b6"
 },
-"27137": {
-"event": {
-"cause": "construction",
-"created": "2026-06-12 09:27:00",
-"cross_street_1": "Trillium Bridge",
-"cross_street_2": null,
-"direction": null,
-"event_id": "27137",
-"event_type": "CONSTRUCTION",
-"full_closure": false,
-"headline": "(NCC) Kichi Z\u012bb\u012b M\u012bkan reduced to 1 lane in each direction at Trillium Bridge due to construction, until November 30th.",
-"lanes": "reduced to 1 lane in each direction",
-"lat": 45.411083,
-"lon": -75.724849,
-"planned_end": "2026-11-30T17:00",
-"planned_start": "2026-06-08T07:00",
-"priority": "MEDIUM",
-"road": "Kichi Z\u012bb\u012b M\u012bkan",
-"source": "city",
-"updated": "2026-09-24 07:33:00"
-},
-"fp": "fd6a52a0d272"
-},
 "27237": {
 "event": {
 "cause": "construction",
@@ -367,29 +298,6 @@
 "updated": "2026-09-04 09:12:00"
 },
 "fp": "a65d531c6179"
-},
-"27950": {
-"event": {
-"cause": "construction",
-"created": "2026-07-24 13:44:00",
-"cross_street_1": null,
-"cross_street_2": null,
-"direction": null,
-"event_id": "27950",
-"event_type": "CONSTRUCTION",
-"full_closure": false,
-"headline": "Kemp Park neighbourhood streets periodic lane reductions due to construction, until november 30th. Flagpersons present.",
-"lanes": "",
-"lat": 45.334897,
-"lon": -75.604426,
-"planned_end": "2026-11-30T17:00",
-"planned_start": "2026-07-20T00:00",
-"priority": "MEDIUM",
-"road": null,
-"source": "city",
-"updated": "2026-08-28 13:32:00"
-},
-"fp": "43ee2a04d735"
 },
 "28171": {
 "event": {
@@ -1150,29 +1058,6 @@
 },
 "fp": "75c525d8725b"
 },
-"30094": {
-"event": {
-"cause": "construction",
-"created": "2026-11-18 12:39:00",
-"cross_street_1": "MARCH",
-"cross_street_2": "SANDHILL",
-"direction": null,
-"event_id": "30094",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "KLONDIKE closed between MARCH and SANDHILL due to construction, from November 27th to 30th. Follow the signed detour. Access for local traffic maintained.",
-"lanes": "closed",
-"lat": 45.355112,
-"lon": -75.932282,
-"planned_end": "2026-11-30T17:00",
-"planned_start": "2026-11-24T07:00",
-"priority": "MEDIUM",
-"road": "KLONDIKE",
-"source": "city",
-"updated": "2026-11-24 06:56:00"
-},
-"fp": "260814bffca5"
-},
 "30118": {
 "event": {
 "cause": "construction",
@@ -1241,29 +1126,6 @@
 "updated": "2026-11-19 13:08:00"
 },
 "fp": "93581ee33b0b"
-},
-"30143": {
-"event": {
-"cause": "construction",
-"created": "2026-11-20 08:14:00",
-"cross_street_1": null,
-"cross_street_2": null,
-"direction": null,
-"event_id": "30143",
-"event_type": "CONSTRUCTION",
-"full_closure": false,
-"headline": "Hunt Club Bus Loop off-peak lane reductions due to construction, from november 23rd to 30th. Flagpersons present.",
-"lanes": "off-peak lane reductions",
-"lat": 45.35039,
-"lon": -75.653022,
-"planned_end": "2026-11-30T17:00",
-"planned_start": "2026-11-20T07:00",
-"priority": "UNKNOWN",
-"road": "Hunt Club Bus Loop",
-"source": "city",
-"updated": "2026-11-20 08:16:00"
-},
-"fp": "3fd84979c1b7"
 },
 "30145": {
 "event": {
@@ -1748,28 +1610,74 @@
 },
 "fp": "a4d1ea27e577"
 },
-"30306": {
+"30307": {
 "event": {
-"cause": "a structural fire",
-"created": "2026-11-30 16:14:00",
-"cross_street_1": "Meadowlands",
-"cross_street_2": "Dynes",
+"cause": "a collision",
+"created": "2026-11-30 17:02:00",
+"cross_street_1": "Barran",
+"cross_street_2": null,
 "direction": null,
-"event_id": "30306",
+"event_id": "30307",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "Prince of Wales northbound reduced to 1 lane between Meadowlands and Dynes due to a structural fire. Firefighters are directing traffic.",
-"lanes": "reduced to 1 lane",
-"lat": 45.370037,
-"lon": -75.702666,
+"headline": "Fallowfield westbound lane reduction at Barran due to a collision. Police are directing traffic.",
+"lanes": "lane reduction",
+"lat": 45.283652,
+"lon": -75.767606,
 "planned_end": null,
 "planned_start": null,
 "priority": "MEDIUM",
-"road": "Prince of Wales",
+"road": "Fallowfield",
 "source": "city",
-"updated": "2026-11-30 16:14:00"
+"updated": "2026-11-30 17:02:00"
 },
-"fp": "1695445ef17d"
+"fp": "2db886950d5e"
+},
+"30309": {
+"event": {
+"cause": "a collision",
+"created": "2026-11-30 17:41:00",
+"cross_street_1": "174 EB off-ramp",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30309",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Blair and 174 EB off-ramp traffic disruptions due to a collision.",
+"lanes": "traffic disruptions",
+"lat": 45.433341,
+"lon": -75.607382,
+"planned_end": null,
+"planned_start": null,
+"priority": "MEDIUM",
+"road": "Blair",
+"source": "city",
+"updated": "2026-11-30 17:41:00"
+},
+"fp": "1d059ee09bae"
+},
+"30310": {
+"event": {
+"cause": "a collision",
+"created": "2026-11-30 17:44:00",
+"cross_street_1": "Stonehenge",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30310",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Innes eastbound reduced to 2 lanes at Stonehenge due to a collision. Police are directing traffic.",
+"lanes": "reduced to 2 lanes",
+"lat": 45.417396,
+"lon": -75.600306,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "Innes",
+"source": "city",
+"updated": "2026-11-30 17:44:00"
+},
+"fp": "7aeebcac8465"
 }
 }
 }
