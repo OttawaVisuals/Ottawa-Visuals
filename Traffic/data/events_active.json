@@ -1540,6 +1540,52 @@
 "updated": "2026-12-01 00:24:00"
 },
 "fp": "a1f5459f4958"
+},
+"30312": {
+"event": {
+"cause": "",
+"created": "2026-12-01 06:03:00",
+"cross_street_1": "NICHOLAS ST (IC 118)/MANN AVE",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30312",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Highway 417 Eastbound at NICHOLAS ST /MANN AVE - Collision. 3 right lanes and right shoulder closed. ",
+"lanes": "3 right lanes and right shoulder closed",
+"lat": 45.41619,
+"lon": -75.674,
+"planned_end": null,
+"planned_start": null,
+"priority": "UNKNOWN",
+"road": "HWY 417",
+"source": "city",
+"updated": "2026-12-01 06:15:00"
+},
+"fp": "916abc008bf6"
+},
+"30313": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-01 06:20:00",
+"cross_street_1": "Nicholas",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30313",
+"event_type": "INCIDENT",
+"full_closure": true,
+"headline": "417 westbound closed at Nicholas due to a collision. Avoid area and use other routes.",
+"lanes": "closed",
+"lat": 45.421598,
+"lon": -75.626957,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "417",
+"source": "city",
+"updated": "2026-12-01 06:20:00"
+},
+"fp": "730f7c21fe75"
 }
 }
 }
