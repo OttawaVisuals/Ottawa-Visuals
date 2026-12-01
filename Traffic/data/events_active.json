@@ -184,29 +184,6 @@
 },
 "fp": "976f23c02925"
 },
-"26684": {
-"event": {
-"cause": "construction",
-"created": "2026-05-01 21:43:00",
-"cross_street_1": "Carling",
-"cross_street_2": "General",
-"direction": null,
-"event_id": "26684",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "Anna - closed between Carling and General due to construction. Access for local traffic maintained. Until 5  p.m. December 1.",
-"lanes": "closed",
-"lat": 45.384568,
-"lon": -75.726521,
-"planned_end": "2026-12-01T17:00",
-"planned_start": "2026-05-04T06:00",
-"priority": "LOW",
-"road": "Anna",
-"source": "city",
-"updated": "2026-09-04 09:39:00"
-},
-"fp": "a2bb572eac8a"
-},
 "26792": {
 "event": {
 "cause": "construction",
@@ -1357,29 +1334,6 @@
 },
 "fp": "2e1ddb3e930c"
 },
-"30278": {
-"event": {
-"cause": "",
-"created": "2026-11-28 16:57:00",
-"cross_street_1": "ROGER STEVENS DR (IC 49)/CR 6",
-"cross_street_2": "L & G RD 20 / OXFORD STATION RD (IC 24)",
-"direction": null,
-"event_id": "30278",
-"event_type": "CONSTRUCTION",
-"full_closure": false,
-"headline": "Highway 416 Southbound from ROGER STEVENS DR /CR 6 to L & G RD 20 / OXFORD STATION RD - Daily Construction. 1 Right Lane(s). S/Ottawa. 2026-12-01 07:00 to 2026-12-04 18:00",
-"lanes": "1 Right Lane(s)",
-"lat": 45.14599,
-"lon": -75.6806,
-"planned_end": "2026-12-04T18:00",
-"planned_start": "2026-12-01T07:00",
-"priority": "UNKNOWN",
-"road": "HWY 416",
-"source": "city",
-"updated": "2026-11-28 16:57:00"
-},
-"fp": "f55fd86c9348"
-},
 "30293": {
 "event": {
 "cause": "construction",
@@ -1541,28 +1495,51 @@
 },
 "fp": "a1f5459f4958"
 },
-"30333": {
+"30334": {
 "event": {
-"cause": "a disabled vehicle",
-"created": "2026-12-01 15:58:00",
-"cross_street_1": "Roydon",
+"cause": "",
+"created": "2026-12-01 16:18:00",
+"cross_street_1": "ROGER STEVENS DR (IC 49)/CR 6",
+"cross_street_2": "L & G RD 20 / OXFORD STATION RD (IC 24)",
+"direction": null,
+"event_id": "30334",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "Highway 416 Southbound from ROGER STEVENS DR /CR 6 to L & G RD 20 / OXFORD STATION RD - Daily Construction. 1 Right Lane(s). S/Ottawa. 2026-12-02 18:00 to 2026-12-03 23:59",
+"lanes": "1 Right Lane(s)",
+"lat": 45.14599,
+"lon": -75.6806,
+"planned_end": "2026-12-03T23:59",
+"planned_start": "2026-12-02T18:00",
+"priority": "UNKNOWN",
+"road": "HWY 416",
+"source": "city",
+"updated": "2026-12-01 16:18:00"
+},
+"fp": "0191a88ac700"
+},
+"30335": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-01 16:57:00",
+"cross_street_1": "Bayswater",
 "cross_street_2": null,
 "direction": null,
-"event_id": "30333",
+"event_id": "30335",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "Hunt Club westbound lane reduction at Roydon due to a disabled vehicle. Duration is unknown.",
-"lanes": "lane reduction",
-"lat": 45.33605,
-"lon": -75.720924,
+"headline": "Somerset westbound right-turn lane closed at Bayswater due to a collision. Duration is unknown.",
+"lanes": "right-turn lane closed",
+"lat": 45.406502,
+"lon": -75.720558,
 "planned_end": null,
 "planned_start": null,
 "priority": "HIGH",
-"road": "Hunt Club",
+"road": "Somerset",
 "source": "city",
-"updated": "2026-12-01 15:58:00"
+"updated": "2026-12-01 16:57:00"
 },
-"fp": "e74ff5020880"
+"fp": "bf374dabb450"
 }
 }
 }
