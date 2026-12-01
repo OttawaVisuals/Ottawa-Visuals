@@ -1610,52 +1610,6 @@
 },
 "fp": "7b5f4299659a"
 },
-"30315": {
-"event": {
-"cause": "",
-"created": "2026-12-01 06:36:00",
-"cross_street_1": "NICHOLAS ST (IC 118)/MANN AVE",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30315",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Highway 417 Westbound at NICHOLAS ST /MANN AVE - Collision. All lanes closed. ",
-"lanes": "All lanes closed",
-"lat": 45.41639,
-"lon": -75.6738,
-"planned_end": null,
-"planned_start": null,
-"priority": "UNKNOWN",
-"road": "HWY 417",
-"source": "city",
-"updated": "2026-12-01 06:36:00"
-},
-"fp": "1f9c9d0c9ffd"
-},
-"30316": {
-"event": {
-"cause": "a collision",
-"created": "2026-12-01 06:48:00",
-"cross_street_1": "Star Top",
-"cross_street_2": "Bantree",
-"direction": null,
-"event_id": "30316",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Innes westbound reduced to 1 lane between Star Top and Bantree due to a collision.",
-"lanes": "reduced to 1 lane",
-"lat": 45.411701,
-"lon": -75.61607,
-"planned_end": null,
-"planned_start": null,
-"priority": "HIGH",
-"road": "Innes",
-"source": "city",
-"updated": "2026-12-01 06:48:00"
-},
-"fp": "6f7a6127aaaa"
-},
 "30317": {
 "event": {
 "cause": "traffic signals not working",
@@ -1679,52 +1633,6 @@
 },
 "fp": "15d434abc5df"
 },
-"30318": {
-"event": {
-"cause": "",
-"created": "2026-12-01 06:57:00",
-"cross_street_1": "NICHOLAS ST (IC 118)/MANN AVE",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30318",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Highway 417 Eastbound at NICHOLAS ST /MANN AVE - Collision. left shoulder and 2 left lanes closed. ",
-"lanes": "left shoulder and 2 left lanes closed",
-"lat": 45.41619,
-"lon": -75.674,
-"planned_end": null,
-"planned_start": null,
-"priority": "UNKNOWN",
-"road": "HWY 417",
-"source": "city",
-"updated": "2026-12-01 06:57:00"
-},
-"fp": "1790f4900b44"
-},
-"30319": {
-"event": {
-"cause": "a disabled vehicle",
-"created": "2026-12-01 07:11:00",
-"cross_street_1": "Smyth/Lancaster",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30319",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "St-Laurent northbound lane reduction at Smyth/Lancaster due to a disabled vehicle.",
-"lanes": "lane reduction",
-"lat": 45.401312,
-"lon": -75.624059,
-"planned_end": null,
-"planned_start": null,
-"priority": "LOW",
-"road": "St-Laurent",
-"source": "city",
-"updated": "2026-12-01 07:14:00"
-},
-"fp": "60355443995f"
-},
 "30320": {
 "event": {
 "cause": "a collision",
@@ -1747,6 +1655,75 @@
 "updated": "2026-12-01 07:24:00"
 },
 "fp": "c395801e2560"
+},
+"30321": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-01 07:53:00",
+"cross_street_1": "Vanier",
+"cross_street_2": "Nicholas",
+"direction": null,
+"event_id": "30321",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "417 westbound traffic heavy & slow between Vanier and Nicholas due to a collision. Avoid area and use other routes.",
+"lanes": "traffic heavy & slow",
+"lat": 45.42848,
+"lon": -75.663271,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "417",
+"source": "city",
+"updated": "2026-12-01 07:53:00"
+},
+"fp": "b14ef83b4bb5"
+},
+"30322": {
+"event": {
+"cause": "a fallen pole",
+"created": "2026-12-01 08:07:00",
+"cross_street_1": "Campeau",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30322",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Kanata lane reductions in both directions at Campeau due to a fallen pole.",
+"lanes": "lane reductions in both directions",
+"lat": 45.313099,
+"lon": -75.915955,
+"planned_end": null,
+"planned_start": null,
+"priority": "MEDIUM",
+"road": "Kanata",
+"source": "city",
+"updated": "2026-12-01 08:07:00"
+},
+"fp": "889995376215"
+},
+"30323": {
+"event": {
+"cause": "",
+"created": "2026-12-01 08:15:00",
+"cross_street_1": "NICHOLAS ST (IC 118)/MANN AVE",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30323",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Highway 417 Eastbound at NICHOLAS ST /MANN AVE - Collision. left shoulder and 2 left lanes closed. ",
+"lanes": "left shoulder and 2 left lanes closed",
+"lat": 45.41619,
+"lon": -75.674,
+"planned_end": null,
+"planned_start": null,
+"priority": "UNKNOWN",
+"road": "HWY 417",
+"source": "city",
+"updated": "2026-12-01 08:15:00"
+},
+"fp": "b8e89a062b71"
 }
 }
 }
