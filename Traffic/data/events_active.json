@@ -1564,6 +1564,29 @@
 },
 "fp": "a4d1ea27e577"
 },
+"30303": {
+"event": {
+"cause": "a special event",
+"created": "2026-11-30 13:17:00",
+"cross_street_1": "BY WARD MARKET",
+"cross_street_2": "DALHOUSIE",
+"direction": null,
+"event_id": "30303",
+"event_type": "SPECIAL_EVENT",
+"full_closure": true,
+"headline": "GEORGE closed between BY WARD MARKET and DALHOUSIE; William closed between George and York due to a special event, Thursday December 3rd from 2:00pm to 6:00pm.",
+"lanes": "closed",
+"lat": 45.42698,
+"lon": -75.692107,
+"planned_end": "2026-12-03T18:00",
+"planned_start": "2026-12-01T14:00",
+"priority": "MEDIUM",
+"road": "GEORGE",
+"source": "city",
+"updated": "2026-12-01 13:56:00"
+},
+"fp": "d4a7aa4e23b1"
+},
 "30311": {
 "event": {
 "cause": "",
@@ -1586,29 +1609,6 @@
 "updated": "2026-12-01 00:24:00"
 },
 "fp": "a1f5459f4958"
-},
-"30329": {
-"event": {
-"cause": "a collision",
-"created": "2026-12-01 12:11:00",
-"cross_street_1": "Iris",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30329",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Woodroffe northbound reduced to 1 lane at Iris due to a collision. Duration is unknown.",
-"lanes": "reduced to 1 lane",
-"lat": 45.357792,
-"lon": -75.766374,
-"planned_end": null,
-"planned_start": null,
-"priority": "HIGH",
-"road": "Woodroffe",
-"source": "city",
-"updated": "2026-12-01 12:11:00"
-},
-"fp": "8ae70e0299d3"
 }
 }
 }
