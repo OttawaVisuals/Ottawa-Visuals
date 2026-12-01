@@ -1385,23 +1385,23 @@
 "cause": "construction",
 "created": "2026-11-30 10:55:00",
 "cross_street_1": "Place d'Orl\u00e9ans",
-"cross_street_2": null,
+"cross_street_2": "Montreal",
 "direction": null,
 "event_id": "30293",
 "event_type": "CONSTRUCTION",
 "full_closure": false,
-"headline": "(LRT) 174 westbound reduced to 1 lane at Place d'Orl\u00e9ans due to construction, December 1st and 2nd between 10:00am and 3:00pm.",
+"headline": "(LRT) 174 westbound reduced to 1 lane at between Place d'Orl\u00e9ans and Montreal, December 1st and 2nd between 10:00am and 3:00pm.\n",
 "lanes": "reduced to 1 lane",
-"lat": 45.483294,
-"lon": -75.509604,
+"lat": 45.479929,
+"lon": -75.518348,
 "planned_end": "2026-12-02T15:00",
 "planned_start": "2026-11-30T10:00",
-"priority": "MEDIUM",
+"priority": "HIGH",
 "road": "174",
 "source": "city",
-"updated": "2026-11-30 10:56:00"
+"updated": "2026-12-01 15:41:00"
 },
-"fp": "e63ac672af63"
+"fp": "17910a79fc89"
 },
 "30294": {
 "event": {
@@ -1540,6 +1540,29 @@
 "updated": "2026-12-01 00:24:00"
 },
 "fp": "a1f5459f4958"
+},
+"30333": {
+"event": {
+"cause": "a disabled vehicle",
+"created": "2026-12-01 15:58:00",
+"cross_street_1": "Roydon",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30333",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Hunt Club westbound lane reduction at Roydon due to a disabled vehicle. Duration is unknown.",
+"lanes": "lane reduction",
+"lat": 45.33605,
+"lon": -75.720924,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "Hunt Club",
+"source": "city",
+"updated": "2026-12-01 15:58:00"
+},
+"fp": "e74ff5020880"
 }
 }
 }
