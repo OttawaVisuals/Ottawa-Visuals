@@ -1472,6 +1472,29 @@
 },
 "fp": "2db5edfb46e1"
 },
+"30342": {
+"event": {
+"cause": "a parade",
+"created": "2026-12-02 10:28:00",
+"cross_street_1": "Taggart st",
+"cross_street_2": "Osgood Market square mall",
+"direction": null,
+"event_id": "30342",
+"event_type": "SPECIAL_EVENT",
+"full_closure": true,
+"headline": "Osgoode Main closed between Taggart st and Osgood Market square mall due to a parade, Friday December 4th from 6:00pm to 9:00pm.",
+"lanes": "closed",
+"lat": 45.139627,
+"lon": -75.617608,
+"planned_end": "2026-12-04T21:00",
+"planned_start": "2026-12-02T18:00",
+"priority": "MEDIUM",
+"road": "Osgoode Main",
+"source": "city",
+"updated": "2026-12-02 17:56:00"
+},
+"fp": "fb4a4b824cdc"
+},
 "30349": {
 "event": {
 "cause": "",
@@ -1517,29 +1540,6 @@
 "updated": "2026-12-02 15:32:00"
 },
 "fp": "da45b731e631"
-},
-"30355": {
-"event": {
-"cause": "a collision",
-"created": "2026-12-02 16:04:00",
-"cross_street_1": "Claymor",
-"cross_street_2": "Debora",
-"direction": null,
-"event_id": "30355",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Meadowlands westbound reduced to 1 lane between Claymor and Debora due to a collision. Police are directing traffic. Duration is unknown.",
-"lanes": "reduced to 1 lane",
-"lat": 45.366346,
-"lon": -75.705578,
-"planned_end": null,
-"planned_start": null,
-"priority": "HIGH",
-"road": "Meadowlands",
-"source": "city",
-"updated": "2026-12-02 16:04:00"
-},
-"fp": "6ae04ac634c5"
 }
 }
 }
