@@ -897,29 +897,6 @@
 },
 "fp": "3c05306bcfee"
 },
-"29943": {
-"event": {
-"cause": "construction",
-"created": "2026-11-09 13:26:00",
-"cross_street_1": "FRIEL",
-"cross_street_2": "CHAPEL",
-"direction": null,
-"event_id": "29943",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "WILBROD closed between FRIEL and CHAPEL due to construction, from November 18th to December 2nd. Follow the signed detour. Access for local traffic maintained.",
-"lanes": "closed",
-"lat": 45.427651,
-"lon": -75.680449,
-"planned_end": "2026-12-02T17:00",
-"planned_start": "2026-11-15T07:00",
-"priority": "MEDIUM",
-"road": "WILBROD",
-"source": "city",
-"updated": "2026-11-15 06:56:00"
-},
-"fp": "4621e43be6eb"
-},
 "30031": {
 "event": {
 "cause": "construction",
@@ -1518,29 +1495,6 @@
 },
 "fp": "a08469ecc0cf"
 },
-"30353": {
-"event": {
-"cause": "traffic signals not working",
-"created": "2026-12-02 15:27:00",
-"cross_street_1": "Jeanne d'Arc",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30353",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Orleans traffic disruptions at Jeanne d'Arc due to traffic signals not working. Duration is unknown.",
-"lanes": "traffic disruptions",
-"lat": 45.46202,
-"lon": -75.526354,
-"planned_end": null,
-"planned_start": null,
-"priority": "HIGH",
-"road": "Orleans",
-"source": "city",
-"updated": "2026-12-02 15:27:00"
-},
-"fp": "cb4bbe3a7a49"
-},
 "30354": {
 "event": {
 "cause": "construction",
@@ -1563,6 +1517,29 @@
 "updated": "2026-12-02 15:32:00"
 },
 "fp": "da45b731e631"
+},
+"30355": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-02 16:04:00",
+"cross_street_1": "Claymor",
+"cross_street_2": "Debora",
+"direction": null,
+"event_id": "30355",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Meadowlands westbound reduced to 1 lane between Claymor and Debora due to a collision. Police are directing traffic. Duration is unknown.",
+"lanes": "reduced to 1 lane",
+"lat": 45.366346,
+"lon": -75.705578,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "Meadowlands",
+"source": "city",
+"updated": "2026-12-02 16:04:00"
+},
+"fp": "6ae04ac634c5"
 }
 }
 }
