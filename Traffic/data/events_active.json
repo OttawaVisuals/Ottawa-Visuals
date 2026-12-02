@@ -1518,28 +1518,51 @@
 },
 "fp": "a08469ecc0cf"
 },
-"30351": {
+"30353": {
 "event": {
-"cause": "a collision",
-"created": "2026-12-02 13:57:00",
-"cross_street_1": "Cedarview",
+"cause": "traffic signals not working",
+"created": "2026-12-02 15:27:00",
+"cross_street_1": "Jeanne d'Arc",
 "cross_street_2": null,
 "direction": null,
-"event_id": "30351",
+"event_id": "30353",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "Hunt Club reduced to 1 lane in each direction at Cedarview due to a collision. Police are directing traffic. Duration is unknown.",
-"lanes": "reduced to 1 lane in each direction",
-"lat": 45.315582,
-"lon": -75.795229,
+"headline": "Orleans traffic disruptions at Jeanne d'Arc due to traffic signals not working. Duration is unknown.",
+"lanes": "traffic disruptions",
+"lat": 45.46202,
+"lon": -75.526354,
 "planned_end": null,
 "planned_start": null,
 "priority": "HIGH",
-"road": "Hunt Club",
+"road": "Orleans",
 "source": "city",
-"updated": "2026-12-02 13:57:00"
+"updated": "2026-12-02 15:27:00"
 },
-"fp": "bc1574a079ab"
+"fp": "cb4bbe3a7a49"
+},
+"30354": {
+"event": {
+"cause": "construction",
+"created": "2026-12-02 15:30:00",
+"cross_street_1": "Place d'Orl\u00e9ans",
+"cross_street_2": "Montreal",
+"direction": null,
+"event_id": "30354",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "(LRT) 174 westbound reduced to 1 lane at between Place d'Orl\u00e9ans and Montreal, December 3rd between 10:00am and 3:00pm.\n",
+"lanes": "reduced to 1 lane",
+"lat": 45.479929,
+"lon": -75.518348,
+"planned_end": "2026-12-03T15:00",
+"planned_start": "2026-12-02T10:00",
+"priority": "HIGH",
+"road": "174",
+"source": "city",
+"updated": "2026-12-02 15:32:00"
+},
+"fp": "da45b731e631"
 }
 }
 }
