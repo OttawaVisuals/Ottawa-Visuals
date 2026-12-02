@@ -1540,6 +1540,52 @@
 "updated": "2026-12-01 16:18:00"
 },
 "fp": "0191a88ac700"
+},
+"30341": {
+"event": {
+"cause": "",
+"created": "2026-12-02 10:18:00",
+"cross_street_1": "LYON ST (IC 120B)",
+"cross_street_2": "BRONSON AVE (IC 121A)",
+"direction": null,
+"event_id": "30341",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "Highway 417 Westbound from LYON ST to BRONSON AVE - Continuous Maintenance. 1 Right Lane(s). 2026-12-03 23:00 to 2026-12-04 05:00",
+"lanes": "1 Right Lane(s)",
+"lat": 45.40719,
+"lon": -75.69528,
+"planned_end": "2026-12-04T05:00",
+"planned_start": "2026-12-03T23:00",
+"priority": "UNKNOWN",
+"road": "HWY 417",
+"source": "city",
+"updated": "2026-12-02 10:18:00"
+},
+"fp": "2db5edfb46e1"
+},
+"30343": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-02 10:37:00",
+"cross_street_1": "Av Second Ave",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30343",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Bronson southbound reduced to 1 lane at Second Ave due to a collision.",
+"lanes": "reduced to 1 lane",
+"lat": 45.399611,
+"lon": -75.698892,
+"planned_end": null,
+"planned_start": null,
+"priority": "MEDIUM",
+"road": "Bronson",
+"source": "city",
+"updated": "2026-12-02 10:58:00"
+},
+"fp": "e7d49aa47b29"
 }
 }
 }
