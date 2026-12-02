@@ -1518,29 +1518,6 @@
 },
 "fp": "a1f5459f4958"
 },
-"30334": {
-"event": {
-"cause": "",
-"created": "2026-12-01 16:18:00",
-"cross_street_1": "ROGER STEVENS DR (IC 49)/CR 6",
-"cross_street_2": "L & G RD 20 / OXFORD STATION RD (IC 24)",
-"direction": null,
-"event_id": "30334",
-"event_type": "CONSTRUCTION",
-"full_closure": false,
-"headline": "Highway 416 Southbound from ROGER STEVENS DR /CR 6 to L & G RD 20 / OXFORD STATION RD - Daily Construction. 1 Right Lane(s). S/Ottawa. 2026-12-02 18:00 to 2026-12-03 23:59",
-"lanes": "1 Right Lane(s)",
-"lat": 45.14599,
-"lon": -75.6806,
-"planned_end": "2026-12-03T23:59",
-"planned_start": "2026-12-02T18:00",
-"priority": "UNKNOWN",
-"road": "HWY 416",
-"source": "city",
-"updated": "2026-12-01 16:18:00"
-},
-"fp": "0191a88ac700"
-},
 "30341": {
 "event": {
 "cause": "",
@@ -1564,51 +1541,51 @@
 },
 "fp": "2db5edfb46e1"
 },
-"30345": {
+"30349": {
 "event": {
-"cause": "construction",
-"created": "2026-12-02 11:30:00",
-"cross_street_1": "Maitland",
-"cross_street_2": "Woodroffe",
+"cause": "",
+"created": "2026-12-02 13:27:00",
+"cross_street_1": "ROGER STEVENS DR (IC 49)/CR 6",
+"cross_street_2": "L & G RD 44 (IC 28)",
 "direction": null,
-"event_id": "30345",
+"event_id": "30349",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "Highway 416 Southbound from ROGER STEVENS DR /CR 6 to L & G RD 44 - Daily Construction. 1 Right Lane(s). S/Ottawa. 2026-12-02 18:00 to 2026-12-03 23:59",
+"lanes": "1 Right Lane(s)",
+"lat": 45.14599,
+"lon": -75.6806,
+"planned_end": "2026-12-03T23:59",
+"planned_start": "2026-12-02T18:00",
+"priority": "UNKNOWN",
+"road": "HWY 416",
+"source": "city",
+"updated": "2026-12-02 13:27:00"
+},
+"fp": "a08469ecc0cf"
+},
+"30351": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-02 13:57:00",
+"cross_street_1": "Cedarview",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30351",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "417 westbound reduced to 2 lanes between Maitland and Woodroffe due to construction. Expect delays.",
-"lanes": "reduced to 2 lanes",
-"lat": 45.389873,
-"lon": -75.734193,
+"headline": "Hunt Club reduced to 1 lane in each direction at Cedarview due to a collision. Police are directing traffic. Duration is unknown.",
+"lanes": "reduced to 1 lane in each direction",
+"lat": 45.315582,
+"lon": -75.795229,
 "planned_end": null,
 "planned_start": null,
 "priority": "HIGH",
-"road": "417",
+"road": "Hunt Club",
 "source": "city",
-"updated": "2026-12-02 11:42:00"
+"updated": "2026-12-02 13:57:00"
 },
-"fp": "40f93329bd90"
-},
-"30346": {
-"event": {
-"cause": "a collision",
-"created": "2026-12-02 11:35:00",
-"cross_street_1": "Crestway",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30346",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Strandherd eastbound reduced to 1 lane at Crestway due to a collision.",
-"lanes": "reduced to 1 lane",
-"lat": 45.276508,
-"lon": -75.715596,
-"planned_end": null,
-"planned_start": null,
-"priority": "MEDIUM",
-"road": "Strandherd",
-"source": "city",
-"updated": "2026-12-02 11:35:00"
-},
-"fp": "f4e90d6bd971"
+"fp": "bc1574a079ab"
 }
 }
 }
