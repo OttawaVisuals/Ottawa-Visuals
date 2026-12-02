@@ -1564,28 +1564,74 @@
 },
 "fp": "2db5edfb46e1"
 },
-"30343": {
+"30345": {
 "event": {
-"cause": "a collision",
-"created": "2026-12-02 10:37:00",
-"cross_street_1": "Av Second Ave",
-"cross_street_2": null,
+"cause": "construction",
+"created": "2026-12-02 11:30:00",
+"cross_street_1": "Maitland",
+"cross_street_2": "Woodroffe",
 "direction": null,
-"event_id": "30343",
+"event_id": "30345",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "Bronson southbound reduced to 1 lane at Second Ave due to a collision.",
+"headline": "417 westbound reduced to 2 lanes between Maitland and Woodroffe due to construction. Expect delays.",
+"lanes": "reduced to 2 lanes",
+"lat": 45.389873,
+"lon": -75.734193,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "417",
+"source": "city",
+"updated": "2026-12-02 11:42:00"
+},
+"fp": "40f93329bd90"
+},
+"30346": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-02 11:35:00",
+"cross_street_1": "Crestway",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30346",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Strandherd eastbound reduced to 1 lane at Crestway due to a collision.",
 "lanes": "reduced to 1 lane",
-"lat": 45.399611,
-"lon": -75.698892,
+"lat": 45.276508,
+"lon": -75.715596,
 "planned_end": null,
 "planned_start": null,
 "priority": "MEDIUM",
-"road": "Bronson",
+"road": "Strandherd",
 "source": "city",
-"updated": "2026-12-02 10:58:00"
+"updated": "2026-12-02 11:35:00"
 },
-"fp": "e7d49aa47b29"
+"fp": "f4e90d6bd971"
+},
+"30347": {
+"event": {
+"cause": "construction",
+"created": "2026-12-02 11:41:00",
+"cross_street_1": "Greenbank/Pinecrest",
+"cross_street_2": "Woodroffe",
+"direction": null,
+"event_id": "30347",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "417 eastbound reduced to 2 lanes between Greenbank/Pinecrest and Woodroffe due to construction. Expect delays.",
+"lanes": "reduced to 2 lanes",
+"lat": 45.344409,
+"lon": -75.81144,
+"planned_end": null,
+"planned_start": null,
+"priority": "UNKNOWN",
+"road": "417",
+"source": "city",
+"updated": "2026-12-02 11:41:00"
+},
+"fp": "5b736d1afb60"
 }
 }
 }
