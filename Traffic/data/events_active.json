@@ -1633,28 +1633,74 @@
 },
 "fp": "52edd2efec25"
 },
-"30374": {
+"30375": {
 "event": {
-"cause": "a collision",
-"created": "2026-12-04 07:30:00",
-"cross_street_1": "Gatineau",
-"cross_street_2": "Ottawa",
+"cause": "traffic signals not working",
+"created": "2026-12-04 07:53:00",
+"cross_street_1": "Longfields",
+"cross_street_2": null,
 "direction": null,
-"event_id": "30374",
+"event_id": "30375",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "Champlain Bridge southbound lane reduction between Gatineau and Ottawa due to a collision.",
-"lanes": "lane reduction",
-"lat": 45.404951,
-"lon": -75.754973,
+"headline": "Strandherd traffic disruptions at Longfields due to traffic signals not working.",
+"lanes": "traffic disruptions",
+"lat": 45.274021,
+"lon": -75.738532,
 "planned_end": null,
 "planned_start": null,
 "priority": "MEDIUM",
-"road": "Pont Champlain Bridge",
+"road": "Strandherd",
 "source": "city",
-"updated": "2026-12-04 07:39:00"
+"updated": "2026-12-04 07:53:00"
 },
-"fp": "add4e95461a4"
+"fp": "d53aeeb2af92"
+},
+"30376": {
+"event": {
+"cause": "traffic signals not working",
+"created": "2026-12-04 08:07:00",
+"cross_street_1": "Borrioskane/Tartan",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30376",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Strandherd traffic disruptions at Borrioskane/Tartan due to traffic signals not working.",
+"lanes": "traffic disruptions",
+"lat": 45.259525,
+"lon": -75.767433,
+"planned_end": null,
+"planned_start": null,
+"priority": "MEDIUM",
+"road": "Strandherd",
+"source": "city",
+"updated": "2026-12-04 08:07:00"
+},
+"fp": "af06ccd72bd4"
+},
+"30377": {
+"event": {
+"cause": "a disabled vehicle",
+"created": "2026-12-04 08:21:00",
+"cross_street_1": "Industrial",
+"cross_street_2": "Hospital Link",
+"direction": null,
+"event_id": "30377",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Riverside southbound lane reduction between Industrial and Hospital Link due to a disabled vehicle.",
+"lanes": "lane reduction",
+"lat": 45.411209,
+"lon": -75.659292,
+"planned_end": null,
+"planned_start": null,
+"priority": "LOW",
+"road": "Riverside",
+"source": "city",
+"updated": "2026-12-04 08:21:00"
+},
+"fp": "ff49422b6e02"
 }
 }
 }
