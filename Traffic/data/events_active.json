@@ -1,5 +1,28 @@
 {
 "city": {
+"14223": {
+"event": {
+"cause": "",
+"created": "2023-07-06 20:27:00",
+"cross_street_1": "BRONSON AVE (IC 121A)",
+"cross_street_2": null,
+"direction": null,
+"event_id": "14223",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Highway 417 Westbound at BRONSON AVE - Collision. 1 right lane and right shoulder closed. ",
+"lanes": "1 right lane and right shoulder closed",
+"lat": 45.40489,
+"lon": -75.70192,
+"planned_end": null,
+"planned_start": null,
+"priority": "UNKNOWN",
+"road": "HWY 417",
+"source": "city",
+"updated": "2026-12-05 16:03:00"
+},
+"fp": "295890d20642"
+},
 "16286": {
 "event": {
 "cause": "",
@@ -713,29 +736,6 @@
 },
 "fp": "5bed5c7c36aa"
 },
-"29910": {
-"event": {
-"cause": "construction",
-"created": "2026-11-06 11:30:00",
-"cross_street_1": "DALHOUSIE",
-"cross_street_2": "CUMBERLAND",
-"direction": null,
-"event_id": "29910",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "GEORGE closed between DALHOUSIE and CUMBERLAND due to construction, December 4th and 5th. Follow the signed detour. Access for local traffic maintained. ",
-"lanes": "closed",
-"lat": 45.427904,
-"lon": -75.690316,
-"planned_end": "2026-12-05T17:00",
-"planned_start": "2026-12-01T07:00",
-"priority": "HIGH",
-"road": "GEORGE",
-"source": "city",
-"updated": "2026-12-01 06:56:00"
-},
-"fp": "2ad498f370bf"
-},
 "29941": {
 "event": {
 "cause": "construction",
@@ -1310,6 +1310,29 @@
 "updated": "2026-12-04 19:56:00"
 },
 "fp": "4a0f93309c16"
+},
+"30389": {
+"event": {
+"cause": "",
+"created": "2026-12-05 16:03:00",
+"cross_street_1": "BRONSON AVE (IC 121A)",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30389",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Highway 417 Westbound RAMP at BRONSON AVE - Collision. All lanes closed. ",
+"lanes": "All lanes closed",
+"lat": 45.405969,
+"lon": -75.699495,
+"planned_end": null,
+"planned_start": null,
+"priority": "UNKNOWN",
+"road": "HWY 417",
+"source": "city",
+"updated": "2026-12-05 16:03:00"
+},
+"fp": "158809ffd2e5"
 }
 }
 }
