@@ -1,28 +1,5 @@
 {
 "city": {
-"14223": {
-"event": {
-"cause": "",
-"created": "2023-07-06 20:27:00",
-"cross_street_1": "BRONSON AVE (IC 121A)",
-"cross_street_2": null,
-"direction": null,
-"event_id": "14223",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Highway 417 Westbound at BRONSON AVE - Collision. 1 right lane and right shoulder closed. ",
-"lanes": "1 right lane and right shoulder closed",
-"lat": 45.40489,
-"lon": -75.70192,
-"planned_end": null,
-"planned_start": null,
-"priority": "UNKNOWN",
-"road": "HWY 417",
-"source": "city",
-"updated": "2026-12-05 16:03:00"
-},
-"fp": "295890d20642"
-},
 "16286": {
 "event": {
 "cause": "",
@@ -1288,6 +1265,29 @@
 },
 "fp": "78e4c3964a0b"
 },
+"30381": {
+"event": {
+"cause": "a parade",
+"created": "2026-12-04 13:18:00",
+"cross_street_1": "OTTAWA",
+"cross_street_2": "PERTH",
+"direction": null,
+"event_id": "30381",
+"event_type": "SPECIAL_EVENT",
+"full_closure": true,
+"headline": "MCBEAN closed between OTTAWA and PERTH; Perth closed between Nixon Farm/Fowler and Huntley due to the Santa claus parade, Saturday December 5th from 5:30pm to 6:30pm.",
+"lanes": "closed",
+"lat": 45.185107,
+"lon": -75.827347,
+"planned_end": "2026-12-05T18:30",
+"planned_start": "2026-12-05T17:30",
+"priority": "MEDIUM",
+"road": "MCBEAN",
+"source": "city",
+"updated": "2026-12-05 17:28:00"
+},
+"fp": "47a72169d5de"
+},
 "30382": {
 "event": {
 "cause": "construction",
@@ -1310,29 +1310,6 @@
 "updated": "2026-12-04 19:56:00"
 },
 "fp": "4a0f93309c16"
-},
-"30389": {
-"event": {
-"cause": "",
-"created": "2026-12-05 16:03:00",
-"cross_street_1": "BRONSON AVE (IC 121A)",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30389",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Highway 417 Westbound RAMP at BRONSON AVE - Collision. All lanes closed. ",
-"lanes": "All lanes closed",
-"lat": 45.405969,
-"lon": -75.699495,
-"planned_end": null,
-"planned_start": null,
-"priority": "UNKNOWN",
-"road": "HWY 417",
-"source": "city",
-"updated": "2026-12-05 16:03:00"
-},
-"fp": "158809ffd2e5"
 }
 }
 }
