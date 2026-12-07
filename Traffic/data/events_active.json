@@ -1311,29 +1311,6 @@
 },
 "fp": "2549316fe97c"
 },
-"30404": {
-"event": {
-"cause": "traffic signals not working",
-"created": "2026-12-07 12:09:00",
-"cross_street_1": "Ward 10",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30404",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Power Outage traffic disruptions at Ward 10 due to traffic signals not working.",
-"lanes": "traffic disruptions",
-"lat": 45.360451,
-"lon": -75.602285,
-"planned_end": null,
-"planned_start": null,
-"priority": "HIGH",
-"road": "Power Outage",
-"source": "city",
-"updated": "2026-12-07 12:09:00"
-},
-"fp": "a6481d256862"
-},
 "30405": {
 "event": {
 "cause": "construction",
@@ -1356,6 +1333,29 @@
 "updated": "2026-12-07 12:24:00"
 },
 "fp": "1dfb23fc44eb"
+},
+"30407": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-07 12:59:00",
+"cross_street_1": "Fringewood",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30407",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Hazeldean reduced to 1 lane in each direction at Fringewood due to a collision.",
+"lanes": "reduced to 1 lane in each direction",
+"lat": 45.281632,
+"lon": -75.914249,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "Hazeldean",
+"source": "city",
+"updated": "2026-12-07 12:59:00"
+},
+"fp": "ebec898dab04"
 }
 }
 }
