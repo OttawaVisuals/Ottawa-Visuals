@@ -1265,51 +1265,51 @@
 },
 "fp": "c14d012079ce"
 },
-"30392": {
+"30395": {
 "event": {
-"cause": "traffic signals not working",
-"created": "2026-12-07 07:22:00",
-"cross_street_1": "Rideau",
+"cause": "a collision",
+"created": "2026-12-07 08:35:00",
+"cross_street_1": "Clementine",
 "cross_street_2": null,
 "direction": null,
-"event_id": "30392",
+"event_id": "30395",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "Albion traffic disruptions at Rideau due to traffic signals not working.",
-"lanes": "traffic disruptions",
-"lat": 45.286482,
-"lon": -75.603866,
+"headline": "Heron westbound reduced to 1 lane at Clementine due to a collision.",
+"lanes": "reduced to 1 lane",
+"lat": 45.378039,
+"lon": -75.673226,
 "planned_end": null,
 "planned_start": null,
-"priority": "LOW",
-"road": "Albion",
+"priority": "MEDIUM",
+"road": "Heron",
 "source": "city",
-"updated": "2026-12-07 07:22:00"
+"updated": "2026-12-07 08:52:00"
 },
-"fp": "a600404c09df"
+"fp": "fff326e464bd"
 },
-"30394": {
+"30396": {
 "event": {
-"cause": "",
-"created": "2026-12-07 07:42:00",
-"cross_street_1": "BAYSWATER AVE",
+"cause": "a collision",
+"created": "2026-12-07 08:42:00",
+"cross_street_1": "Meadowbrook",
 "cross_street_2": null,
 "direction": null,
-"event_id": "30394",
+"event_id": "30396",
 "event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Highway 417 Eastbound at BAYSWATER AVE - Disabled Vehicle. 1 centre lane closed. ",
-"lanes": "1 centre lane closed",
-"lat": 45.40103,
-"lon": -75.71762,
+"full_closure": true,
+"headline": "Blair southbound closed at Meadowbrook due to a collision. Expect delays.",
+"lanes": "closed",
+"lat": 45.427211,
+"lon": -75.600425,
 "planned_end": null,
 "planned_start": null,
-"priority": "UNKNOWN",
-"road": "HWY 417",
+"priority": "MEDIUM",
+"road": "Blair",
 "source": "city",
-"updated": "2026-12-07 07:42:00"
+"updated": "2026-12-07 08:53:00"
 },
-"fp": "5684e9b261dd"
+"fp": "109ec47df91e"
 }
 }
 }
