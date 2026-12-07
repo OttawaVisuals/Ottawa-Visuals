@@ -516,18 +516,18 @@
 "event_id": "29179",
 "event_type": "CONSTRUCTION",
 "full_closure": true,
-"headline": "Byron eastbound closed between Richardson and Compton due to construction, until December 8th, 6:00pm.",
+"headline": "Byron closed between Richardson and Compton due to construction, until December 9th 6:00am.",
 "lanes": "closed",
 "lat": 45.372545,
 "lon": -75.77938,
-"planned_end": "2026-12-08T18:00",
+"planned_end": "2026-12-09T06:00",
 "planned_start": "2026-10-01T00:00",
-"priority": "MEDIUM",
+"priority": "HIGH",
 "road": "Byron",
 "source": "city",
-"updated": "2026-11-27 13:04:00"
+"updated": "2026-12-07 11:34:00"
 },
-"fp": "af05c56f3e95"
+"fp": "e2caad0a2b75"
 },
 "29459": {
 "event": {
@@ -1265,51 +1265,74 @@
 },
 "fp": "c14d012079ce"
 },
-"30397": {
+"30399": {
 "event": {
-"cause": "a collision",
-"created": "2026-12-07 10:27:00",
-"cross_street_1": "Moodie",
-"cross_street_2": "Old Richmond",
+"cause": "construction",
+"created": "2026-12-07 11:20:00",
+"cross_street_1": "RICHMOND / NANAIMO",
+"cross_street_2": "AERO / CREEK'S END",
 "direction": null,
-"event_id": "30397",
-"event_type": "INCIDENT",
+"event_id": "30399",
+"event_type": "CONSTRUCTION",
 "full_closure": false,
-"headline": "Roberston eastbound reduced to 1 lane between Moodie and Old Richmond due to a collision.",
-"lanes": "reduced to 1 lane",
-"lat": 45.323368,
-"lon": -75.830177,
-"planned_end": null,
-"planned_start": null,
-"priority": "LOW",
-"road": "Roberston",
+"headline": "HOLLY ACRES lane reduction in both directions between RICHMOND / NANAIMO and AERO / CREEK'S END due to construction, until December 16th 3:00pm. Expect delays.",
+"lanes": "lane reduction in both directions",
+"lat": 45.342604,
+"lon": -75.807653,
+"planned_end": "2026-12-16T15:00",
+"planned_start": "2026-12-07T00:00",
+"priority": "HIGH",
+"road": "HOLLY ACRES",
 "source": "city",
-"updated": "2026-12-07 10:27:00"
+"updated": "2026-12-07 11:24:00"
 },
-"fp": "2722c5383ccd"
+"fp": "be9ee89e04a6"
 },
-"30398": {
+"30400": {
 "event": {
-"cause": "",
-"created": "2026-12-07 10:39:00",
-"cross_street_1": "METCALFE ST (IC 119A)",
+"cause": "construction",
+"created": "2026-12-07 11:25:00",
+"cross_street_1": "Holly Acres",
 "cross_street_2": null,
 "direction": null,
-"event_id": "30398",
+"event_id": "30400",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "416/417 Off-ramp right-turn lane closed at Holly Acres due to construction, until December 16th 3:00pm. Expect delays. ",
+"lanes": "right-turn lane closed",
+"lat": 45.342275,
+"lon": -75.812497,
+"planned_end": "2026-12-16T15:00",
+"planned_start": "2026-12-07T00:00",
+"priority": "HIGH",
+"road": "416/417 Off-ramp",
+"source": "city",
+"updated": "2026-12-07 11:28:00"
+},
+"fp": "2549316fe97c"
+},
+"30402": {
+"event": {
+"cause": "traffic signals not working",
+"created": "2026-12-07 11:45:00",
+"cross_street_1": "Hydro Ottawa",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30402",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "Highway 417 Westbound RAMP at METCALFE ST - Disabled Vehicle. right lane and right shoulder closed. ",
-"lanes": "right lane and right shoulder closed",
-"lat": 45.412284,
-"lon": -75.683965,
+"headline": "Hunt Club traffic disruptions at Hydro Ottawa due to traffic signals not working. Duration is unknown.",
+"lanes": "traffic disruptions",
+"lat": 45.375347,
+"lon": -75.59429,
 "planned_end": null,
 "planned_start": null,
-"priority": "UNKNOWN",
-"road": "HWY 417",
+"priority": "MEDIUM",
+"road": "Hunt Club",
 "source": "city",
-"updated": "2026-12-07 10:39:00"
+"updated": "2026-12-07 11:45:00"
 },
-"fp": "77c9b15ea72c"
+"fp": "3f64cd786a7e"
 }
 }
 }
