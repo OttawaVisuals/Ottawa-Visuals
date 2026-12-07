@@ -332,18 +332,18 @@
 "event_id": "28615",
 "event_type": "CONSTRUCTION",
 "full_closure": true,
-"headline": "(LRT) WOODROFFE closed between RICHMOND and BYRON due to construction, from August 31st 11:59pm to December 18th 11:59pm.",
+"headline": "(LRT) WOODROFFE closed between RICHMOND and BYRON due to construction, until December 9th 6:00am.",
 "lanes": "closed",
 "lat": 45.377508,
 "lon": -75.77498,
-"planned_end": "2026-12-19T00:00",
+"planned_end": "2026-12-09T06:00",
 "planned_start": "2026-09-01T00:00",
 "priority": "HIGH",
 "road": "WOODROFFE",
 "source": "city",
-"updated": "2026-09-03 12:30:00"
+"updated": "2026-12-07 12:17:00"
 },
-"fp": "6c9a5ab8febc"
+"fp": "40625afaa7b0"
 },
 "28695": {
 "event": {
@@ -1311,28 +1311,51 @@
 },
 "fp": "2549316fe97c"
 },
-"30402": {
+"30404": {
 "event": {
 "cause": "traffic signals not working",
-"created": "2026-12-07 11:45:00",
-"cross_street_1": "Hydro Ottawa",
+"created": "2026-12-07 12:09:00",
+"cross_street_1": "Ward 10",
 "cross_street_2": null,
 "direction": null,
-"event_id": "30402",
+"event_id": "30404",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "Hunt Club traffic disruptions at Hydro Ottawa due to traffic signals not working. Duration is unknown.",
+"headline": "Power Outage traffic disruptions at Ward 10 due to traffic signals not working.",
 "lanes": "traffic disruptions",
-"lat": 45.375347,
-"lon": -75.59429,
+"lat": 45.360451,
+"lon": -75.602285,
 "planned_end": null,
 "planned_start": null,
-"priority": "MEDIUM",
-"road": "Hunt Club",
+"priority": "HIGH",
+"road": "Power Outage",
 "source": "city",
-"updated": "2026-12-07 11:45:00"
+"updated": "2026-12-07 12:09:00"
 },
-"fp": "3f64cd786a7e"
+"fp": "a6481d256862"
+},
+"30405": {
+"event": {
+"cause": "construction",
+"created": "2026-12-07 12:21:00",
+"cross_street_1": "WOODROFFE",
+"cross_street_2": "REDWOOD",
+"direction": null,
+"event_id": "30405",
+"event_type": "CONSTRUCTION",
+"full_closure": true,
+"headline": "BYRON closed between WOODROFFE and REDWOOD due to construction, from December 9th 6:00am to spring 2027. ",
+"lanes": "closed",
+"lat": 45.377212,
+"lon": -75.774853,
+"planned_end": "2027-03-19T17:00",
+"planned_start": "2026-12-07T06:00",
+"priority": "HIGH",
+"road": "BYRON",
+"source": "city",
+"updated": "2026-12-07 12:24:00"
+},
+"fp": "1dfb23fc44eb"
 }
 }
 }
