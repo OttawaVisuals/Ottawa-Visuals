@@ -828,6 +828,29 @@
 },
 "fp": "88c811c0d35e"
 },
+"30096": {
+"event": {
+"cause": "construction",
+"created": "2026-11-18 15:15:00",
+"cross_street_1": "MCARTHUR",
+"cross_street_2": "CARLOTTA",
+"direction": null,
+"event_id": "30096",
+"event_type": "CONSTRUCTION",
+"full_closure": true,
+"headline": "MARGUERITE closed between MCARTHUR and CARLOTTA due to construction. From December 7th to 18th.",
+"lanes": "closed",
+"lat": 45.430932,
+"lon": -75.666284,
+"planned_end": "2026-12-18T17:00",
+"planned_start": "2026-12-07T07:00",
+"priority": "MEDIUM",
+"road": "MARGUERITE",
+"source": "city",
+"updated": "2026-12-07 06:56:00"
+},
+"fp": "4af47a95b0e1"
+},
 "30118": {
 "event": {
 "cause": "construction",
@@ -1058,6 +1081,29 @@
 },
 "fp": "88ebd905209f"
 },
+"30265": {
+"event": {
+"cause": "construction",
+"created": "2026-11-27 12:43:00",
+"cross_street_1": null,
+"cross_street_2": null,
+"direction": null,
+"event_id": "30265",
+"event_type": "CONSTRUCTION",
+"full_closure": true,
+"headline": "Oxbow Ave closed due to construction, Thursday December 10th from 7:00am to 5:00pm. Access for local traffic maintained.",
+"lanes": "closed",
+"lat": 45.394191,
+"lon": -75.646702,
+"planned_end": "2026-12-10T17:00",
+"planned_start": "2026-12-07T07:00",
+"priority": "LOW",
+"road": "Av Oxbow Ave",
+"source": "city",
+"updated": "2026-12-07 06:56:00"
+},
+"fp": "b99aa7335cb9"
+},
 "30301": {
 "event": {
 "cause": "construction",
@@ -1195,6 +1241,75 @@
 "updated": "2026-12-04 19:56:00"
 },
 "fp": "4a0f93309c16"
+},
+"30391": {
+"event": {
+"cause": "",
+"created": "2026-12-07 07:09:00",
+"cross_street_1": "WALKLEY RD (IC 110)",
+"cross_street_2": "CAMPBELL DR",
+"direction": null,
+"event_id": "30391",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "Highway 417 Eastbound from WALKLEY RD to CAMPBELL DR - Nightly Maintenance. 1 Alternating Lane. Alternating left and right lane closures and ON / OFF ramps short duration closures EB & WB. Detailed closure information is as follows: Mon-Thurs: 10:00-06:00. 2026-12-07 10:00 to 2026-12-11 06:00",
+"lanes": "1 Alternating Lane(s)",
+"lat": 45.39809,
+"lon": -75.59279,
+"planned_end": "2026-12-11T06:00",
+"planned_start": "2026-12-07T10:00",
+"priority": "UNKNOWN",
+"road": "HWY 417",
+"source": "city",
+"updated": "2026-12-07 07:09:00"
+},
+"fp": "c14d012079ce"
+},
+"30392": {
+"event": {
+"cause": "traffic signals not working",
+"created": "2026-12-07 07:22:00",
+"cross_street_1": "Rideau",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30392",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Albion traffic disruptions at Rideau due to traffic signals not working.",
+"lanes": "traffic disruptions",
+"lat": 45.286482,
+"lon": -75.603866,
+"planned_end": null,
+"planned_start": null,
+"priority": "LOW",
+"road": "Albion",
+"source": "city",
+"updated": "2026-12-07 07:22:00"
+},
+"fp": "a600404c09df"
+},
+"30394": {
+"event": {
+"cause": "",
+"created": "2026-12-07 07:42:00",
+"cross_street_1": "BAYSWATER AVE",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30394",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Highway 417 Eastbound at BAYSWATER AVE - Disabled Vehicle. 1 centre lane closed. ",
+"lanes": "1 centre lane closed",
+"lat": 45.40103,
+"lon": -75.71762,
+"planned_end": null,
+"planned_start": null,
+"priority": "UNKNOWN",
+"road": "HWY 417",
+"source": "city",
+"updated": "2026-12-07 07:42:00"
+},
+"fp": "5684e9b261dd"
 }
 }
 }
