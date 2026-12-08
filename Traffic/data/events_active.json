@@ -1334,28 +1334,51 @@
 },
 "fp": "1dfb23fc44eb"
 },
-"30412": {
+"30413": {
 "event": {
 "cause": "a collision",
-"created": "2026-12-08 07:12:00",
+"created": "2026-12-08 08:20:00",
 "cross_street_1": "Merivale",
 "cross_street_2": null,
 "direction": null,
-"event_id": "30412",
+"event_id": "30413",
 "event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Clyde reduced to 1 lane in each direction at Merivale due to a collision.",
-"lanes": "reduced to 1 lane in each direction",
-"lat": 45.358011,
-"lon": -75.737743,
+"full_closure": true,
+"headline": "Slack eastbound closed at Merivale due to a collision.",
+"lanes": "closed",
+"lat": 45.325856,
+"lon": -75.719051,
 "planned_end": null,
 "planned_start": null,
 "priority": "MEDIUM",
-"road": "Clyde",
+"road": "Slack",
 "source": "city",
-"updated": "2026-12-08 08:04:00"
+"updated": "2026-12-08 08:20:00"
 },
-"fp": "5899e10468b3"
+"fp": "518a40c6ec60"
+},
+"30416": {
+"event": {
+"cause": "a disabled vehicle",
+"created": "2026-12-08 08:49:00",
+"cross_street_1": "Merivale",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30416",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Hunt Club eastbound left-turn lane reduced at Merivale due to a disabled vehicle.",
+"lanes": "left-turn lane closed",
+"lat": 45.334582,
+"lon": -75.724312,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "Hunt Club",
+"source": "city",
+"updated": "2026-12-08 08:49:00"
+},
+"fp": "c031237dd7ef"
 }
 }
 }
