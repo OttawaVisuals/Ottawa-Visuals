@@ -989,29 +989,6 @@
 },
 "fp": "7feda785899d"
 },
-"30153": {
-"event": {
-"cause": "construction",
-"created": "2026-11-20 10:51:00",
-"cross_street_1": "O'CONNOR",
-"cross_street_2": "QUEEN ELIZABETH",
-"direction": null,
-"event_id": "30153",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "FOURTH closed between O'CONNOR and QUEEN ELIZABETH due to construction, on Tuesday December 8th from 7:00am to 5:00pm. Access for local traffic maintained.",
-"lanes": "closed",
-"lat": 45.403976,
-"lon": -75.684004,
-"planned_end": "2026-12-08T17:00",
-"planned_start": "2026-12-05T07:00",
-"priority": "MEDIUM",
-"road": "FOURTH",
-"source": "city",
-"updated": "2026-12-05 06:56:00"
-},
-"fp": "91499aca02b0"
-},
 "30154": {
 "event": {
 "cause": "construction",
@@ -1333,6 +1310,52 @@
 "updated": "2026-12-07 12:24:00"
 },
 "fp": "1dfb23fc44eb"
+},
+"30425": {
+"event": {
+"cause": "construction",
+"created": "2026-12-08 16:10:00",
+"cross_street_1": "COMPTON",
+"cross_street_2": "WOODROFFE",
+"direction": null,
+"event_id": "30425",
+"event_type": "CONSTRUCTION",
+"full_closure": true,
+"headline": "(LRT) BYRON closed between COMPTON and WOODROFFE due to construction. From December 8th 2026, to August 31st 2027.",
+"lanes": "closed",
+"lat": 45.37655,
+"lon": -75.775534,
+"planned_end": "2027-08-31T17:00",
+"planned_start": "2026-12-08T07:00",
+"priority": "MEDIUM",
+"road": "BYRON",
+"source": "city",
+"updated": "2026-12-08 16:12:00"
+},
+"fp": "565ad6e2c469"
+},
+"30428": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-08 16:55:00",
+"cross_street_1": "Rockhurst",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30428",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Scott westbound lane reduction at Rockhurst due to a collision. Duration is unknown.",
+"lanes": "lane reduction",
+"lat": 45.399916,
+"lon": -75.74356,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "Scott",
+"source": "city",
+"updated": "2026-12-08 16:55:00"
+},
+"fp": "c5c085b10ffc"
 }
 }
 }
