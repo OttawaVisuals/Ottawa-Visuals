@@ -943,29 +943,6 @@
 },
 "fp": "7feda785899d"
 },
-"30154": {
-"event": {
-"cause": "construction",
-"created": "2026-11-20 11:03:00",
-"cross_street_1": "BROADWAY",
-"cross_street_2": "WOODLAWN",
-"direction": null,
-"event_id": "30154",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "RALPH closed between BROADWAY and WOODLAWN due to construction, Wednesday December 9th from 7:00am to 5:00pm. Access for local traffic maintained.",
-"lanes": "closed",
-"lat": 45.39717,
-"lon": -75.68877,
-"planned_end": "2026-12-09T17:00",
-"planned_start": "2026-12-06T07:00",
-"priority": "MEDIUM",
-"road": "RALPH",
-"source": "city",
-"updated": "2026-12-06 06:56:00"
-},
-"fp": "21cfac119082"
-},
 "30235": {
 "event": {
 "cause": "construction",
@@ -988,29 +965,6 @@
 "updated": "2026-11-27 06:56:00"
 },
 "fp": "2c5afde97c73"
-},
-"30264": {
-"event": {
-"cause": "construction",
-"created": "2026-11-27 12:32:00",
-"cross_street_1": "RIVERDALE",
-"cross_street_2": "BRISTOL",
-"direction": null,
-"event_id": "30264",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "FENTIMAN closed between RIVERDALE and BRISTOL due to construction, from December 7th to 9th. Follow the signed detour. Access for local traffic maintained.",
-"lanes": "closed",
-"lat": 45.394734,
-"lon": -75.679036,
-"planned_end": "2026-12-09T17:00",
-"planned_start": "2026-12-04T07:00",
-"priority": "MEDIUM",
-"road": "FENTIMAN",
-"source": "city",
-"updated": "2026-12-04 06:56:00"
-},
-"fp": "88ebd905209f"
 },
 "30265": {
 "event": {
@@ -1380,28 +1334,51 @@
 },
 "fp": "6a8b12524cee"
 },
-"30448": {
+"30450": {
 "event": {
-"cause": "a disabled vehicle",
-"created": "2026-12-09 16:09:00",
-"cross_street_1": "Holland",
+"cause": "a collision",
+"created": "2026-12-09 16:51:00",
+"cross_street_1": "Johnston",
 "cross_street_2": null,
 "direction": null,
-"event_id": "30448",
+"event_id": "30450",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "Scott westbound lane reduction at Holland due to a disabled vehicle. Duration is unknown.",
-"lanes": "lane reduction",
-"lat": 45.403805,
-"lon": -75.73428,
+"headline": "Conroy southbound reduced to 1 lane at Johnston due to a collision. Duration is unknown.",
+"lanes": "reduced to 1 lane",
+"lat": 45.374966,
+"lon": -75.625125,
 "planned_end": null,
 "planned_start": null,
 "priority": "HIGH",
-"road": "Scott",
+"road": "Conroy",
 "source": "city",
-"updated": "2026-12-09 16:09:00"
+"updated": "2026-12-09 16:51:00"
 },
-"fp": "bbca8e3a4c7f"
+"fp": "507808bd3406"
+},
+"30451": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-09 16:58:00",
+"cross_street_1": "Bourassa",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30451",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "St. Laurent northbound reduced to 1 lane at Bourassa due to a collision. Duration is unknown.",
+"lanes": "reduced to 1 lane",
+"lat": 45.403557,
+"lon": -75.625608,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "St. Laurent",
+"source": "city",
+"updated": "2026-12-09 16:58:00"
+},
+"fp": "47d6edeac64b"
 }
 }
 }
