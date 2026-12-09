@@ -1334,51 +1334,74 @@
 },
 "fp": "6a8b12524cee"
 },
-"30450": {
+"30452": {
 "event": {
 "cause": "a collision",
-"created": "2026-12-09 16:51:00",
-"cross_street_1": "Johnston",
+"created": "2026-12-09 17:25:00",
+"cross_street_1": "174",
 "cross_street_2": null,
 "direction": null,
-"event_id": "30450",
+"event_id": "30452",
 "event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Conroy southbound reduced to 1 lane at Johnston due to a collision. Duration is unknown.",
-"lanes": "reduced to 1 lane",
-"lat": 45.374966,
-"lon": -75.625125,
+"full_closure": true,
+"headline": "Canaan southbound closed at 174 due to a collision. Police are directing traffic. Duration is unknown.",
+"lanes": "closed",
+"lat": 45.524675,
+"lon": -75.335406,
 "planned_end": null,
 "planned_start": null,
 "priority": "HIGH",
-"road": "Conroy",
+"road": "Canaan",
 "source": "city",
-"updated": "2026-12-09 16:51:00"
+"updated": "2026-12-09 17:25:00"
 },
-"fp": "507808bd3406"
+"fp": "9e8106b3654e"
 },
-"30451": {
+"30453": {
 "event": {
 "cause": "a collision",
-"created": "2026-12-09 16:58:00",
-"cross_street_1": "Bourassa",
-"cross_street_2": null,
+"created": "2026-12-09 17:39:00",
+"cross_street_1": "Uplands",
+"cross_street_2": "McCarthy",
 "direction": null,
-"event_id": "30451",
+"event_id": "30453",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "St. Laurent northbound reduced to 1 lane at Bourassa due to a collision. Duration is unknown.",
+"headline": "Hunt Club eastbound reduced to 1 lane between Uplands and McCarthy due to a collision. Duration is unknown.",
 "lanes": "reduced to 1 lane",
-"lat": 45.403557,
-"lon": -75.625608,
+"lat": 45.346448,
+"lon": -75.663539,
 "planned_end": null,
 "planned_start": null,
 "priority": "HIGH",
-"road": "St. Laurent",
+"road": "Hunt Club",
 "source": "city",
-"updated": "2026-12-09 16:58:00"
+"updated": "2026-12-09 17:39:00"
 },
-"fp": "47d6edeac64b"
+"fp": "0e812ff55af3"
+},
+"30454": {
+"event": {
+"cause": "",
+"created": "2026-12-09 18:03:00",
+"cross_street_1": "BELFAST RD",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30454",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Highway 417 Eastbound at BELFAST RD - Collision. 1 right lane and right shoulder closed. ",
+"lanes": "1 right lane and right shoulder closed",
+"lat": 45.41921,
+"lon": -75.6473,
+"planned_end": null,
+"planned_start": null,
+"priority": "UNKNOWN",
+"road": "HWY 417",
+"source": "city",
+"updated": "2026-12-09 18:03:00"
+},
+"fp": "5dcdfb238bab"
 }
 }
 }
