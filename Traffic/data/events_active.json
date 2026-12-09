@@ -322,29 +322,6 @@
 },
 "fp": "b3fb7218b598"
 },
-"28615": {
-"event": {
-"cause": "construction",
-"created": "2026-08-31 12:02:00",
-"cross_street_1": "RICHMOND",
-"cross_street_2": "BYRON",
-"direction": null,
-"event_id": "28615",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "(LRT) WOODROFFE closed between RICHMOND and BYRON due to construction, until December 9th 6:00am.",
-"lanes": "closed",
-"lat": 45.377508,
-"lon": -75.77498,
-"planned_end": "2026-12-09T06:00",
-"planned_start": "2026-09-01T00:00",
-"priority": "HIGH",
-"road": "WOODROFFE",
-"source": "city",
-"updated": "2026-12-07 12:17:00"
-},
-"fp": "40625afaa7b0"
-},
 "28695": {
 "event": {
 "cause": "construction",
@@ -505,29 +482,6 @@
 "updated": "2026-10-02 06:56:00"
 },
 "fp": "d4511bc7638d"
-},
-"29179": {
-"event": {
-"cause": "construction",
-"created": "2026-10-01 11:53:00",
-"cross_street_1": "Richardson",
-"cross_street_2": "Compton",
-"direction": null,
-"event_id": "29179",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "Byron closed between Richardson and Compton due to construction, until December 9th 6:00am.",
-"lanes": "closed",
-"lat": 45.372545,
-"lon": -75.77938,
-"planned_end": "2026-12-09T06:00",
-"planned_start": "2026-10-01T00:00",
-"priority": "HIGH",
-"road": "Byron",
-"source": "city",
-"updated": "2026-12-07 11:34:00"
-},
-"fp": "e2caad0a2b75"
 },
 "29459": {
 "event": {
@@ -1288,6 +1242,29 @@
 },
 "fp": "2549316fe97c"
 },
+"30401": {
+"event": {
+"cause": "construction",
+"created": "2026-12-07 11:41:00",
+"cross_street_1": "Compton",
+"cross_street_2": "Richardson",
+"direction": null,
+"event_id": "30401",
+"event_type": "CONSTRUCTION",
+"full_closure": true,
+"headline": "Byron westbound closed between Compton and Richardson due to construction, until spring 2027. Avoid area.",
+"lanes": "closed",
+"lat": 45.376487,
+"lon": -75.775595,
+"planned_end": "2027-03-19T17:00",
+"planned_start": "2026-12-09T06:00",
+"priority": "HIGH",
+"road": "Byron",
+"source": "city",
+"updated": "2026-12-09 05:56:00"
+},
+"fp": "90caa1e5a90a"
+},
 "30405": {
 "event": {
 "cause": "construction",
@@ -1334,29 +1311,6 @@
 },
 "fp": "565ad6e2c469"
 },
-"30428": {
-"event": {
-"cause": "a collision",
-"created": "2026-12-08 16:55:00",
-"cross_street_1": "Rockhurst",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30428",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Scott westbound lane reduction at Rockhurst due to a collision. Duration is unknown.",
-"lanes": "lane reduction",
-"lat": 45.399916,
-"lon": -75.74356,
-"planned_end": null,
-"planned_start": null,
-"priority": "HIGH",
-"road": "Scott",
-"source": "city",
-"updated": "2026-12-08 16:55:00"
-},
-"fp": "c5c085b10ffc"
-},
 "30429": {
 "event": {
 "cause": "",
@@ -1380,28 +1334,28 @@
 },
 "fp": "cbe1560fb20a"
 },
-"30430": {
+"30434": {
 "event": {
-"cause": "a collision",
-"created": "2026-12-08 17:31:00",
-"cross_street_1": "Cedarview",
+"cause": "traffic signals not working",
+"created": "2026-12-09 06:29:00",
+"cross_street_1": "Clyde/Cole",
 "cross_street_2": null,
 "direction": null,
-"event_id": "30430",
+"event_id": "30434",
 "event_type": "INCIDENT",
-"full_closure": true,
-"headline": "Fallowfield eastbound closed at Cedarview due to a collision. Police are directing traffic. Duration is unknown.",
-"lanes": "closed",
-"lat": 45.279614,
-"lon": -75.777637,
+"full_closure": false,
+"headline": "Carling traffic disruptions at Clyde/Cole due to traffic signals not working.",
+"lanes": "traffic disruptions",
+"lat": 45.379119,
+"lon": -75.750169,
 "planned_end": null,
 "planned_start": null,
-"priority": "HIGH",
-"road": "Fallowfield",
+"priority": "LOW",
+"road": "Carling",
 "source": "city",
-"updated": "2026-12-08 17:31:00"
+"updated": "2026-12-09 06:29:00"
 },
-"fp": "a2e20b0a0a02"
+"fp": "33a49c5dcefb"
 }
 }
 }
