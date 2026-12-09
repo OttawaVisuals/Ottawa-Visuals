@@ -1252,18 +1252,18 @@
 "event_id": "30401",
 "event_type": "CONSTRUCTION",
 "full_closure": true,
-"headline": "Byron westbound closed between Compton and Richardson due to construction, until spring 2027. Avoid area.",
+"headline": "(LRT) Byron westbound closed between Compton and Richardson due to construction, until August 31st, 2027. Avoid area.",
 "lanes": "closed",
 "lat": 45.376487,
 "lon": -75.775595,
-"planned_end": "2027-03-19T17:00",
+"planned_end": "2027-09-01T00:00",
 "planned_start": "2026-12-09T06:00",
 "priority": "HIGH",
 "road": "Byron",
 "source": "city",
-"updated": "2026-12-09 05:56:00"
+"updated": "2026-12-09 11:11:00"
 },
-"fp": "90caa1e5a90a"
+"fp": "f377a64f1c2f"
 },
 "30405": {
 "event": {
@@ -1307,9 +1307,9 @@
 "priority": "MEDIUM",
 "road": "BYRON",
 "source": "city",
-"updated": "2026-12-08 16:12:00"
+"updated": "2026-12-09 11:13:00"
 },
-"fp": "565ad6e2c469"
+"fp": "244f99fdf21c"
 },
 "30429": {
 "event": {
@@ -1334,29 +1334,6 @@
 },
 "fp": "cbe1560fb20a"
 },
-"30439": {
-"event": {
-"cause": "a collision",
-"created": "2026-12-09 09:43:00",
-"cross_street_1": "Boteler",
-"cross_street_2": "King Edward",
-"direction": null,
-"event_id": "30439",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Sussex northbound reduced to 1 lane between Boteler and King Edward due to a collision.",
-"lanes": "reduced to 1 lane",
-"lat": 45.43501,
-"lon": -75.698756,
-"planned_end": null,
-"planned_start": null,
-"priority": "LOW",
-"road": "Sussex",
-"source": "city",
-"updated": "2026-12-09 09:43:00"
-},
-"fp": "7e1123f17b17"
-},
 "30440": {
 "event": {
 "cause": "firefighting support operations",
@@ -1379,6 +1356,29 @@
 "updated": "2026-12-09 10:07:00"
 },
 "fp": "0b4456391ef1"
+},
+"30442": {
+"event": {
+"cause": "an earlier incident",
+"created": "2026-12-09 11:14:00",
+"cross_street_1": "RICHMOND RD",
+"cross_street_2": "WHITBY AVE",
+"direction": null,
+"event_id": "30442",
+"event_type": "INCIDENT",
+"full_closure": true,
+"headline": "WINONA AVE closed between RICHMOND RD and WHITBY AVE due to an earlier incident.",
+"lanes": "closed",
+"lat": 45.392692,
+"lon": -75.753028,
+"planned_end": null,
+"planned_start": null,
+"priority": "UNKNOWN",
+"road": "WINONA AVE",
+"source": "city",
+"updated": "2026-12-09 11:14:00"
+},
+"fp": "3ae58e2ef783"
 }
 }
 }
