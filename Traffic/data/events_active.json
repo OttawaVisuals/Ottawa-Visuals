@@ -1334,51 +1334,51 @@
 },
 "fp": "cbe1560fb20a"
 },
-"30436": {
+"30439": {
 "event": {
 "cause": "a collision",
-"created": "2026-12-09 08:38:00",
-"cross_street_1": "Beausoleil",
-"cross_street_2": "Cobourg",
+"created": "2026-12-09 09:43:00",
+"cross_street_1": "Boteler",
+"cross_street_2": "King Edward",
 "direction": null,
-"event_id": "30436",
+"event_id": "30439",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "St-Patrick eastbound lane reduction between Beausoleil and Cobourg due to a collision.",
-"lanes": "lane reduction",
-"lat": 45.435873,
-"lon": -75.684572,
+"headline": "Sussex northbound reduced to 1 lane between Boteler and King Edward due to a collision.",
+"lanes": "reduced to 1 lane",
+"lat": 45.43501,
+"lon": -75.698756,
 "planned_end": null,
 "planned_start": null,
 "priority": "LOW",
-"road": "St-Patrick",
+"road": "Sussex",
 "source": "city",
-"updated": "2026-12-09 08:38:00"
+"updated": "2026-12-09 09:43:00"
 },
-"fp": "bce4fa72cf88"
+"fp": "7e1123f17b17"
 },
-"30438": {
+"30440": {
 "event": {
-"cause": "a collision",
-"created": "2026-12-09 09:16:00",
-"cross_street_1": "Aviation",
-"cross_street_2": "Matheson/Palmerston",
+"cause": "firefighting support operations",
+"created": "2026-12-09 10:07:00",
+"cross_street_1": "WINONA AVE",
+"cross_street_2": null,
 "direction": null,
-"event_id": "30438",
+"event_id": "30440",
 "event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Ogilvie eastbound reduced to 1 lane between Aviation and Matheson/Palmerston due to a collision.",
-"lanes": "reduced to 1 lane",
-"lat": 45.428768,
-"lon": -75.625076,
+"full_closure": true,
+"headline": "PICTON AVE closed at WINONA AVE due to firefighting support operations.",
+"lanes": "closed",
+"lat": 45.393303,
+"lon": -75.753123,
 "planned_end": null,
 "planned_start": null,
-"priority": "MEDIUM",
-"road": "Ogilvie",
+"priority": "UNKNOWN",
+"road": "PICTON AVE",
 "source": "city",
-"updated": "2026-12-09 09:16:00"
+"updated": "2026-12-09 10:07:00"
 },
-"fp": "02d3d3160949"
+"fp": "0b4456391ef1"
 }
 }
 }
