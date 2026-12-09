@@ -1275,18 +1275,18 @@
 "event_id": "30405",
 "event_type": "CONSTRUCTION",
 "full_closure": true,
-"headline": "BYRON closed between WOODROFFE and REDWOOD due to construction, from December 9th 6:00am to spring 2027. ",
+"headline": "(LRT) BYRON closed between WOODROFFE and REDWOOD due to construction, from December 8th 11:00pm to August 31st, 2027, 11:59pm",
 "lanes": "closed",
 "lat": 45.377212,
 "lon": -75.774853,
-"planned_end": "2027-03-19T17:00",
+"planned_end": "2027-09-01T00:00",
 "planned_start": "2026-12-07T06:00",
 "priority": "HIGH",
 "road": "BYRON",
 "source": "city",
-"updated": "2026-12-07 12:24:00"
+"updated": "2026-12-09 06:45:00"
 },
-"fp": "1dfb23fc44eb"
+"fp": "e30373856256"
 },
 "30425": {
 "event": {
@@ -1334,28 +1334,28 @@
 },
 "fp": "cbe1560fb20a"
 },
-"30434": {
+"30435": {
 "event": {
-"cause": "traffic signals not working",
-"created": "2026-12-09 06:29:00",
-"cross_street_1": "Clyde/Cole",
+"cause": "a collision",
+"created": "2026-12-09 07:13:00",
+"cross_street_1": "Sullivan",
 "cross_street_2": null,
 "direction": null,
-"event_id": "30434",
+"event_id": "30435",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "Carling traffic disruptions at Clyde/Cole due to traffic signals not working.",
-"lanes": "traffic disruptions",
-"lat": 45.379119,
-"lon": -75.750169,
+"headline": "Meadowlands reduced to 1 lane with alternating traffic at Sullivan due to a collision.",
+"lanes": "reduced to 1 lane with alternating traffic",
+"lat": 45.343729,
+"lon": -75.752292,
 "planned_end": null,
 "planned_start": null,
-"priority": "LOW",
-"road": "Carling",
+"priority": "MEDIUM",
+"road": "Meadowlands",
 "source": "city",
-"updated": "2026-12-09 06:29:00"
+"updated": "2026-12-09 07:13:00"
 },
-"fp": "33a49c5dcefb"
+"fp": "ae278a5e288f"
 }
 }
 }
