@@ -1288,28 +1288,97 @@
 },
 "fp": "2b14fa58f429"
 },
-"30445": {
+"30455": {
 "event": {
-"cause": "a broken watermain",
-"created": "2026-12-09 14:48:00",
-"cross_street_1": "Colonnade N",
-"cross_street_2": "Colannade N",
+"cause": "a disabled vehicle",
+"created": "2026-12-10 07:02:00",
+"cross_street_1": "Bruy\u00e8re",
+"cross_street_2": "Guigues",
 "direction": null,
-"event_id": "30445",
+"event_id": "30455",
 "event_type": "INCIDENT",
-"full_closure": true,
-"headline": "Colonnade S closed between Colonnade N and Colannade N due to a broken watermain. Duration is unknown. Access for local traffic maintained.",
-"lanes": "closed",
-"lat": 45.342217,
-"lon": -75.720851,
+"full_closure": false,
+"headline": "King Edward southbound lane reduction between Bruy\u00e8re and Guigues due to a disabled vehicle.",
+"lanes": "lane reduction",
+"lat": 45.433679,
+"lon": -75.690106,
 "planned_end": null,
 "planned_start": null,
 "priority": "MEDIUM",
-"road": "Colonnade S",
+"road": "King Edward",
 "source": "city",
-"updated": "2026-12-09 15:12:00"
+"updated": "2026-12-10 07:02:00"
 },
-"fp": "6a8b12524cee"
+"fp": "7d5471f8ff7a"
+},
+"30457": {
+"event": {
+"cause": "a disabled vehicle",
+"created": "2026-12-10 07:27:00",
+"cross_street_1": "Innes",
+"cross_street_2": "Nicholas",
+"direction": null,
+"event_id": "30457",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "417 westbound traffic heavy & slow between Innes and Nicholas due to a disabled vehicle. Expect delays or avoid area.",
+"lanes": "traffic heavy & slow",
+"lat": 45.414257,
+"lon": -75.609756,
+"planned_end": null,
+"planned_start": null,
+"priority": "UNKNOWN",
+"road": "417",
+"source": "city",
+"updated": "2026-12-10 07:27:00"
+},
+"fp": "bc5faa5ad8fc"
+},
+"30458": {
+"event": {
+"cause": "a disabled vehicle",
+"created": "2026-12-10 07:30:00",
+"cross_street_1": "Blair",
+"cross_street_2": "Nicholas",
+"direction": null,
+"event_id": "30458",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "417 westbound traffic heavy & slow between Blair and Nicholas due to a disabled vehicle. Expect delays or avoid area.",
+"lanes": "traffic heavy & slow",
+"lat": 45.435237,
+"lon": -75.598978,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "417",
+"source": "city",
+"updated": "2026-12-10 07:30:00"
+},
+"fp": "624ada826573"
+},
+"30459": {
+"event": {
+"cause": "unplanned construction",
+"created": "2026-12-10 07:34:00",
+"cross_street_1": "WINONA AVE",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30459",
+"event_type": "INCIDENT",
+"full_closure": true,
+"headline": "PICTONE AVE closed at WINONA AVE due to unplanned construction.",
+"lanes": "closed",
+"lat": 45.393294,
+"lon": -75.753158,
+"planned_end": null,
+"planned_start": null,
+"priority": "UNKNOWN",
+"road": "PICTONE AVE",
+"source": "city",
+"updated": "2026-12-10 07:34:00"
+},
+"fp": "1e926ca1ebcf"
 }
 }
 }
