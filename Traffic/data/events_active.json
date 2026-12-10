@@ -493,18 +493,18 @@
 "event_id": "29516",
 "event_type": "CONSTRUCTION",
 "full_closure": true,
-"headline": "WHISPERING WILLOW closed between MCNEELY and CAROLTODD due to construction, from December 7th to 11th. Follow the signed detour. Access for local traffic maintained.",
+"headline": "WHISPERING WILLOW closed between MCNEELY and CAROLTODD due to construction, from December 7th to 14th. Follow the signed detour. Access for local traffic maintained.",
 "lanes": "closed",
 "lat": 45.396099,
 "lon": -75.364459,
-"planned_end": "2026-12-11T17:00",
+"planned_end": "2026-12-14T17:00",
 "planned_start": "2026-12-04T07:00",
 "priority": "LOW",
 "road": "WHISPERING WILLOW",
 "source": "city",
-"updated": "2026-12-04 06:56:00"
+"updated": "2026-12-10 11:21:00"
 },
-"fp": "8bca7ed6db8f"
+"fp": "7255c880322f"
 },
 "29752": {
 "event": {
@@ -1310,6 +1310,52 @@
 "updated": "2026-12-10 07:34:00"
 },
 "fp": "1e926ca1ebcf"
+},
+"30466": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-10 11:17:00",
+"cross_street_1": "WEST HUNT CLUB",
+"cross_street_2": "COLONNADE",
+"direction": null,
+"event_id": "30466",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "PRINCE OF WALES reduced to 1 lane with alternating traffic between WEST HUNT CLUB and COLONNADE due to a collision.",
+"lanes": "reduced to 1 lane with alternating traffic",
+"lat": 45.334295,
+"lon": -75.700456,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "PRINCE OF WALES",
+"source": "city",
+"updated": "2026-12-10 11:17:00"
+},
+"fp": "1e08b169fe41"
+},
+"30467": {
+"event": {
+"cause": "",
+"created": "2026-12-10 11:36:00",
+"cross_street_1": "MOODIE DR (IC 134)",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30467",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "Highway 417 Westbound On-ramp at MOODIE DR - Continuous Construction. ALL LANES CLOSED. 2026-12-10 23:00 to 2026-12-11 05:00",
+"lanes": "ALL LANES CLOSED",
+"lat": 45.33849,
+"lon": -75.84131,
+"planned_end": "2026-12-11T05:00",
+"planned_start": "2026-12-10T23:00",
+"priority": "UNKNOWN",
+"road": "HWY 417",
+"source": "city",
+"updated": "2026-12-10 11:36:00"
+},
+"fp": "539b1b304833"
 }
 }
 }
