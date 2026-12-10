@@ -943,29 +943,6 @@
 },
 "fp": "2c5afde97c73"
 },
-"30265": {
-"event": {
-"cause": "construction",
-"created": "2026-11-27 12:43:00",
-"cross_street_1": null,
-"cross_street_2": null,
-"direction": null,
-"event_id": "30265",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "Oxbow Ave closed due to construction, Thursday December 10th from 7:00am to 5:00pm. Access for local traffic maintained.",
-"lanes": "closed",
-"lat": 45.394191,
-"lon": -75.646702,
-"planned_end": "2026-12-10T17:00",
-"planned_start": "2026-12-07T07:00",
-"priority": "LOW",
-"road": "Av Oxbow Ave",
-"source": "city",
-"updated": "2026-12-07 06:56:00"
-},
-"fp": "b99aa7335cb9"
-},
 "30267": {
 "event": {
 "cause": "construction",
@@ -1219,6 +1196,29 @@
 },
 "fp": "e30373856256"
 },
+"30419": {
+"event": {
+"cause": "a parade",
+"created": "2026-12-08 11:30:00",
+"cross_street_1": "INNISKILLIN",
+"cross_street_2": "DONALD B. MUNRO",
+"direction": null,
+"event_id": "30419",
+"event_type": "SPECIAL_EVENT",
+"full_closure": true,
+"headline": "LANGSTAFF closed between INNISKILLIN and DONALD B. MUNRO; Donald B Munro closed between Langstaff and Carp rd; Carp rd closed between Donald B Munro and Juanita due to a parade, Saturday December 12th from 5:00pm to 8:00pm.",
+"lanes": "closed",
+"lat": 45.350648,
+"lon": -76.037173,
+"planned_end": "2026-12-12T20:00",
+"planned_start": "2026-12-10T17:00",
+"priority": "MEDIUM",
+"road": "LANGSTAFF",
+"source": "city",
+"updated": "2026-12-10 16:56:00"
+},
+"fp": "5a2267f057b0"
+},
 "30421": {
 "event": {
 "cause": "a parade",
@@ -1333,6 +1333,29 @@
 "updated": "2026-12-10 11:36:00"
 },
 "fp": "539b1b304833"
+},
+"30473": {
+"event": {
+"cause": "an unknown cause",
+"created": "2026-12-10 17:04:00",
+"cross_street_1": "Don Reid",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30473",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Walkley eastbound reduced to 1 lane at Don Reid due to an unknown cause. Duration is unknown.",
+"lanes": "reduced to 1 lane",
+"lat": 45.382176,
+"lon": -75.634197,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "Walkley",
+"source": "city",
+"updated": "2026-12-10 17:04:00"
+},
+"fp": "f1da20e83787"
 }
 }
 }
