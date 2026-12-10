@@ -966,6 +966,29 @@
 },
 "fp": "b99aa7335cb9"
 },
+"30267": {
+"event": {
+"cause": "construction",
+"created": "2026-11-27 13:01:00",
+"cross_street_1": null,
+"cross_street_2": null,
+"direction": null,
+"event_id": "30267",
+"event_type": "CONSTRUCTION",
+"full_closure": true,
+"headline": "Fife Cres closed due to construction, Sunday December 13th between 7:00am and 5:00pm. Access for local traffic maintained.",
+"lanes": "closed",
+"lat": 45.391158,
+"lon": -75.6345,
+"planned_end": "2026-12-13T17:00",
+"planned_start": "2026-12-10T07:00",
+"priority": "MEDIUM",
+"road": "Crois Fife Cres",
+"source": "city",
+"updated": "2026-12-10 06:56:00"
+},
+"fp": "6a4385ebdf51"
+},
 "30301": {
 "event": {
 "cause": "construction",
@@ -1287,52 +1310,6 @@
 "updated": "2026-12-09 15:12:00"
 },
 "fp": "6a8b12524cee"
-},
-"30452": {
-"event": {
-"cause": "a collision",
-"created": "2026-12-09 17:25:00",
-"cross_street_1": "174",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30452",
-"event_type": "INCIDENT",
-"full_closure": true,
-"headline": "Canaan southbound closed at 174 due to a collision. Police are directing traffic. Duration is unknown.",
-"lanes": "closed",
-"lat": 45.524675,
-"lon": -75.335406,
-"planned_end": null,
-"planned_start": null,
-"priority": "HIGH",
-"road": "Canaan",
-"source": "city",
-"updated": "2026-12-09 17:25:00"
-},
-"fp": "9e8106b3654e"
-},
-"30453": {
-"event": {
-"cause": "a collision",
-"created": "2026-12-09 17:39:00",
-"cross_street_1": "Uplands",
-"cross_street_2": "McCarthy",
-"direction": null,
-"event_id": "30453",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Hunt Club eastbound reduced to 1 lane between Uplands and McCarthy due to a collision. Duration is unknown.",
-"lanes": "reduced to 1 lane",
-"lat": 45.346448,
-"lon": -75.663539,
-"planned_end": null,
-"planned_start": null,
-"priority": "HIGH",
-"road": "Hunt Club",
-"source": "city",
-"updated": "2026-12-09 17:39:00"
-},
-"fp": "0e812ff55af3"
 }
 }
 }
