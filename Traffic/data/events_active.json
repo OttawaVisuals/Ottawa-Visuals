@@ -1311,52 +1311,6 @@
 },
 "fp": "7d5471f8ff7a"
 },
-"30457": {
-"event": {
-"cause": "a disabled vehicle",
-"created": "2026-12-10 07:27:00",
-"cross_street_1": "Innes",
-"cross_street_2": "Nicholas",
-"direction": null,
-"event_id": "30457",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "417 westbound traffic heavy & slow between Innes and Nicholas due to a disabled vehicle. Expect delays or avoid area.",
-"lanes": "traffic heavy & slow",
-"lat": 45.414257,
-"lon": -75.609756,
-"planned_end": null,
-"planned_start": null,
-"priority": "UNKNOWN",
-"road": "417",
-"source": "city",
-"updated": "2026-12-10 07:27:00"
-},
-"fp": "bc5faa5ad8fc"
-},
-"30458": {
-"event": {
-"cause": "a disabled vehicle",
-"created": "2026-12-10 07:30:00",
-"cross_street_1": "Blair",
-"cross_street_2": "Nicholas",
-"direction": null,
-"event_id": "30458",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "417 westbound traffic heavy & slow between Blair and Nicholas due to a disabled vehicle. Expect delays or avoid area.",
-"lanes": "traffic heavy & slow",
-"lat": 45.435237,
-"lon": -75.598978,
-"planned_end": null,
-"planned_start": null,
-"priority": "HIGH",
-"road": "417",
-"source": "city",
-"updated": "2026-12-10 07:30:00"
-},
-"fp": "624ada826573"
-},
 "30459": {
 "event": {
 "cause": "unplanned construction",
@@ -1379,6 +1333,29 @@
 "updated": "2026-12-10 07:34:00"
 },
 "fp": "1e926ca1ebcf"
+},
+"30460": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-10 08:11:00",
+"cross_street_1": "Ch Richardson Side Rd",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30460",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Carp Rd lane reduction in both directions at Richardson Side Rd due to a collision.",
+"lanes": "lane reduction in both directions",
+"lat": 45.293207,
+"lon": -75.972108,
+"planned_end": null,
+"planned_start": null,
+"priority": "MEDIUM",
+"road": "Ch Carp Rd",
+"source": "city",
+"updated": "2026-12-10 08:11:00"
+},
+"fp": "d48338300e8c"
 }
 }
 }
