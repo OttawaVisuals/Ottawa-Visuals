@@ -83,6 +83,7 @@
           <li><strong>Most-used lines</strong>: shared time is estimated from consecutive play-by-play lineups, assigning half each interval to each endpoint lineup when it contains five skaters. These are not measured shifts; missing or incomplete lineups limit coverage.</li>
           <li><strong>Season replay</strong>: player leaders update through the regular season. During playoffs the boards explicitly show final regular-season leaders; playoff results and the bracket update separately.</li>
           <li><strong>Player pages</strong>: season lines and game logs come from the league's box-score feed. Shot maps include only shots with valid play-by-play coordinates.</li>
+          <li><strong>Player movement</strong>: built from the league's roster history and transaction feed. A trade becomes a line only when the feed names both clubs for the same player and date; one-sided or duplicate rows are ignored. Roster moves between seasons are inferred from which clubs a player appeared for, so they carry no exact date. Retirements are listed separately. The map basemap is a small local Natural Earth extract.</li>
           <li><strong>The Shin-Pad Shooter</strong> counts a shot attempt as blocked when the feed logs a
             blocked shot with that player as the shooter. Missed shots aren't in the feed, so attempts =
             shots on goal + blocked. <strong>The Rap Sheet</strong> counts penalty events by infraction.

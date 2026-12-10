@@ -23,6 +23,7 @@ through" date) and remembers the season you picked (`?season=` / localStorage).
 | `travel.html` | Animated, estimated 2025–26 regular-season itineraries for all eight teams, with road, air and airport-drive distances and times |
 | `recap.html` | 75-second replay of each completed regular season through playoffs and the champion finale, with modeled routes, playoff bracket, game highlights, counters and team trends |
 | `origins.html` | Zoomable player birthplace map with city-level locations and season selector |
+| `movement.html` | Player movement: a team network (one dot per player-team, one directional line per move between clubs) and a map view, with a team filter and period selector |
 | `methodology.html` | Data sources, stat definitions, known coverage limits and league shot patterns |
 
 ## Layout
