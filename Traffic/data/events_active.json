@@ -851,6 +851,75 @@
 },
 "fp": "93581ee33b0b"
 },
+"30128": {
+"event": {
+"cause": "construction",
+"created": "2026-11-19 13:28:00",
+"cross_street_1": "HUISMANS",
+"cross_street_2": "COLONIAL",
+"direction": null,
+"event_id": "30128",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "ROCKDALE periodic lane reductions in each direction between HUISMANS and COLONIAL due to construction, from December 14th to 18th.",
+"lanes": "periodic lane reductions in each direction",
+"lat": 45.410038,
+"lon": -75.382742,
+"planned_end": "2026-12-18T17:00",
+"planned_start": "2026-12-11T07:00",
+"priority": "LOW",
+"road": "ROCKDALE",
+"source": "city",
+"updated": "2026-12-11 06:56:00"
+},
+"fp": "48c5de7dc90c"
+},
+"30141": {
+"event": {
+"cause": "construction",
+"created": "2026-11-20 07:33:00",
+"cross_street_1": "LEITRIM",
+"cross_street_2": "DAVIDSON",
+"direction": null,
+"event_id": "30141",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "HAWTHORNE periodic lane reductions in each direction between LEITRIM and DAVIDSON due to construction, from December 14th to 18th. Flagpersons present.",
+"lanes": "periodic lane reductions in each direction",
+"lat": 45.340632,
+"lon": -75.578237,
+"planned_end": "2026-12-18T17:00",
+"planned_start": "2026-12-11T07:00",
+"priority": "MEDIUM",
+"road": "HAWTHORNE",
+"source": "city",
+"updated": "2026-12-11 06:56:00"
+},
+"fp": "e4c196c3835a"
+},
+"30142": {
+"event": {
+"cause": "construction",
+"created": "2026-11-20 07:49:00",
+"cross_street_1": null,
+"cross_street_2": null,
+"direction": null,
+"event_id": "30142",
+"event_type": "CONSTRUCTION",
+"full_closure": true,
+"headline": "Bosque Cres closed due to construction, from December 14th to 18th. Access for local traffic maintained.",
+"lanes": "closed",
+"lat": 45.508538,
+"lon": -75.454076,
+"planned_end": "2026-12-18T17:00",
+"planned_start": "2026-12-11T07:00",
+"priority": "LOW",
+"road": "Crois Bosque Cres",
+"source": "city",
+"updated": "2026-12-11 06:56:00"
+},
+"fp": "1bf554cb2d51"
+},
 "30144": {
 "event": {
 "cause": "construction",
@@ -920,6 +989,52 @@
 },
 "fp": "7feda785899d"
 },
+"30158": {
+"event": {
+"cause": "construction",
+"created": "2026-11-20 13:02:00",
+"cross_street_1": "OLD MONTREAL",
+"cross_street_2": "TREMBLES, AV DES",
+"direction": null,
+"event_id": "30158",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "PIERRETTE periodic lane reductions in each direction between OLD MONTREAL and TREMBLES, AV DES due to construction, from December 14th to 18th. Flagpersons present.",
+"lanes": "periodic lane reductions in each direction",
+"lat": 45.518498,
+"lon": -75.387202,
+"planned_end": "2026-12-18T17:00",
+"planned_start": "2026-12-11T07:00",
+"priority": "LOW",
+"road": "PIERRETTE",
+"source": "city",
+"updated": "2026-12-11 06:56:00"
+},
+"fp": "e5f2647f51e1"
+},
+"30208": {
+"event": {
+"cause": "construction",
+"created": "2026-11-24 11:21:00",
+"cross_street_1": "TREMBLES, AV DES",
+"cross_street_2": "LOCKWOOD",
+"direction": null,
+"event_id": "30208",
+"event_type": "CONSTRUCTION",
+"full_closure": true,
+"headline": "PIERRETTE closed between TREMBLES, AV DES and LOCKWOOD due to construction, December 14th and 15th. Access for local traffic maintained.",
+"lanes": "closed",
+"lat": 45.517038,
+"lon": -75.385288,
+"planned_end": "2026-12-15T17:00",
+"planned_start": "2026-12-11T07:00",
+"priority": "LOW",
+"road": "PIERRETTE",
+"source": "city",
+"updated": "2026-12-11 06:56:00"
+},
+"fp": "02c3e7435649"
+},
 "30235": {
 "event": {
 "cause": "construction",
@@ -942,6 +1057,29 @@
 "updated": "2026-11-27 06:56:00"
 },
 "fp": "2c5afde97c73"
+},
+"30266": {
+"event": {
+"cause": "construction",
+"created": "2026-11-27 12:58:00",
+"cross_street_1": "WELLINGTON",
+"cross_street_2": "SPENCER",
+"direction": null,
+"event_id": "30266",
+"event_type": "CONSTRUCTION",
+"full_closure": true,
+"headline": "ROSS closed between WELLINGTON and SPENCER due to construction, from December 14th to 18th. Access for local traffic maintained.",
+"lanes": "closed",
+"lat": 45.398565,
+"lon": -75.737358,
+"planned_end": "2026-12-18T17:00",
+"planned_start": "2026-12-11T07:00",
+"priority": "MEDIUM",
+"road": "ROSS",
+"source": "city",
+"updated": "2026-12-11 06:56:00"
+},
+"fp": "e00203cba86e"
 },
 "30267": {
 "event": {
@@ -1219,6 +1357,29 @@
 },
 "fp": "4d4c5775d670"
 },
+"30422": {
+"event": {
+"cause": "construction",
+"created": "2026-12-08 14:38:00",
+"cross_street_1": "SANDHILL",
+"cross_street_2": "MARCH",
+"direction": null,
+"event_id": "30422",
+"event_type": "CONSTRUCTION",
+"full_closure": true,
+"headline": "KLONDIKE closed between SANDHILL and MARCH due to construction. Follow the signed detour. From December 14th to 16th.",
+"lanes": "closed",
+"lat": 45.35737,
+"lon": -75.928945,
+"planned_end": "2026-12-16T17:00",
+"planned_start": "2026-12-11T07:00",
+"priority": "MEDIUM",
+"road": "KLONDIKE",
+"source": "city",
+"updated": "2026-12-11 06:56:00"
+},
+"fp": "883e018a924a"
+},
 "30425": {
 "event": {
 "cause": "construction",
@@ -1287,29 +1448,6 @@
 "updated": "2026-12-09 12:15:00"
 },
 "fp": "2b14fa58f429"
-},
-"30473": {
-"event": {
-"cause": "an unknown cause",
-"created": "2026-12-10 17:04:00",
-"cross_street_1": "Don Reid",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30473",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Walkley eastbound reduced to 1 lane at Don Reid due to an unknown cause. Duration is unknown.",
-"lanes": "reduced to 1 lane",
-"lat": 45.382176,
-"lon": -75.634197,
-"planned_end": null,
-"planned_start": null,
-"priority": "HIGH",
-"road": "Walkley",
-"source": "city",
-"updated": "2026-12-10 17:04:00"
-},
-"fp": "f1da20e83787"
 },
 "30478": {
 "event": {
