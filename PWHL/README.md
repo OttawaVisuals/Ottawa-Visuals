@@ -17,7 +17,7 @@ through" date) and remembers the season you picked (`?season=` / localStorage).
 | `pwhl.html` | Home: all-time league KPIs, a season-by-season summary, standings, player leaders, playoff bracket and rotating historical awards |
 | `teams.html` | Team cards, team oddities (roster age and height, hometown distance, name twins, shared birthdays, travel), goals for/against, special teams and attendance |
 | `team.html?code=OTT` | One team: historical record tiles, results, top contributors, home/away team and goalie shot maps, player award leaders, most-used lines, roster stats, game log, franchise leaders, current roster |
-| `players.html` | Player search and sortable tables of every skater and goalie |
+| `players.html` | Career quirks (club-hoppers, long layoffs, ironwomen, oldest and youngest, one-game wonders), player search and sortable tables of every skater and goalie |
 | `player.html?id=<player_id>` | One player: role tag, season tiles, game-by-game chart, shot map, goalie matchups, home/away split, best games, career table, game log |
 | `superlatives.html` | Tongue-in-cheek player awards (totals or per 60), historical team awards, the Rap Sheet, the Hall of Sustained Quirk |
 | `travel.html` | Animated, estimated 2025–26 regular-season itineraries for all eight teams, with road, air and airport-drive distances and times |

@@ -22,6 +22,7 @@
 })();
 </script>
 <link rel="stylesheet" href="pwhl.css?v=a11y-20261103">
+<link rel="stylesheet" href="pwhl-facts.css?v=facts-2">
 <!-- Shared Retrofit-style theme: re-points this page's tokens + top bar; adds light/dark/colour-blind switch -->
 <link rel="stylesheet" href="../assets/site-theme.css?v=a11y-20261103">
 <script src="../assets/site-theme.js?v=share-20261103"></script>
@@ -38,6 +39,12 @@
   <div id="load-error">Could not load this page. Check your connection and try again.</div>
 
   <div id="app" style="display:none;flex-direction:column;gap:30px;">
+    <div class="section" id="career-quirks">
+      <div class="section-head"><div><h2>Career quirks</h2>
+        <p>Club-hoppers, long layoffs, ironwomen, the oldest and youngest to play, and one-game wonders. All seasons.</p></div></div>
+      <div id="career-quirks-body" aria-live="polite"><p class="fact-note">Loading career quirks…</p></div>
+    </div>
+
     <div class="section">
     <div class="section-head">
       <div><h2>All players</h2><p>Players with a recorded game in the selected season. Click a column to sort, a name for the player page.</p></div>
@@ -84,6 +91,16 @@
   <span>Unofficial fan project, not affiliated with the PWHL · Data: PWHL / HockeyTech</span>
 </footer>
 
+<script src="career-quirks.js?v=quirks-1"></script>
+<script>
+fetch('data/json/pwhl_career_quirks.json?v=quirks-1')
+  .then(r => { if (!r.ok) throw Error(`Career quirks HTTP ${r.status}`); return r.json(); })
+  .then(d => window.careerQuirks(d, document.getElementById('career-quirks-body')))
+  .catch(err => {
+    console.error(err);
+    document.getElementById('career-quirks-body').textContent = 'Could not load the career quirks. Check your connection and try again.';
+  });
+</script>
 <script>
 const playerFilters = new URLSearchParams(location.search);
 let plKind = playerFilters.get('kind') === 'goalies' ? 'goalies' : 'skaters';

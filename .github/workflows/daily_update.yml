@@ -80,6 +80,9 @@ jobs:
       - name: Build team oddities
         run: python PWHL/scripts/build_team_oddities.py
 
+      - name: Build career quirks
+        run: python PWHL/scripts/build_career_quirks.py
+
       - name: Check PWHL counting regressions
         id: accuracy
         run: python -m unittest discover -s PWHL/tests -p "test_*.py"
