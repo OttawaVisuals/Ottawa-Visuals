@@ -1495,29 +1495,6 @@
 },
 "fp": "e45721198beb"
 },
-"30480": {
-"event": {
-"cause": "traffic signals not working",
-"created": "2026-12-11 07:27:00",
-"cross_street_1": "Scrivens",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30480",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Carling traffic disruptions at Scrivens due to traffic signals not working.",
-"lanes": "traffic disruptions",
-"lat": 45.356125,
-"lon": -75.802782,
-"planned_end": null,
-"planned_start": null,
-"priority": "LOW",
-"road": "Carling",
-"source": "city",
-"updated": "2026-12-11 07:27:00"
-},
-"fp": "12544479257e"
-},
 "30483": {
 "event": {
 "cause": "a disabled vehicle",
@@ -1540,6 +1517,29 @@
 "updated": "2026-12-11 09:45:00"
 },
 "fp": "20ed5e658946"
+},
+"30484": {
+"event": {
+"cause": "construction",
+"created": "2026-12-11 10:21:00",
+"cross_street_1": "Ottawa",
+"cross_street_2": "Gatineau",
+"direction": null,
+"event_id": "30484",
+"event_type": "CONSTRUCTION",
+"full_closure": true,
+"headline": "(PSPC) Alexandra Bridge closed between Ottawa and Gatineau due to construction, Friday December 11th and Monday December 14th between 9:30am and 2:30pm.",
+"lanes": "closed",
+"lat": 45.431433,
+"lon": -75.707815,
+"planned_end": "2026-12-11T14:30",
+"planned_start": "2026-12-11T09:30",
+"priority": "HIGH",
+"road": "Pont Alexandra Bridge",
+"source": "city",
+"updated": "2026-12-11 10:24:00"
+},
+"fp": "d968da4c78e4"
 }
 }
 }
