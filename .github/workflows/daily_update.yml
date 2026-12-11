@@ -66,6 +66,11 @@ jobs:
         # so no pip install is needed.
         run: python PWHL/scripts/build_dashboard_json.py
 
+      - name: Add streak and clock award fields
+        # Must run right after build_dashboard_json.py: it rewrites pwhl_awards.json
+        # with extra per-player fields (point streaks, buzzer/OT/early goals).
+        run: python PWHL/scripts/build_award_extras.py
+
       - name: Build historical home-page totals
         run: python PWHL/scripts/build_pwhl_overview.py
 

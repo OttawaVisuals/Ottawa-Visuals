@@ -19,7 +19,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="pwhl-teams.js?v=usability-1"></script>
 <script src="pwhl-core.js?v=nav-20261027"></script>
-<script src="pwhl-sections.js?v=accuracy-20261023"></script>
+<script src="pwhl-sections.js?v=awards-extras-1"></script>
 <script>
 // Apply theme before render to avoid a wrong-theme flash.
 (function(){
@@ -110,7 +110,7 @@ function renderSupSeason(sid) {
   renderRapSheet(sid);
 }
 PWHL.load(['meta', 'standings', 'awards', 'rapsheet', 'team_awards'], {
-  awards:'geography-awards-1', team_awards:'geography-awards-1'
+  awards:'awards-extras-1', team_awards:'geography-awards-1'
 }).then(() => {
   PWHL.fillHeader();
   const displayDate = d => new Date(d.slice(0, 10) + 'T12:00:00').toLocaleDateString('en-CA', { day:'numeric', month:'short', year:'numeric' });

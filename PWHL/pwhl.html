@@ -19,7 +19,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="pwhl-teams.js?v=usability-1"></script>
 <script src="pwhl-core.js?v=nav-20261027"></script>
-<script src="pwhl-sections.js?v=accuracy-20261023"></script>
+<script src="pwhl-sections.js?v=awards-extras-1"></script>
 <script>
 // Apply theme before render to avoid a wrong-theme flash.
 (function(){
@@ -156,7 +156,7 @@ function renderHomeSeason(sid) {
   renderGoalsChart(sid);
   renderLeaders(sid, currentLeaderStat);
 }
-PWHL.load(['meta', 'standings', 'leaders', 'games', 'bracket', 'awards', 'overview'], { overview:'season-summary-v1', awards:'geography-awards-1' }).then(() => {
+PWHL.load(['meta', 'standings', 'leaders', 'games', 'bracket', 'awards', 'overview'], { overview:'season-summary-v1', awards:'awards-extras-1' }).then(() => {
   PWHL.fillHeader();
   document.getElementById('app').style.display = 'flex';
   window.homeFacts(document.getElementById('did-you-know-body'));

@@ -12,7 +12,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="pwhl-teams.js?v=usability-1"></script>
 <script src="pwhl-core.js?v=nav-20261027"></script>
-<script src="pwhl-sections.js?v=accuracy-20261023"></script>
+<script src="pwhl-sections.js?v=awards-extras-1"></script>
 <script>
 // Apply theme before render to avoid a wrong-theme flash.
 (function(){
@@ -66,6 +66,7 @@
             playoff, matching the season picked). Players traded mid-season appear once, with
             their split rows summed (marked <code>*</code>); the feed also emits occasional
             exact-duplicate stat lines, which are dropped.</li>
+          <li><strong>Streak and clock awards</strong>: streaks count consecutive games in a player's game log within the selected season, in date order. Buzzer Beater counts goals in the last 30 seconds of a regulation period, Overtime Hero counts goals in any overtime period (shootouts excluded), and The Early Bird is the fastest goal after a period's opening faceoff, all from the play-by-play feed. The Blue-Line Bomber ranks defenders by goals. Goalies are not part of the skater awards.</li>
           <li>Per-60 rankings divide the stat by ice time (<code>stat × 3600 / seconds on ice</code>).
             Eligibility minimums scale with the season's length — roughly 8 games and 120 minutes
             over a full regular season, proportionally lower for a short playoff run — so a
