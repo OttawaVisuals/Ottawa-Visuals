@@ -667,75 +667,6 @@
 },
 "fp": "3c05306bcfee"
 },
-"30089": {
-"event": {
-"cause": "construction",
-"created": "2026-11-18 10:10:00",
-"cross_street_1": "SIMARD",
-"cross_street_2": "MEADOWGLEN",
-"direction": null,
-"event_id": "30089",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "BOYER closed between SIMARD and MEADOWGLEN due to construction, from November 27th to December 11th. Follow the signed detour. Access for local traffic maintained.",
-"lanes": "closed",
-"lat": 45.450173,
-"lon": -75.52281,
-"planned_end": "2026-12-11T17:00",
-"planned_start": "2026-11-24T00:00",
-"priority": "MEDIUM",
-"road": "BOYER",
-"source": "city",
-"updated": "2026-11-23 23:56:00"
-},
-"fp": "75c525d8725b"
-},
-"30090": {
-"event": {
-"cause": "construction",
-"created": "2026-11-18 10:26:00",
-"cross_street_1": "LOEPER",
-"cross_street_2": "INGE",
-"direction": null,
-"event_id": "30090",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "HEIDI closed between LOEPER and INGE due to construction, from December 7th to 11th. Access for local traffic maintained.",
-"lanes": "closed",
-"lat": 45.423573,
-"lon": -75.420288,
-"planned_end": "2026-12-11T17:00",
-"planned_start": "2026-12-04T07:00",
-"priority": "LOW",
-"road": "HEIDI",
-"source": "city",
-"updated": "2026-12-04 06:56:00"
-},
-"fp": "2154c00e04f9"
-},
-"30091": {
-"event": {
-"cause": "construction",
-"created": "2026-11-18 10:48:00",
-"cross_street_1": "O'TOOLE",
-"cross_street_2": "BEATON / DUNNING",
-"direction": null,
-"event_id": "30091",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "INNES closed between O'TOOLE and DUNNING due to construction, from December 7th to 11th. Follow the signed detour. Access for local traffic maintained.",
-"lanes": "closed",
-"lat": 45.479579,
-"lon": -75.421602,
-"planned_end": "2026-12-11T17:00",
-"planned_start": "2026-12-04T07:00",
-"priority": "HIGH",
-"road": "INNES",
-"source": "city",
-"updated": "2026-12-04 06:56:00"
-},
-"fp": "88c811c0d35e"
-},
 "30096": {
 "event": {
 "cause": "construction",
@@ -897,29 +828,6 @@
 },
 "fp": "1bf554cb2d51"
 },
-"30144": {
-"event": {
-"cause": "construction",
-"created": "2026-11-20 08:28:00",
-"cross_street_1": "Place Stelling Pl",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30144",
-"event_type": "CONSTRUCTION",
-"full_closure": false,
-"headline": "Inge Cres reduced to 1 lane in each direction at Stelling Pl due to construction, from December 7th to 11th. Flagpersons present. ",
-"lanes": "reduced to 1 lane in each direction",
-"lat": 45.426465,
-"lon": -75.423323,
-"planned_end": "2026-12-11T17:00",
-"planned_start": "2026-12-04T07:00",
-"priority": "LOW",
-"road": "Crois Inge Cres",
-"source": "city",
-"updated": "2026-12-04 06:56:00"
-},
-"fp": "619c81bfb072"
-},
 "30151": {
 "event": {
 "cause": "construction",
@@ -1080,29 +988,6 @@
 "updated": "2026-12-10 06:56:00"
 },
 "fp": "6a4385ebdf51"
-},
-"30301": {
-"event": {
-"cause": "construction",
-"created": "2026-11-30 12:52:00",
-"cross_street_1": "MAIN",
-"cross_street_2": "ROSEMERE",
-"direction": null,
-"event_id": "30301",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "SPRINGHURST closed between MAIN and ROSEMERE due to construction, until Friday December 11th. Access for local traffic maintained.",
-"lanes": "closed",
-"lat": 45.410361,
-"lon": -75.678747,
-"planned_end": "2026-12-11T17:00",
-"planned_start": "2026-11-30T00:00",
-"priority": "MEDIUM",
-"road": "SPRINGHURST",
-"source": "city",
-"updated": "2026-11-30 12:56:00"
-},
-"fp": "a4d1ea27e577"
 },
 "30302": {
 "event": {
@@ -1425,29 +1310,6 @@
 "updated": "2026-12-08 17:12:00"
 },
 "fp": "cbe1560fb20a"
-},
-"30488": {
-"event": {
-"cause": "a medical emergency",
-"created": "2026-12-11 15:44:00",
-"cross_street_1": "Wellington",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30488",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Parkdale northbound lane reduction at Wellington due to a medical emergency. Duration is unknown.",
-"lanes": "lane reduction",
-"lat": 45.400872,
-"lon": -75.729158,
-"planned_end": null,
-"planned_start": null,
-"priority": "HIGH",
-"road": "Parkdale",
-"source": "city",
-"updated": "2026-12-11 15:44:00"
-},
-"fp": "a1a11350719a"
 }
 }
 }
