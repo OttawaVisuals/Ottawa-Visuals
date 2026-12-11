@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <title>PWHL Teams — Ottawa Visuals</title>
-<meta name="description" content="Every PWHL team: historical records, goals, special teams and attendance, with a page per team."/>
+<meta name="description" content="Every PWHL team: roster oddities, historical records, goals, special teams and attendance, with a page per team."/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <link rel="icon" type="image/png" href="../assets/img/avatar.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -22,6 +22,7 @@
 })();
 </script>
 <link rel="stylesheet" href="pwhl.css?v=a11y-20261103">
+<link rel="stylesheet" href="pwhl-facts.css?v=facts-1">
 <!-- Shared Retrofit-style theme: re-points this page's tokens + top bar; adds light/dark/colour-blind switch -->
 <link rel="stylesheet" href="../assets/site-theme.css?v=a11y-20261103">
 <script src="../assets/site-theme.js?v=share-20261103"></script>
@@ -44,6 +45,12 @@
       <div class="filters"><select id="season-select" class="ov-select" aria-label="Season"></select></div>
     </div>
       <div class="team-grid" id="team-grid"></div>
+    </div>
+
+    <div class="section" id="team-oddities">
+      <div class="section-head"><div><h2>Team oddities</h2>
+        <p>Oldest and youngest rosters, who grew up closest to the rink, name twins, shared birthdays and more.</p></div></div>
+      <div id="team-oddities-body" aria-live="polite"><p class="fact-note">Loading team oddities…</p></div>
     </div>
 
     <div class="section">
@@ -101,6 +108,7 @@
   <span>Unofficial fan project, not affiliated with the PWHL · Data: PWHL / HockeyTech</span>
 </footer>
 
+<script src="team-oddities.js?v=oddities-1"></script>
 <script>
 // Team cards: record, points and goals, linking to team.html.
 function renderTeamGrid(sid) {
@@ -118,6 +126,7 @@ function renderTeamsSeason(sid) {
   renderGoalsChart(sid);
   renderSpecialTeamsChart(sid);
   renderAttendance(sid);
+  renderTeamOddities(sid);
 }
 PWHL.load(['meta', 'standings', 'games']).then(() => {
   PWHL.fillHeader();

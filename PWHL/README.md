@@ -15,7 +15,7 @@ through" date) and remembers the season you picked (`?season=` / localStorage).
 | Page | What's on it |
 |---|---|
 | `pwhl.html` | Home: all-time league KPIs, a season-by-season summary, standings, player leaders, playoff bracket and rotating historical awards |
-| `teams.html` | Team cards, goals for/against, special teams and attendance |
+| `teams.html` | Team cards, team oddities (roster age and height, hometown distance, name twins, shared birthdays, travel), goals for/against, special teams and attendance |
 | `team.html?code=OTT` | One team: historical record tiles, results, top contributors, home/away team and goalie shot maps, player award leaders, most-used lines, roster stats, game log, franchise leaders, current roster |
 | `players.html` | Player search and sortable tables of every skater and goalie |
 | `player.html?id=<player_id>` | One player: role tag, season tiles, game-by-game chart, shot map, goalie matchups, home/away split, best games, career table, game log |
