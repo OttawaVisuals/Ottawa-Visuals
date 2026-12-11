@@ -72,6 +72,11 @@ jobs:
       - name: Build historical team awards
         run: python PWHL/scripts/build_pwhl_team_awards.py
 
+      - name: Build origins odd-facts
+        # Uses the committed geonames_hometowns.json; rerun build_geonames_lookup.py
+        # by hand when new players with unseen hometowns appear.
+        run: python PWHL/scripts/build_origins_facts.py
+
       - name: Check PWHL counting regressions
         id: accuracy
         run: python -m unittest discover -s PWHL/tests -p "test_*.py"

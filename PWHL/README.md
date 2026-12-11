@@ -22,7 +22,7 @@ through" date) and remembers the season you picked (`?season=` / localStorage).
 | `superlatives.html` | Tongue-in-cheek player awards (totals or per 60), historical team awards, the Rap Sheet, the Hall of Sustained Quirk |
 | `travel.html` | Animated, estimated 2025–26 regular-season itineraries for all eight teams, with road, air and airport-drive distances and times |
 | `recap.html` | 75-second replay of each completed regular season through playoffs and the champion finale, with modeled routes, playoff bracket, game highlights, counters and team trends |
-| `origins.html` | Zoomable player birthplace map with city-level locations and season selector |
+| `origins.html` | Origins and oddities: players per country, province and state (total and per capita), smallest hometowns, same-town teammates, birthday twins, home-to-arena distance, plus the zoomable birthplace map with season selector |
 | `movement.html` | Player movement: a team network (one dot per player-team, one directional line per move between clubs) and a map view, with a team filter and period selector |
 | `methodology.html` | Data sources, stat definitions, known coverage limits and league shot patterns |
 

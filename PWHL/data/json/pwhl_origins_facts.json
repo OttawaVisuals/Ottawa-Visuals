@@ -1,0 +1,1553 @@
+{
+ "scope": "Every player in the PWHL stats feed, all seasons. Place = birthplace, or hometown where birthplace is blank.",
+ "players_total": 408,
+ "players_with_place": 405,
+ "countries": [
+  {
+   "country": "Canada",
+   "players": 191,
+   "per_million": 4.59
+  },
+  {
+   "country": "United States",
+   "players": 157,
+   "per_million": 0.46
+  },
+  {
+   "country": "Czechia",
+   "players": 12,
+   "per_million": 1.1
+  },
+  {
+   "country": "Sweden",
+   "players": 10,
+   "per_million": 0.94
+  },
+  {
+   "country": "Finland",
+   "players": 10,
+   "per_million": 1.77
+  },
+  {
+   "country": "Switzerland",
+   "players": 4,
+   "per_million": 0.44
+  },
+  {
+   "country": "Germany",
+   "players": 4,
+   "per_million": 0.05
+  },
+  {
+   "country": "Russia",
+   "players": 4,
+   "per_million": 0.03
+  },
+  {
+   "country": "Norway",
+   "players": 3,
+   "per_million": 0.53
+  },
+  {
+   "country": "Hungary",
+   "players": 2,
+   "per_million": 0.21
+  },
+  {
+   "country": "Austria",
+   "players": 2,
+   "per_million": 0.22
+  },
+  {
+   "country": "Denmark",
+   "players": 2,
+   "per_million": 0.33
+  },
+  {
+   "country": "Japan",
+   "players": 1,
+   "per_million": 0.01
+  },
+  {
+   "country": "France",
+   "players": 1,
+   "per_million": 0.01
+  },
+  {
+   "country": "Italy",
+   "players": 1,
+   "per_million": 0.02
+  },
+  {
+   "country": "Belarus",
+   "players": 1,
+   "per_million": 0.11
+  }
+ ],
+ "regions": [
+  {
+   "region": "Ontario",
+   "country": "Canada",
+   "players": 85,
+   "population": 14223942,
+   "per_million": 5.98
+  },
+  {
+   "region": "Minnesota",
+   "country": "United States",
+   "players": 49,
+   "population": 5706494,
+   "per_million": 8.59
+  },
+  {
+   "region": "Quebec",
+   "country": "Canada",
+   "players": 28,
+   "population": 8501833,
+   "per_million": 3.29
+  },
+  {
+   "region": "British Columbia",
+   "country": "Canada",
+   "players": 25,
+   "population": 5000879,
+   "per_million": 5.0
+  },
+  {
+   "region": "Michigan",
+   "country": "United States",
+   "players": 19,
+   "population": 10077331,
+   "per_million": 1.89
+  },
+  {
+   "region": "Alberta",
+   "country": "Canada",
+   "players": 16,
+   "population": 4262635,
+   "per_million": 3.75
+  },
+  {
+   "region": "Massachusetts",
+   "country": "United States",
+   "players": 16,
+   "population": 7029917,
+   "per_million": 2.28
+  },
+  {
+   "region": "New York",
+   "country": "United States",
+   "players": 14,
+   "population": 20201249,
+   "per_million": 0.69
+  },
+  {
+   "region": "Saskatchewan",
+   "country": "Canada",
+   "players": 13,
+   "population": 1132505,
+   "per_million": 11.48
+  },
+  {
+   "region": "Illinois",
+   "country": "United States",
+   "players": 11,
+   "population": 12812508,
+   "per_million": 0.86
+  },
+  {
+   "region": "Nova Scotia",
+   "country": "Canada",
+   "players": 10,
+   "population": 969383,
+   "per_million": 10.32
+  },
+  {
+   "region": "Manitoba",
+   "country": "Canada",
+   "players": 8,
+   "population": 1342153,
+   "per_million": 5.96
+  },
+  {
+   "region": "California",
+   "country": "United States",
+   "players": 6,
+   "population": 39538223,
+   "per_million": 0.15
+  },
+  {
+   "region": "Wisconsin",
+   "country": "United States",
+   "players": 5,
+   "population": 5893718,
+   "per_million": 0.85
+  },
+  {
+   "region": "Connecticut",
+   "country": "United States",
+   "players": 5,
+   "population": 3605944,
+   "per_million": 1.39
+  },
+  {
+   "region": "Pennsylvania",
+   "country": "United States",
+   "players": 4,
+   "population": 13002700,
+   "per_million": 0.31
+  },
+  {
+   "region": "Ohio",
+   "country": "United States",
+   "players": 4,
+   "population": 11799448,
+   "per_million": 0.34
+  },
+  {
+   "region": "New Jersey",
+   "country": "United States",
+   "players": 3,
+   "population": 9288994,
+   "per_million": 0.32
+  },
+  {
+   "region": "New Brunswick",
+   "country": "Canada",
+   "players": 3,
+   "population": 775610,
+   "per_million": 3.87
+  },
+  {
+   "region": "Vermont",
+   "country": "United States",
+   "players": 2,
+   "population": 643077,
+   "per_million": 3.11
+  },
+  {
+   "region": "Texas",
+   "country": "United States",
+   "players": 2,
+   "population": 29145505,
+   "per_million": 0.07
+  },
+  {
+   "region": "North Dakota",
+   "country": "United States",
+   "players": 2,
+   "population": 779094,
+   "per_million": 2.57
+  },
+  {
+   "region": "Missouri",
+   "country": "United States",
+   "players": 2,
+   "population": 6154913,
+   "per_million": 0.32
+  },
+  {
+   "region": "Newfoundland and Labrador",
+   "country": "Canada",
+   "players": 2,
+   "population": 510550,
+   "per_million": 3.92
+  },
+  {
+   "region": "Colorado",
+   "country": "United States",
+   "players": 2,
+   "population": 5773714,
+   "per_million": 0.35
+  },
+  {
+   "region": "Maryland",
+   "country": "United States",
+   "players": 2,
+   "population": 6177224,
+   "per_million": 0.32
+  },
+  {
+   "region": "Alaska",
+   "country": "United States",
+   "players": 1,
+   "population": 733391,
+   "per_million": 1.36
+  },
+  {
+   "region": "Louisiana",
+   "country": "United States",
+   "players": 1,
+   "population": 4657757,
+   "per_million": 0.21
+  },
+  {
+   "region": "Idaho",
+   "country": "United States",
+   "players": 1,
+   "population": 1839106,
+   "per_million": 0.54
+  },
+  {
+   "region": "Georgia",
+   "country": "United States",
+   "players": 1,
+   "population": 10711908,
+   "per_million": 0.09
+  },
+  {
+   "region": "Washington",
+   "country": "United States",
+   "players": 1,
+   "population": 7705281,
+   "per_million": 0.13
+  },
+  {
+   "region": "Prince Edward Island",
+   "country": "Canada",
+   "players": 1,
+   "population": 154331,
+   "per_million": 6.48
+  },
+  {
+   "region": "Rhode Island",
+   "country": "United States",
+   "players": 1,
+   "population": 1097379,
+   "per_million": 0.91
+  },
+  {
+   "region": "Florida",
+   "country": "United States",
+   "players": 1,
+   "population": 21538187,
+   "per_million": 0.05
+  },
+  {
+   "region": "New Hampshire",
+   "country": "United States",
+   "players": 1,
+   "population": 1377529,
+   "per_million": 0.73
+  },
+  {
+   "region": "Indiana",
+   "country": "United States",
+   "players": 1,
+   "population": 6785528,
+   "per_million": 0.15
+  }
+ ],
+ "per_capita_min_players": 2,
+ "smallest_hometowns": [
+  {
+   "place": "Napoleonville, Louisiana",
+   "population": 639,
+   "players": [
+    {
+     "id": "119",
+     "name": "Dominique Kremer",
+     "team": "MIN"
+    }
+   ]
+  },
+  {
+   "place": "Orangeville, Illinois",
+   "population": 756,
+   "players": [
+    {
+     "id": "329",
+     "name": "Tessa Janecke",
+     "team": "VGS"
+    }
+   ]
+  },
+  {
+   "place": "Columbiaville, Michigan",
+   "population": 782,
+   "players": [
+    {
+     "id": "151",
+     "name": "Emily Curlett",
+     "team": "NY"
+    }
+   ]
+  },
+  {
+   "place": "Deloraine, Manitoba",
+   "population": 1068,
+   "players": [
+    {
+     "id": "50",
+     "name": "Ashton Bell",
+     "team": "VAN"
+    }
+   ]
+  },
+  {
+   "place": "Spirit River, Alberta",
+   "population": 1157,
+   "players": [
+    {
+     "id": "251",
+     "name": "Dayle Ross",
+     "team": "NY"
+    }
+   ]
+  },
+  {
+   "place": "Elverson, Pennsylvania",
+   "population": 1314,
+   "players": [
+    {
+     "id": "267",
+     "name": "Ava Rinker",
+     "team": "SJ"
+    }
+   ]
+  },
+  {
+   "place": "Sun Valley, Idaho",
+   "population": 1422,
+   "players": [
+    {
+     "id": "13",
+     "name": "Hilary Knight",
+     "team": "SEA"
+    }
+   ]
+  },
+  {
+   "place": "Chappaqua, New York",
+   "population": 1436,
+   "players": [
+    {
+     "id": "6",
+     "name": "Aerin Frankel",
+     "team": "BOS"
+    }
+   ]
+  },
+  {
+   "place": "Marmora, Ontario",
+   "population": 1499,
+   "players": [
+    {
+     "id": "29",
+     "name": "Kennedy Marchment",
+     "team": "MTL"
+    }
+   ]
+  },
+  {
+   "place": "Saanichton, British Columbia",
+   "population": 1565,
+   "players": [
+    {
+     "id": "47",
+     "name": "Micah Zandee-Hart",
+     "team": "NY"
+    }
+   ]
+  }
+ ],
+ "hometowns_sized": 276,
+ "hometowns_unsized": 32,
+ "same_town": [
+  {
+   "place": "Mississauga, Ontario",
+   "count": 9,
+   "players": [
+    {
+     "id": "14",
+     "name": "Nicole Kosta",
+     "team": "BOS"
+    },
+    {
+     "id": "175",
+     "name": "Kelly Babstock",
+     "team": "BOS"
+    },
+    {
+     "id": "5",
+     "name": "Jessica DiGirolamo",
+     "team": "MTL"
+    },
+    {
+     "id": "87",
+     "name": "Jaime Bourbonnais",
+     "team": "NY"
+    },
+    {
+     "id": "265",
+     "name": "Alyssa Machado",
+     "team": "MIN"
+    },
+    {
+     "id": "356",
+     "name": "Carina DiAntonio",
+     "team": "NY"
+    },
+    {
+     "id": "397",
+     "name": "Laura Fuoco",
+     "team": "VAN"
+    },
+    {
+     "id": "428",
+     "name": "Cristina Cavaliere",
+     "team": "HAM"
+    },
+    {
+     "id": "393",
+     "name": "Alyssa Regalado",
+     "team": "TOR"
+    }
+   ],
+   "population": 717961
+  },
+  {
+   "place": "Toronto, Ontario",
+   "count": 8,
+   "players": [
+    {
+     "id": "11",
+     "name": "Sophie Jaques",
+     "team": "VAN"
+    },
+    {
+     "id": "150",
+     "name": "Taylor Baker",
+     "team": "NY"
+    },
+    {
+     "id": "169",
+     "name": "Claire Thompson",
+     "team": "VAN"
+    },
+    {
+     "id": "26",
+     "name": "Claire Dalton",
+     "team": "TOR"
+    },
+    {
+     "id": "3",
+     "name": "Emma Buckles",
+     "team": "OTT"
+    },
+    {
+     "id": "63",
+     "name": "Daryl Watts",
+     "team": "TOR"
+    },
+    {
+     "id": "271",
+     "name": "Tamara Giaquinto",
+     "team": "MTL"
+    },
+    {
+     "id": "339",
+     "name": "Issy Wunder",
+     "team": "VGS"
+    }
+   ],
+   "population": 2794356
+  },
+  {
+   "place": "Andover, Minnesota",
+   "count": 6,
+   "players": [
+    {
+     "id": "102",
+     "name": "Claire Butorac",
+     "team": "MIN"
+    },
+    {
+     "id": "286",
+     "name": "Peyton Hemp",
+     "team": "OTT"
+    },
+    {
+     "id": "123",
+     "name": "Maddie Rooney",
+     "team": "MIN"
+    },
+    {
+     "id": "266",
+     "name": "Madison Mashuga",
+     "team": "OTT"
+    },
+    {
+     "id": "302",
+     "name": "Maddy Clough",
+     "team": "MIN"
+    },
+    {
+     "id": "345",
+     "name": "Jamie Nelson",
+     "team": "TOR"
+    }
+   ],
+   "population": 32213
+  },
+  {
+   "place": "Burlington, Ontario",
+   "count": 6,
+   "players": [
+    {
+     "id": "118",
+     "name": "Emma Greco",
+     "team": "VAN"
+    },
+    {
+     "id": "67",
+     "name": "Renata Fast",
+     "team": "TOR"
+    },
+    {
+     "id": "73",
+     "name": "Emma Maltais",
+     "team": "TOR"
+    },
+    {
+     "id": "257",
+     "name": "Olivia Muhn",
+     "team": "HAM"
+    },
+    {
+     "id": "315",
+     "name": "Lauren Messier",
+     "team": "TOR"
+    },
+    {
+     "id": "364",
+     "name": "Kyla Josifovic",
+     "team": "DET"
+    }
+   ],
+   "population": 186948
+  },
+  {
+   "place": "Oakville, Ontario",
+   "count": 6,
+   "players": [
+    {
+     "id": "30",
+     "name": "Kristin O'Neill",
+     "team": "NY"
+    },
+    {
+     "id": "58",
+     "name": "Brianne Jenner",
+     "team": "OTT"
+    },
+    {
+     "id": "236",
+     "name": "Kendall Cooper",
+     "team": "LV"
+    },
+    {
+     "id": "143",
+     "name": "Taylor Davison",
+     "team": "OTT"
+    },
+    {
+     "id": "296",
+     "name": "Olivia Wallin",
+     "team": "DET"
+    },
+    {
+     "id": "389",
+     "name": "Reichen Kirchmair",
+     "team": "SJ"
+    }
+   ],
+   "population": 213759
+  },
+  {
+   "place": "Edina, Minnesota",
+   "count": 5,
+   "players": [
+    {
+     "id": "291",
+     "name": "Lily Delianedis",
+     "team": "SEA"
+    },
+    {
+     "id": "226",
+     "name": "Madeline Wethington",
+     "team": "OTT"
+    },
+    {
+     "id": "333",
+     "name": "Emma Peschel",
+     "team": "NY"
+    },
+    {
+     "id": "337",
+     "name": "Vivian Jungels",
+     "team": "OTT"
+    },
+    {
+     "id": "369",
+     "name": "Jane Kuehl",
+     "team": "TOR"
+    }
+   ],
+   "population": 50138
+  },
+  {
+   "place": "Richmond, British Columbia",
+   "count": 5,
+   "players": [
+    {
+     "id": "159",
+     "name": "Leah Lum",
+     "team": "MTL"
+    },
+    {
+     "id": "289",
+     "name": "Kathryn Reilly",
+     "team": "OTT"
+    },
+    {
+     "id": "301",
+     "name": "Katie Chan",
+     "team": "VAN"
+    },
+    {
+     "id": "370",
+     "name": "Tova Henderson",
+     "team": "MIN"
+    },
+    {
+     "id": "409",
+     "name": "Annalise Wong",
+     "team": "OTT"
+    }
+   ],
+   "population": 209937
+  },
+  {
+   "place": "Edmonton, Alberta",
+   "count": 5,
+   "players": [
+    {
+     "id": "10",
+     "name": "Jess Healey",
+     "team": "BOS"
+    },
+    {
+     "id": "160",
+     "name": "Alexandra Poznikoff",
+     "team": "MTL"
+    },
+    {
+     "id": "219",
+     "name": "Stephanie Markowski",
+     "team": "OTT"
+    },
+    {
+     "id": "224",
+     "name": "Danielle Serdachny",
+     "team": "SEA"
+    },
+    {
+     "id": "371",
+     "name": "Jaden Bogden",
+     "team": "BOS"
+    }
+   ],
+   "population": 1010899
+  },
+  {
+   "place": "Calgary, Alberta",
+   "count": 5,
+   "players": [
+    {
+     "id": "132",
+     "name": "Jessica Kondas",
+     "team": "TOR"
+    },
+    {
+     "id": "130",
+     "name": "Emma Keenan",
+     "team": "TOR"
+    },
+    {
+     "id": "427",
+     "name": "Payten Evans",
+     "team": "HAM"
+    },
+    {
+     "id": "375",
+     "name": "Gracie Gilkyson",
+     "team": "SEA"
+    },
+    {
+     "id": "387",
+     "name": "Gabriella Durante",
+     "team": "SEA"
+    }
+   ],
+   "population": 1306784
+  },
+  {
+   "place": "Lakeville, Minnesota",
+   "count": 3,
+   "players": [
+    {
+     "id": "79",
+     "name": "Maggie Flaherty",
+     "team": "MTL"
+    },
+    {
+     "id": "395",
+     "name": "Taylor Otremba",
+     "team": "OTT"
+    },
+    {
+     "id": "400",
+     "name": "Meredith Jensen",
+     "team": "MTL"
+    }
+   ],
+   "population": 60633
+  },
+  {
+   "place": "Thunder Bay, Ontario",
+   "count": 3,
+   "players": [
+    {
+     "id": "108",
+     "name": "Samantha Isbell",
+     "team": "OTT"
+    },
+    {
+     "id": "115",
+     "name": "Michela Cava",
+     "team": "VAN"
+    },
+    {
+     "id": "281",
+     "name": "Alexis Paddington",
+     "team": "NY"
+    }
+   ],
+   "population": 108843
+  },
+  {
+   "place": "Kingston, Ontario",
+   "count": 3,
+   "players": [
+    {
+     "id": "306",
+     "name": "Darcie Lappan",
+     "team": "VAN"
+    },
+    {
+     "id": "122",
+     "name": "Amanda Leveille",
+     "team": "MIN"
+    },
+    {
+     "id": "250",
+     "name": "Hannah Murphy",
+     "team": "SEA"
+    }
+   ],
+   "population": 132485
+  }
+ ],
+ "birthdays": {
+  "exact_twins": [
+   {
+    "date": "1997-06-23",
+    "players": [
+     {
+      "id": "239",
+      "name": "Anna Shokhina",
+      "team": "OTT"
+     },
+     {
+      "id": "134",
+      "name": "Carly Jackson",
+      "team": "SEA"
+     }
+    ]
+   },
+   {
+    "date": "1997-07-07",
+    "players": [
+     {
+      "id": "126",
+      "name": "Samantha Cogan",
+      "team": "TOR"
+     },
+     {
+      "id": "123",
+      "name": "Maddie Rooney",
+      "team": "MIN"
+     }
+    ]
+   },
+   {
+    "date": "1997-09-25",
+    "players": [
+     {
+      "id": "111",
+      "name": "Taylor Wenczkowski",
+      "team": "BOS"
+     },
+     {
+      "id": "42",
+      "name": "Abby Roque",
+      "team": "MTL"
+     }
+    ]
+   },
+   {
+    "date": "1998-02-18",
+    "players": [
+     {
+      "id": "19",
+      "name": "Emma Söderberg",
+      "team": "BOS"
+     },
+     {
+      "id": "143",
+      "name": "Taylor Davison",
+      "team": "OTT"
+     }
+    ]
+   },
+   {
+    "date": "1998-03-30",
+    "players": [
+     {
+      "id": "202",
+      "name": "Kelly Ann Nadeau",
+      "team": "MTL"
+     },
+     {
+      "id": "30",
+      "name": "Kristin O'Neill",
+      "team": "NY"
+     }
+    ]
+   },
+   {
+    "date": "1998-07-15",
+    "players": [
+     {
+      "id": "138",
+      "name": "Mikyla Grant-Mentis",
+      "team": "SEA"
+     },
+     {
+      "id": "215",
+      "name": "Jessica Adolfsson",
+      "team": "OTT"
+     }
+    ]
+   },
+   {
+    "date": "1999-02-13",
+    "players": [
+     {
+      "id": "5",
+      "name": "Jessica DiGirolamo",
+      "team": "MTL"
+     },
+     {
+      "id": "97",
+      "name": "Liz Schepers",
+      "team": "BOS"
+     }
+    ]
+   },
+   {
+    "date": "1999-05-24",
+    "players": [
+     {
+      "id": "105",
+      "name": "Brittyn Fleming",
+      "team": "MIN"
+     },
+     {
+      "id": "6",
+      "name": "Aerin Frankel",
+      "team": "BOS"
+     }
+    ]
+   },
+   {
+    "date": "1999-11-10",
+    "players": [
+     {
+      "id": "203",
+      "name": "Anna Wilgren",
+      "team": "SEA"
+     },
+     {
+      "id": "213",
+      "name": "Anneke Rankila",
+      "team": "TOR"
+     }
+    ]
+   },
+   {
+    "date": "1999-12-15",
+    "players": [
+     {
+      "id": "214",
+      "name": "Noemi Neubauerová",
+      "team": "TOR"
+     },
+     {
+      "id": "98",
+      "name": "Maureen Murphy",
+      "team": "MTL"
+     }
+    ]
+   },
+   {
+    "date": "2000-03-20",
+    "players": [
+     {
+      "id": "189",
+      "name": "Britta Curl-Salemme",
+      "team": "MIN"
+     },
+     {
+      "id": "26",
+      "name": "Claire Dalton",
+      "team": "TOR"
+     }
+    ]
+   },
+   {
+    "date": "2000-06-09",
+    "players": [
+     {
+      "id": "192",
+      "name": "Brooke McQuigge",
+      "team": "VAN"
+     },
+     {
+      "id": "205",
+      "name": "Sarah Fillier",
+      "team": "NY"
+     }
+    ]
+   },
+   {
+    "date": "2000-12-20",
+    "players": [
+     {
+      "id": "230",
+      "name": "Allyson Simpson",
+      "team": "NY"
+     },
+     {
+      "id": "248",
+      "name": "Anna Segedi",
+      "team": "VAN"
+     }
+    ]
+   },
+   {
+    "date": "2001-07-29",
+    "players": [
+     {
+      "id": "220",
+      "name": "Mannon McMahon",
+      "team": "OTT"
+     },
+     {
+      "id": "366",
+      "name": "Saskia Maurer",
+      "team": "VGS"
+     }
+    ]
+   },
+   {
+    "date": "2001-08-30",
+    "players": [
+     {
+      "id": "305",
+      "name": "Nina Jobst-Smith",
+      "team": "DET"
+     },
+     {
+      "id": "283",
+      "name": "Nicole Vallario",
+      "team": "NY"
+     }
+    ]
+   },
+   {
+    "date": "2002-04-14",
+    "players": [
+     {
+      "id": "245",
+      "name": "Kristýna Kaltounková",
+      "team": "NY"
+     },
+     {
+      "id": "328",
+      "name": "Abbey Murphy",
+      "team": "SEA"
+     }
+    ]
+   },
+   {
+    "date": "2002-04-29",
+    "players": [
+     {
+      "id": "420",
+      "name": "Lilli Welcke",
+      "team": "MIN"
+     },
+     {
+      "id": "332",
+      "name": "Nelli Laitinen",
+      "team": "HAM"
+     },
+     {
+      "id": "402",
+      "name": "Luisa Welcke",
+      "team": "BOS"
+     }
+    ]
+   },
+   {
+    "date": "2002-07-06",
+    "players": [
+     {
+      "id": "249",
+      "name": "Anne Cherkowski",
+      "team": "NY"
+     },
+     {
+      "id": "255",
+      "name": "Riley Brengman",
+      "team": "HAM"
+     }
+    ]
+   },
+   {
+    "date": "2002-08-22",
+    "players": [
+     {
+      "id": "317",
+      "name": "Kiara Zanon",
+      "team": "TOR"
+     },
+     {
+      "id": "359",
+      "name": "MK O'Brien",
+      "team": "DET"
+     }
+    ]
+   },
+   {
+    "date": "2002-11-22",
+    "players": [
+     {
+      "id": "342",
+      "name": "Thea Johansson",
+      "team": "VAN"
+     },
+     {
+      "id": "440",
+      "name": "Evelyne Blais-Savoie",
+      "team": "SJ"
+     }
+    ]
+   },
+   {
+    "date": "2003-05-26",
+    "players": [
+     {
+      "id": "251",
+      "name": "Dayle Ross",
+      "team": "NY"
+     },
+     {
+      "id": "282",
+      "name": "Callie Shanahan",
+      "team": "NY"
+     }
+    ]
+   },
+   {
+    "date": "2003-07-03",
+    "players": [
+     {
+      "id": "270",
+      "name": "Megan Warrener",
+      "team": "MTL"
+     },
+     {
+      "id": "315",
+      "name": "Lauren Messier",
+      "team": "TOR"
+     },
+     {
+      "id": "350",
+      "name": "Jules Constantinople",
+      "team": "VAN"
+     }
+    ]
+   },
+   {
+    "date": "2003-08-03",
+    "players": [
+     {
+      "id": "288",
+      "name": "Vita Poniatovskaia",
+      "team": "OTT"
+     },
+     {
+      "id": "250",
+      "name": "Hannah Murphy",
+      "team": "SEA"
+     },
+     {
+      "id": "374",
+      "name": "Kendall Butze",
+      "team": "VGS"
+     }
+    ]
+   },
+   {
+    "date": "2004-03-27",
+    "players": [
+     {
+      "id": "415",
+      "name": "Clara Yuhn",
+      "team": "MIN"
+     },
+     {
+      "id": "388",
+      "name": "Georgia Schiff",
+      "team": "DET"
+     },
+     {
+      "id": "394",
+      "name": "Maeve Kelly",
+      "team": "BOS"
+     }
+    ]
+   },
+   {
+    "date": "2004-04-12",
+    "players": [
+     {
+      "id": "368",
+      "name": "Katelyn Roberts",
+      "team": "NY"
+     },
+     {
+      "id": "340",
+      "name": "Sydney Morrow",
+      "team": "SEA"
+     }
+    ]
+   },
+   {
+    "date": "2004-07-14",
+    "players": [
+     {
+      "id": "355",
+      "name": "Elyssa Biederman",
+      "team": "HAM"
+     },
+     {
+      "id": "357",
+      "name": "Brooke Disher",
+      "team": "TOR"
+     }
+    ]
+   }
+  ],
+  "most_shared_days": [
+   {
+    "month": 1,
+    "day": 19,
+    "count": 5,
+    "players": [
+     {
+      "id": "27",
+      "name": "Jillian Dempsey",
+      "team": "BOS"
+     },
+     {
+      "id": "44",
+      "name": "Ella Shelton",
+      "team": "TOR"
+     },
+     {
+      "id": "416",
+      "name": "Ellie Kaiser",
+      "team": "MIN"
+     },
+     {
+      "id": "356",
+      "name": "Carina DiAntonio",
+      "team": "NY"
+     },
+     {
+      "id": "432",
+      "name": "Lotti Odnoga",
+      "team": "TOR"
+     }
+    ]
+   },
+   {
+    "month": 3,
+    "day": 27,
+    "count": 5,
+    "players": [
+     {
+      "id": "252",
+      "name": "Michelle Karvinen",
+      "team": "VAN"
+     },
+     {
+      "id": "415",
+      "name": "Clara Yuhn",
+      "team": "MIN"
+     },
+     {
+      "id": "386",
+      "name": "Ashley Messier",
+      "team": "VAN"
+     },
+     {
+      "id": "388",
+      "name": "Georgia Schiff",
+      "team": "DET"
+     },
+     {
+      "id": "394",
+      "name": "Maeve Kelly",
+      "team": "BOS"
+     }
+    ]
+   },
+   {
+    "month": 1,
+    "day": 13,
+    "count": 4,
+    "players": [
+     {
+      "id": "183",
+      "name": "Shay Maloney",
+      "team": "BOS"
+     },
+     {
+      "id": "47",
+      "name": "Micah Zandee-Hart",
+      "team": "NY"
+     },
+     {
+      "id": "370",
+      "name": "Tova Henderson",
+      "team": "MIN"
+     },
+     {
+      "id": "319",
+      "name": "Maggy Burbidge",
+      "team": "OTT"
+     }
+    ]
+   },
+   {
+    "month": 1,
+    "day": 25,
+    "count": 4,
+    "players": [
+     {
+      "id": "162",
+      "name": "Madison Bizal",
+      "team": "MIN"
+     },
+     {
+      "id": "46",
+      "name": "Olivia Zafuto",
+      "team": "BOS"
+     },
+     {
+      "id": "316",
+      "name": "Clara Van Wieren",
+      "team": "TOR"
+     },
+     {
+      "id": "330",
+      "name": "Laila Edwards",
+      "team": "SJ"
+     }
+    ]
+   },
+   {
+    "month": 4,
+    "day": 12,
+    "count": 4,
+    "players": [
+     {
+      "id": "133",
+      "name": "Lauriane Rougeau",
+      "team": "TOR"
+     },
+     {
+      "id": "17",
+      "name": "Theresa Schafzahl",
+      "team": "BOS"
+     },
+     {
+      "id": "368",
+      "name": "Katelyn Roberts",
+      "team": "NY"
+     },
+     {
+      "id": "340",
+      "name": "Sydney Morrow",
+      "team": "SEA"
+     }
+    ]
+   }
+  ],
+  "oldest": [
+   {
+    "id": "109",
+    "name": "Gigi Marvin",
+    "team": "BOS",
+    "dob": "1987-03-07"
+   },
+   {
+    "id": "80",
+    "name": "Ann-Sophie Bettez",
+    "team": "MTL",
+    "dob": "1987-11-14"
+   },
+   {
+    "id": "71",
+    "name": "Jocelyne Larocque",
+    "team": "OTT",
+    "dob": "1988-05-19"
+   }
+  ],
+  "youngest": [
+   {
+    "id": "360",
+    "name": "Tereza Pištěková",
+    "team": "OTT",
+    "dob": "2005-06-03"
+   },
+   {
+    "id": "335",
+    "name": "Sara Swiderski",
+    "team": "MIN",
+    "dob": "2004-11-11"
+   },
+   {
+    "id": "326",
+    "name": "Lara Beecher",
+    "team": "MIN",
+    "dob": "2004-11-10"
+   }
+  ],
+  "leap_day": [],
+  "players_with_dob": 408
+ },
+ "distance": {
+  "closest": [
+   {
+    "id": "295",
+    "name": "Marah Wagner",
+    "team": "SEA",
+    "km": 2,
+    "place": "Seattle, Washington",
+    "arena": "Climate Pledge Arena"
+   },
+   {
+    "id": "26",
+    "name": "Claire Dalton",
+    "team": "TOR",
+    "km": 3,
+    "place": "Toronto, Ontario",
+    "arena": "Coca-Cola Coliseum"
+   },
+   {
+    "id": "63",
+    "name": "Daryl Watts",
+    "team": "TOR",
+    "km": 3,
+    "place": "Toronto, Ontario",
+    "arena": "Coca-Cola Coliseum"
+   },
+   {
+    "id": "89",
+    "name": "Hannah Miller",
+    "team": "VAN",
+    "km": 4,
+    "place": "North Vancouver, British Columbia",
+    "arena": "Pacific Coliseum"
+   },
+   {
+    "id": "309",
+    "name": "Kimberly Newell",
+    "team": "VAN",
+    "km": 7,
+    "place": "Burnaby, British Columbia",
+    "arena": "Pacific Coliseum"
+   }
+  ],
+  "farthest": [
+   {
+    "id": "62",
+    "name": "Aneta Tejralová",
+    "team": "SEA",
+    "km": 8388,
+    "place": "Prague, Czechia",
+    "arena": "Climate Pledge Arena"
+   },
+   {
+    "id": "161",
+    "name": "Tereza Vanišová",
+    "team": "VAN",
+    "km": 8310,
+    "place": "Strakonice, Czechia",
+    "arena": "Pacific Coliseum"
+   },
+   {
+    "id": "288",
+    "name": "Vita Poniatovskaia",
+    "team": "OTT",
+    "km": 8148,
+    "place": "Chelyabinsk, Russia",
+    "arena": "Canadian Tire Centre"
+   },
+   {
+    "id": "240",
+    "name": "Fanuza Kadirova",
+    "team": "OTT",
+    "km": 7689,
+    "place": "Kukmor, Russia",
+    "arena": "Canadian Tire Centre"
+   },
+   {
+    "id": "324",
+    "name": "Emma Nuutinen",
+    "team": "SEA",
+    "km": 7659,
+    "place": "Vantaa, Finland",
+    "arena": "Climate Pledge Arena"
+   }
+  ],
+  "players_measured": 320
+ },
+ "attribution": "GeoNames cities500 + countryInfo (CC-BY 4.0, geonames.org); region populations: 2021 Canadian and 2020 US censuses."
+}

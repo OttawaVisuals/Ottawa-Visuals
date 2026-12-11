@@ -40,6 +40,14 @@ function originsRender(seasonId) {
   document.getElementById('origins-status').textContent = 'Select a marker for birthplace names and player count. Zoom in to separate nearby locations.';
 }
 
+fetch('data/json/pwhl_origins_facts.json?v=facts-1')
+  .then(r => { if (!r.ok) throw Error(`Origins facts HTTP ${r.status}`); return r.json(); })
+  .then(facts => window.originsFacts(facts, document.getElementById('origins-facts')))
+  .catch(err => {
+    console.error(err);
+    PWHL.showError(document.getElementById('origins-facts'), 'Could not load the origins facts. Check your connection and try again.');
+  });
+
 Promise.all([
   PWHL.load(['meta']),
   fetch('data/json/pwhl_season_recap.json?v=origins-1').then(r => {if(!r.ok) throw Error(`Origins data HTTP ${r.status}`);return r.json()}),

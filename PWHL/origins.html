@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>PWHL player origins — Ottawa Visuals</title>
-<meta name="description" content="Explore PWHL players’ birthplaces on an interactive map."/>
+<title>PWHL player origins and oddities — Ottawa Visuals</title>
+<meta name="description" content="Where PWHL players come from: smallest hometowns, same-town teammates, birthday twins, home-to-arena distance and a birthplace map."/>
 <link rel="icon" type="image/png" href="../assets/img/avatar.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -24,12 +24,14 @@
 <main class="report">
   <section class="hero origins-hero">
     <span class="eyebrow">PWHL · player origins</span>
-    <h1>Where players are from</h1>
+    <h1>Where players are from, and other oddities</h1>
     <div class="origins-toolbar">
       <p id="origins-summary">Loading birthplace data…</p>
       <label for="origins-season">Season <select class="ov-select" id="origins-season"></select></label>
     </div>
   </section>
+  <section id="origins-facts" class="fact-grid" aria-live="polite"><p class="origins-status">Loading the odd facts…</p></section>
+  <p id="origins-facts-source" class="origins-attribution-note"></p>
   <section class="card origins-map-card">
     <div id="origins-map" role="application" aria-label="Zoomable map of PWHL player birthplaces"></div>
     <p class="origins-attribution-note">Birthplace coordinates are town or city reference points. Map tiles and geodata © OpenStreetMap contributors, ODbL.</p>
@@ -38,6 +40,7 @@
 </main>
 <footer><span>Ottawa Visuals</span><span>Player data: PWHL / HockeyTech · Map data: OpenStreetMap</span></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="origins.js?v=mobile-audit-20261023"></script>
+<script src="origins-facts.js?v=facts-1"></script>
+<script src="origins.js?v=facts-1"></script>
 </body>
 </html>
