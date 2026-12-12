@@ -966,6 +966,29 @@
 },
 "fp": "6a4385ebdf51"
 },
+"30299": {
+"event": {
+"cause": "construction",
+"created": "2026-11-30 12:31:00",
+"cross_street_1": "Blair",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30299",
+"event_type": "CONSTRUCTION",
+"full_closure": true,
+"headline": "(LRT) 174 E/B Off-ramp closed at Blair due to construction, December 14th 8:00pm to December 15th 5:00am.\n",
+"lanes": "closed",
+"lat": 45.430841,
+"lon": -75.607296,
+"planned_end": "2026-12-15T05:00",
+"planned_start": "2026-12-11T20:00",
+"priority": "HIGH",
+"road": "174 E/B Off-ramp",
+"source": "city",
+"updated": "2026-12-11 19:56:00"
+},
+"fp": "01673c9568f0"
+},
 "30302": {
 "event": {
 "cause": "construction",
@@ -1310,6 +1333,144 @@
 "updated": "2026-12-11 17:18:00"
 },
 "fp": "00cfb472908f"
+},
+"30493": {
+"event": {
+"cause": "",
+"created": "2026-12-11 20:21:00",
+"cross_street_1": "HWY 7 (IC 145)",
+"cross_street_2": "WALKLEY RD (IC 110)",
+"direction": null,
+"event_id": "30493",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "Highway 417 Eastbound from Highway 7 to WALKLEY RD - Daily Construction. 1 Alternating Lane. Various ramps will be affected. 2026-12-14 06:00 to 2026-12-18 21:00",
+"lanes": "1 Alternating Lane(s)",
+"lat": 45.27704,
+"lon": -75.96443,
+"planned_end": "2026-12-18T21:00",
+"planned_start": "2026-12-14T06:00",
+"priority": "UNKNOWN",
+"road": "HWY 417",
+"source": "city",
+"updated": "2026-12-11 20:21:00"
+},
+"fp": "a78ab6a1ab50"
+},
+"30494": {
+"event": {
+"cause": "",
+"created": "2026-12-11 20:30:00",
+"cross_street_1": "HWY 7 (IC 145)",
+"cross_street_2": "CAMPBELL DR",
+"direction": null,
+"event_id": "30494",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "Highway 417 Eastbound from Highway 7 to CAMPBELL DR - Daily Construction. 1 Alternating Lane. Various ramps will be affected. 2026-12-14 06:00 to 2026-12-18 21:00",
+"lanes": "1 Alternating Lane(s)",
+"lat": 45.27704,
+"lon": -75.96443,
+"planned_end": "2026-12-18T21:00",
+"planned_start": "2026-12-14T06:00",
+"priority": "UNKNOWN",
+"road": "HWY 417",
+"source": "city",
+"updated": "2026-12-11 20:30:00"
+},
+"fp": "f184a13c0d7e"
+},
+"30495": {
+"event": {
+"cause": "",
+"created": "2026-12-11 20:30:00",
+"cross_street_1": "CARLING AVE / KIRKWOOD AVE (IC 124)",
+"cross_street_2": "PARKDALE AVE (IC 122)",
+"direction": null,
+"event_id": "30495",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "Highway 417 Eastbound from CARLING AVE / KIRKWOOD AVE to PARKDALE AVE - Continuous Construction. 1 Right Lane(s). 2026-12-16 10:00 to 2026-12-16 14:30",
+"lanes": "1 Right Lane(s)",
+"lat": 45.38393,
+"lon": -75.73985,
+"planned_end": "2026-12-16T14:30",
+"planned_start": "2026-12-16T10:00",
+"priority": "UNKNOWN",
+"road": "HWY 417",
+"source": "city",
+"updated": "2026-12-11 20:30:00"
+},
+"fp": "ecaa674bb8bb"
+},
+"30496": {
+"event": {
+"cause": "",
+"created": "2026-12-11 20:42:00",
+"cross_street_1": "3RD LINE RD",
+"cross_street_2": "ROGER STEVENS DR (IC 49)/CR 6",
+"direction": null,
+"event_id": "30496",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "Highway 416 Northbound from 3RD LINE RD to ROGER STEVENS DR /CR 6 - Daily Construction. 1 Left Lane(s). 2026-12-14 00:00 to 2026-12-18 12:00",
+"lanes": "1 Left Lane(s)",
+"lat": 45.12595,
+"lon": -75.67518,
+"planned_end": "2026-12-18T12:00",
+"planned_start": "2026-12-14T00:00",
+"priority": "UNKNOWN",
+"road": "HWY 416",
+"source": "city",
+"updated": "2026-12-11 20:42:00"
+},
+"fp": "aedfe077a349"
+},
+"30497": {
+"event": {
+"cause": "",
+"created": "2026-12-11 20:48:00",
+"cross_street_1": "ROGER STEVENS DR (IC 49)/CR 6",
+"cross_street_2": "3RD LINE RD",
+"direction": null,
+"event_id": "30497",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "Highway 416 Southbound from ROGER STEVENS DR /CR 6 to 3RD LINE RD - Daily Construction. 1 Left Lane(s). 2026-12-14 00:00 to 2026-12-18 12:00",
+"lanes": "1 Left Lane(s)",
+"lat": 45.14599,
+"lon": -75.6806,
+"planned_end": "2026-12-18T12:00",
+"planned_start": "2026-12-14T00:00",
+"priority": "UNKNOWN",
+"road": "HWY 416",
+"source": "city",
+"updated": "2026-12-11 20:48:00"
+},
+"fp": "02c8ae0707e8"
+},
+"30498": {
+"event": {
+"cause": "",
+"created": "2026-12-11 20:48:00",
+"cross_street_1": "CENTURY RD / PRINCE OF WALES DR (CR 73)",
+"cross_street_2": "L & G RD 43 (IC 34) (KEMPTVILLE)",
+"direction": null,
+"event_id": "30498",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "Highway 416 Southbound from CENTURY RD / PRINCE OF WALES DR to L & G RD 43 (KEMPTVILLE) - Daily Construction. 1 Alternating Lane. 2026-12-14 00:00 to 2026-12-18 12:00",
+"lanes": "1 Alternating Lane(s)",
+"lat": 45.19425,
+"lon": -75.72434,
+"planned_end": "2026-12-18T12:00",
+"planned_start": "2026-12-14T00:00",
+"priority": "UNKNOWN",
+"road": "HWY 416",
+"source": "city",
+"updated": "2026-12-11 20:48:00"
+},
+"fp": "ea8922bab2e9"
 }
 }
 }
