@@ -1380,51 +1380,51 @@
 },
 "fp": "ea8922bab2e9"
 },
-"30501": {
+"30504": {
 "event": {
-"cause": "",
-"created": "2026-12-14 06:45:00",
-"cross_street_1": "BRONSON AVE (IC 121A)",
-"cross_street_2": null,
+"cause": "high volume",
+"created": "2026-12-14 07:59:00",
+"cross_street_1": "Blair",
+"cross_street_2": "Nicholas",
 "direction": null,
-"event_id": "30501",
+"event_id": "30504",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "Highway 417 Westbound at BRONSON AVE - Collision. 1 right lane and right shoulder closed. ",
-"lanes": "1 right lane and right shoulder closed",
-"lat": 45.40489,
-"lon": -75.70192,
-"planned_end": null,
-"planned_start": null,
-"priority": "UNKNOWN",
-"road": "HWY 417",
-"source": "city",
-"updated": "2026-12-14 06:45:00"
-},
-"fp": "da1e5941a56c"
-},
-"30503": {
-"event": {
-"cause": "a collision",
-"created": "2026-12-14 07:10:00",
-"cross_street_1": "St-Laurent",
-"cross_street_2": "Bronson",
-"direction": null,
-"event_id": "30503",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "417 westbound traffic heavy & slow between St-Laurent and Bronson due to a collision. Expect delays or avoid area.",
+"headline": "174/417 westbound traffic heavy & slow between Blair and Nicholas due to high volume. Expect delays.",
 "lanes": "traffic heavy & slow",
-"lat": 45.420854,
-"lon": -75.630145,
+"lat": 45.43635,
+"lon": -75.596885,
 "planned_end": null,
 "planned_start": null,
 "priority": "HIGH",
-"road": "417",
+"road": "174/417",
 "source": "city",
-"updated": "2026-12-14 07:10:00"
+"updated": "2026-12-14 07:59:00"
 },
-"fp": "a1625a30a3d2"
+"fp": "4bc0970aecc4"
+},
+"30505": {
+"event": {
+"cause": "a disabled vehicle",
+"created": "2026-12-14 08:06:00",
+"cross_street_1": "Woodroffe",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30505",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Hunt Club eastbound right-turn lane reduced at Woodroffe due to a disabled vehicle.",
+"lanes": "right-turn lane closed",
+"lat": 45.328649,
+"lon": -75.748998,
+"planned_end": null,
+"planned_start": null,
+"priority": "LOW",
+"road": "Hunt Club",
+"source": "city",
+"updated": "2026-12-14 08:07:00"
+},
+"fp": "53f39334078d"
 }
 }
 }
