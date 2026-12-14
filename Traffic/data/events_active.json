@@ -966,6 +966,52 @@
 },
 "fp": "4208580b8167"
 },
+"30331": {
+"event": {
+"cause": "construction",
+"created": "2026-12-01 14:55:00",
+"cross_street_1": "FELICITY / CHEVRON",
+"cross_street_2": "SADDLERIDGE",
+"direction": null,
+"event_id": "30331",
+"event_type": "CONSTRUCTION",
+"full_closure": true,
+"headline": "JOSHUA closed between FELICITY / CHEVRON and SADDLERIDGE due to construction. From December 14th to 18th.",
+"lanes": "closed",
+"lat": 45.425876,
+"lon": -75.520139,
+"planned_end": "2026-12-18T17:00",
+"planned_start": "2026-12-14T07:00",
+"priority": "MEDIUM",
+"road": "JOSHUA",
+"source": "city",
+"updated": "2026-12-14 06:56:00"
+},
+"fp": "f8dd3980fb7b"
+},
+"30344": {
+"event": {
+"cause": "construction",
+"created": "2026-12-02 10:50:00",
+"cross_street_1": "SILVER",
+"cross_street_2": "HOLLINGTON",
+"direction": null,
+"event_id": "30344",
+"event_type": "CONSTRUCTION",
+"full_closure": true,
+"headline": "TRENTON closed between SILVER and HOLLINGTON due to construction, from December 17th to 24th. Access for local traffic maintained.",
+"lanes": "closed",
+"lat": 45.376604,
+"lon": -75.728139,
+"planned_end": "2026-12-24T17:00",
+"planned_start": "2026-12-14T07:00",
+"priority": "MEDIUM",
+"road": "TRENTON",
+"source": "city",
+"updated": "2026-12-14 06:56:00"
+},
+"fp": "a2316c54accf"
+},
 "30360": {
 "event": {
 "cause": "construction",
@@ -1356,6 +1402,29 @@
 "updated": "2026-12-14 06:45:00"
 },
 "fp": "da1e5941a56c"
+},
+"30503": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-14 07:10:00",
+"cross_street_1": "St-Laurent",
+"cross_street_2": "Bronson",
+"direction": null,
+"event_id": "30503",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "417 westbound traffic heavy & slow between St-Laurent and Bronson due to a collision. Expect delays or avoid area.",
+"lanes": "traffic heavy & slow",
+"lat": 45.420854,
+"lon": -75.630145,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "417",
+"source": "city",
+"updated": "2026-12-14 07:10:00"
+},
+"fp": "a1625a30a3d2"
 }
 }
 }
