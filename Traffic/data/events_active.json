@@ -1196,29 +1196,6 @@
 },
 "fp": "cbe1560fb20a"
 },
-"30485": {
-"event": {
-"cause": "construction",
-"created": "2026-12-11 10:25:00",
-"cross_street_1": null,
-"cross_street_2": null,
-"direction": null,
-"event_id": "30485",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "(PSPC) Alexandra Bridge closed due to construction, Monday December 14th between 9:30am and 2:30pm.",
-"lanes": "closed",
-"lat": 45.428765,
-"lon": -75.698556,
-"planned_end": "2026-12-14T14:30",
-"planned_start": "2026-12-14T09:30",
-"priority": "HIGH",
-"road": "Pont Alexandra Bridge",
-"source": "city",
-"updated": "2026-12-14 09:28:00"
-},
-"fp": "c6c4a6e334ab"
-},
 "30493": {
 "event": {
 "cause": "",
@@ -1356,6 +1333,29 @@
 "updated": "2026-12-11 20:48:00"
 },
 "fp": "ea8922bab2e9"
+},
+"30509": {
+"event": {
+"cause": "",
+"created": "2026-12-14 15:09:00",
+"cross_street_1": "VANIER PKWY/RIVERSIDE  (IC 117)",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30509",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Highway 417 Westbound RAMP at VANIER PKWY/RIVERSIDE - Flooding. All lanes closed. ",
+"lanes": "All lanes closed",
+"lat": 45.419119,
+"lon": -75.653646,
+"planned_end": null,
+"planned_start": null,
+"priority": "UNKNOWN",
+"road": "HWY 417",
+"source": "city",
+"updated": "2026-12-14 15:09:00"
+},
+"fp": "228eeb267512"
 }
 }
 }
