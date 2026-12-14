@@ -1242,6 +1242,29 @@
 },
 "fp": "cbe1560fb20a"
 },
+"30485": {
+"event": {
+"cause": "construction",
+"created": "2026-12-11 10:25:00",
+"cross_street_1": null,
+"cross_street_2": null,
+"direction": null,
+"event_id": "30485",
+"event_type": "CONSTRUCTION",
+"full_closure": true,
+"headline": "(PSPC) Alexandra Bridge closed due to construction, Monday December 14th between 9:30am and 2:30pm.",
+"lanes": "closed",
+"lat": 45.428765,
+"lon": -75.698556,
+"planned_end": "2026-12-14T14:30",
+"planned_start": "2026-12-14T09:30",
+"priority": "HIGH",
+"road": "Pont Alexandra Bridge",
+"source": "city",
+"updated": "2026-12-14 09:28:00"
+},
+"fp": "c6c4a6e334ab"
+},
 "30493": {
 "event": {
 "cause": "",
@@ -1380,29 +1403,6 @@
 },
 "fp": "ea8922bab2e9"
 },
-"30504": {
-"event": {
-"cause": "high volume",
-"created": "2026-12-14 07:59:00",
-"cross_street_1": "Blair",
-"cross_street_2": "Nicholas",
-"direction": null,
-"event_id": "30504",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "174/417 westbound traffic heavy & slow between Blair and Nicholas due to high volume. Expect delays.",
-"lanes": "traffic heavy & slow",
-"lat": 45.43635,
-"lon": -75.596885,
-"planned_end": null,
-"planned_start": null,
-"priority": "HIGH",
-"road": "174/417",
-"source": "city",
-"updated": "2026-12-14 07:59:00"
-},
-"fp": "4bc0970aecc4"
-},
 "30505": {
 "event": {
 "cause": "a disabled vehicle",
@@ -1425,6 +1425,29 @@
 "updated": "2026-12-14 08:07:00"
 },
 "fp": "53f39334078d"
+},
+"30506": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-14 09:19:00",
+"cross_street_1": "Grant Carman",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30506",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Merivale lane reductions in both directions at Grant Carman due to a collision.",
+"lanes": "lane reductions in both directions",
+"lat": 45.352475,
+"lon": -75.730994,
+"planned_end": null,
+"planned_start": null,
+"priority": "MEDIUM",
+"road": "Merivale",
+"source": "city",
+"updated": "2026-12-14 09:19:00"
+},
+"fp": "f7994fc504f1"
 }
 }
 }
