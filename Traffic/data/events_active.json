@@ -1127,6 +1127,29 @@
 },
 "fp": "cbe1560fb20a"
 },
+"30482": {
+"event": {
+"cause": "construction",
+"created": "2026-12-11 08:48:00",
+"cross_street_1": "BAY",
+"cross_street_2": "BOOTH",
+"direction": null,
+"event_id": "30482",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "ALBERT westbound reduced to 1 lane between BAY and BOOTH due to construction, Tuesday December 15th between 7:00am and 3:00pm. ",
+"lanes": "reduced to 1 lane",
+"lat": 45.417476,
+"lon": -75.70599,
+"planned_end": "2026-12-15T15:00",
+"planned_start": "2026-12-15T07:00",
+"priority": "MEDIUM",
+"road": "ALBERT",
+"source": "city",
+"updated": "2026-12-15 06:56:00"
+},
+"fp": "01557a71d551"
+},
 "30493": {
 "event": {
 "cause": "",
@@ -1287,6 +1310,29 @@
 "updated": "2026-12-14 16:18:00"
 },
 "fp": "94253f1ea758"
+},
+"30520": {
+"event": {
+"cause": "flooding",
+"created": "2026-12-15 06:50:00",
+"cross_street_1": "YORKS CORNERS",
+"cross_street_2": "GREGOIRE",
+"direction": null,
+"event_id": "30520",
+"event_type": "INCIDENT",
+"full_closure": true,
+"headline": "RAY WILSON closed between YORKS CORNERS and GREGOIRE due to flooding. Access for local traffic maintained.",
+"lanes": "closed",
+"lat": 45.237376,
+"lon": -75.419884,
+"planned_end": null,
+"planned_start": null,
+"priority": "LOW",
+"road": "RAY WILSON",
+"source": "city",
+"updated": "2026-12-15 06:50:00"
+},
+"fp": "9245412ea88e"
 }
 }
 }
