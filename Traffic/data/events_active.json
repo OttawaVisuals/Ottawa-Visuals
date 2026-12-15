@@ -1288,6 +1288,52 @@
 },
 "fp": "ea8922bab2e9"
 },
+"30508": {
+"event": {
+"cause": "construction",
+"created": "2026-12-14 13:08:00",
+"cross_street_1": "Place d'Orl\u00e9ans/Champlain",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30508",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "(LRT) 174 westbound reduced to 1 lane at Place d'Orl\u00e9ans/Champlain due to construction, December 15th and 16th between 10:00am and 3:00pm.",
+"lanes": "reduced to 1 lane",
+"lat": 45.483215,
+"lon": -75.509699,
+"planned_end": "2026-12-16T15:00",
+"planned_start": "2026-12-15T10:00",
+"priority": "HIGH",
+"road": "174",
+"source": "city",
+"updated": "2026-12-15 09:56:00"
+},
+"fp": "3a91a4acbfe6"
+},
+"30510": {
+"event": {
+"cause": "construction",
+"created": "2026-12-14 15:31:00",
+"cross_street_1": "Champlain",
+"cross_street_2": "Jeanne d'Arc",
+"direction": null,
+"event_id": "30510",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "(LRT) 174 westbound reduced to 1 lane between Champlain and Jeanne d'Arc due to construction. From 10:00am to 3:00pm, December 15th.",
+"lanes": "reduced to 1 lane",
+"lat": 45.480362,
+"lon": -75.517083,
+"planned_end": "2026-12-15T15:00",
+"planned_start": "2026-12-15T10:00",
+"priority": "HIGH",
+"road": "174",
+"source": "city",
+"updated": "2026-12-15 09:56:00"
+},
+"fp": "7b56bf5761de"
+},
 "30512": {
 "event": {
 "cause": "",
@@ -1334,28 +1380,51 @@
 },
 "fp": "9245412ea88e"
 },
-"30522": {
+"30524": {
 "event": {
-"cause": "a collision",
-"created": "2026-12-15 09:22:00",
-"cross_street_1": "Limebank",
-"cross_street_2": null,
+"cause": "a power outage",
+"created": "2026-12-15 10:01:00",
+"cross_street_1": "Baseline",
+"cross_street_2": "Viewmount",
 "direction": null,
-"event_id": "30522",
+"event_id": "30524",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "Earl Armstrong lane reductions at Limebank due to a collision.",
-"lanes": "lane reductions",
-"lat": 45.280648,
-"lon": -75.667153,
+"headline": "Fisher traffic disruptions between Baseline and Viewmount due to a power outage.",
+"lanes": "traffic disruptions",
+"lat": 45.371057,
+"lon": -75.716347,
 "planned_end": null,
 "planned_start": null,
-"priority": "LOW",
-"road": "Earl Armstrong",
+"priority": "MEDIUM",
+"road": "Fisher",
 "source": "city",
-"updated": "2026-12-15 09:29:00"
+"updated": "2026-12-15 10:01:00"
 },
-"fp": "798a97c18a2c"
+"fp": "be2011fa887c"
+},
+"30525": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-15 10:23:00",
+"cross_street_1": "St-Laurent",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30525",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "417 E/B off ramp left-turn lane closed at St-Laurent due to a collision.",
+"lanes": "left-turn lane closed",
+"lat": 45.419347,
+"lon": -75.634663,
+"planned_end": null,
+"planned_start": null,
+"priority": "MEDIUM",
+"road": "417 E/B off ramp",
+"source": "city",
+"updated": "2026-12-15 10:26:00"
+},
+"fp": "8acd6df31ef8"
 }
 }
 }
