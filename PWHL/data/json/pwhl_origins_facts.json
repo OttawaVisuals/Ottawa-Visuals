@@ -1,7 +1,7 @@
 {
  "scope": "Every player in the PWHL stats feed, all seasons. Place = birthplace, or hometown where birthplace is blank.",
- "players_total": 408,
- "players_with_place": 405,
+ "players_total": 409,
+ "players_with_place": 406,
  "countries": [
   {
    "country": "Canada",
@@ -29,6 +29,11 @@
    "per_million": 1.77
   },
   {
+   "country": "Russia",
+   "players": 5,
+   "per_million": 0.03
+  },
+  {
    "country": "Switzerland",
    "players": 4,
    "per_million": 0.44
@@ -37,11 +42,6 @@
    "country": "Germany",
    "players": 4,
    "per_million": 0.05
-  },
-  {
-   "country": "Russia",
-   "players": 4,
-   "per_million": 0.03
   },
   {
    "country": "Norway",
@@ -452,7 +452,7 @@
   }
  ],
  "hometowns_sized": 276,
- "hometowns_unsized": 32,
+ "hometowns_unsized": 33,
  "same_town": [
   {
    "place": "Mississauga, Ontario",
@@ -1460,7 +1460,7 @@
    }
   ],
   "leap_day": [],
-  "players_with_dob": 408
+  "players_with_dob": 409
  },
  "distance": {
   "closest": [
@@ -1547,7 +1547,7 @@
     "arena": "Climate Pledge Arena"
    }
   ],
-  "players_measured": 330
+  "players_measured": 343
  },
  "attribution": "GeoNames cities500 + countryInfo (CC-BY 4.0, geonames.org); region populations: 2021 Canadian and 2020 US censuses."
 }
