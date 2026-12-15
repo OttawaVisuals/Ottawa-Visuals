@@ -1127,29 +1127,6 @@
 },
 "fp": "cbe1560fb20a"
 },
-"30482": {
-"event": {
-"cause": "construction",
-"created": "2026-12-11 08:48:00",
-"cross_street_1": "BAY",
-"cross_street_2": "BOOTH",
-"direction": null,
-"event_id": "30482",
-"event_type": "CONSTRUCTION",
-"full_closure": false,
-"headline": "ALBERT westbound reduced to 1 lane between BAY and BOOTH due to construction, Tuesday December 15th between 7:00am and 3:00pm. ",
-"lanes": "reduced to 1 lane",
-"lat": 45.417476,
-"lon": -75.70599,
-"planned_end": "2026-12-15T15:00",
-"planned_start": "2026-12-15T07:00",
-"priority": "MEDIUM",
-"road": "ALBERT",
-"source": "city",
-"updated": "2026-12-15 06:56:00"
-},
-"fp": "01557a71d551"
-},
 "30493": {
 "event": {
 "cause": "",
@@ -1311,29 +1288,6 @@
 },
 "fp": "3a91a4acbfe6"
 },
-"30510": {
-"event": {
-"cause": "construction",
-"created": "2026-12-14 15:31:00",
-"cross_street_1": "Champlain",
-"cross_street_2": "Jeanne d'Arc",
-"direction": null,
-"event_id": "30510",
-"event_type": "CONSTRUCTION",
-"full_closure": false,
-"headline": "(LRT) 174 westbound reduced to 1 lane between Champlain and Jeanne d'Arc due to construction. From 10:00am to 3:00pm, December 15th.",
-"lanes": "reduced to 1 lane",
-"lat": 45.480362,
-"lon": -75.517083,
-"planned_end": "2026-12-15T15:00",
-"planned_start": "2026-12-15T10:00",
-"priority": "HIGH",
-"road": "174",
-"source": "city",
-"updated": "2026-12-15 09:56:00"
-},
-"fp": "7b56bf5761de"
-},
 "30512": {
 "event": {
 "cause": "",
@@ -1425,6 +1379,29 @@
 "updated": "2026-12-15 13:08:00"
 },
 "fp": "a3409ba5f716"
+},
+"30529": {
+"event": {
+"cause": "a disabled vehicle",
+"created": "2026-12-15 15:16:00",
+"cross_street_1": "Carling",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30529",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Bronson northbound reduced to 1 lane at Carling due to a disabled vehicle. Duration is unknown.",
+"lanes": "reduced to 1 lane",
+"lat": 45.401455,
+"lon": -75.69984,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "Bronson",
+"source": "city",
+"updated": "2026-12-15 15:16:00"
+},
+"fp": "e196cc8fcf3b"
 }
 }
 }
