@@ -851,29 +851,6 @@
 },
 "fp": "1c39ead61254"
 },
-"30361": {
-"event": {
-"cause": "construction",
-"created": "2026-12-03 10:12:00",
-"cross_street_1": "HARNETT",
-"cross_street_2": "MACKEY",
-"direction": null,
-"event_id": "30361",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "GALLAGHER closed between HARNETT and MACKEY due to construction, from December 7th to 16th. Follow the signed detour. Access for local traffic maintained. ",
-"lanes": "closed",
-"lat": 45.05458,
-"lon": -75.76797,
-"planned_end": "2026-12-16T17:00",
-"planned_start": "2026-12-04T07:00",
-"priority": "LOW",
-"road": "GALLAGHER",
-"source": "city",
-"updated": "2026-12-04 06:56:00"
-},
-"fp": "9437e13e6da5"
-},
 "30382": {
 "event": {
 "cause": "construction",
@@ -942,29 +919,6 @@
 "updated": "2026-12-09 06:45:00"
 },
 "fp": "e30373856256"
-},
-"30422": {
-"event": {
-"cause": "construction",
-"created": "2026-12-08 14:38:00",
-"cross_street_1": "SANDHILL",
-"cross_street_2": "MARCH",
-"direction": null,
-"event_id": "30422",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "KLONDIKE closed between SANDHILL and MARCH due to construction. Follow the signed detour. From December 14th to 16th.",
-"lanes": "closed",
-"lat": 45.35737,
-"lon": -75.928945,
-"planned_end": "2026-12-16T17:00",
-"planned_start": "2026-12-11T07:00",
-"priority": "MEDIUM",
-"road": "KLONDIKE",
-"source": "city",
-"updated": "2026-12-11 06:56:00"
-},
-"fp": "883e018a924a"
 },
 "30425": {
 "event": {
@@ -1196,29 +1150,6 @@
 },
 "fp": "6d9cbcb7fe6a"
 },
-"30544": {
-"event": {
-"cause": "a collision",
-"created": "2026-12-16 16:23:00",
-"cross_street_1": "McArthur",
-"cross_street_2": "Donald",
-"direction": null,
-"event_id": "30544",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "St. Laurent northbound reduced to 1 lane between McArthur and Donald due to a collision. Duration is unknown.",
-"lanes": "reduced to 1 lane",
-"lat": 45.430796,
-"lon": -75.640993,
-"planned_end": null,
-"planned_start": null,
-"priority": "HIGH",
-"road": "St. Laurent",
-"source": "city",
-"updated": "2026-12-16 16:23:00"
-},
-"fp": "54005311f5d0"
-},
 "30545": {
 "event": {
 "cause": "a disabled vehicle",
@@ -1241,6 +1172,29 @@
 "updated": "2026-12-16 16:25:00"
 },
 "fp": "e6028c7cd633"
+},
+"30546": {
+"event": {
+"cause": "a disabled vehicle",
+"created": "2026-12-16 16:48:00",
+"cross_street_1": "Bank",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30546",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Riverside southbound reduced to 1 lane at Bank due to a disabled vehicle. Duration is unknown.",
+"lanes": "reduced to 1 lane",
+"lat": 45.38925,
+"lon": -75.676816,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "Riverside",
+"source": "city",
+"updated": "2026-12-16 16:48:00"
+},
+"fp": "d8c628e51176"
 }
 }
 }
