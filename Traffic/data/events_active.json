@@ -897,6 +897,52 @@
 },
 "fp": "e30373856256"
 },
+"30418": {
+"event": {
+"cause": "construction",
+"created": "2026-12-08 10:49:00",
+"cross_street_1": "YOUNG",
+"cross_street_2": "EDGAR",
+"direction": null,
+"event_id": "30418",
+"event_type": "CONSTRUCTION",
+"full_closure": true,
+"headline": "FAIRMONT closed between YOUNG and EDGAR due to construction, from December 21st to 24th between 9:00am and 3:00pm.",
+"lanes": "closed",
+"lat": 45.399793,
+"lon": -75.720605,
+"planned_end": "2026-12-24T15:00",
+"planned_start": "2026-12-18T09:00",
+"priority": "MEDIUM",
+"road": "FAIRMONT",
+"source": "city",
+"updated": "2026-12-18 08:56:00"
+},
+"fp": "f58284e04f6f"
+},
+"30420": {
+"event": {
+"cause": "construction",
+"created": "2026-12-08 12:18:00",
+"cross_street_1": "SHERWOOD",
+"cross_street_2": "TYNDALL",
+"direction": null,
+"event_id": "30420",
+"event_type": "CONSTRUCTION",
+"full_closure": true,
+"headline": "HOLLAND closed between SHERWOOD and TYNDALL due to construction, December 22nd and 23rd between 9:00am and 3:00pm.",
+"lanes": "closed",
+"lat": 45.395178,
+"lon": -75.729191,
+"planned_end": "2026-12-23T15:00",
+"planned_start": "2026-12-18T09:00",
+"priority": "MEDIUM",
+"road": "HOLLAND",
+"source": "city",
+"updated": "2026-12-18 08:56:00"
+},
+"fp": "d1d740e9e74a"
+},
 "30425": {
 "event": {
 "cause": "construction",
@@ -1081,28 +1127,28 @@
 },
 "fp": "4cb3bdfd187b"
 },
-"30562": {
+"30564": {
 "event": {
-"cause": "",
-"created": "2026-12-18 07:27:00",
-"cross_street_1": "WALKLEY RD (IC 110)",
+"cause": "emergency repairs",
+"created": "2026-12-18 08:44:00",
+"cross_street_1": "Riverside",
 "cross_street_2": null,
 "direction": null,
-"event_id": "30562",
+"event_id": "30564",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "Highway 417 Eastbound ON-RAMP at WALKLEY RD - Collision. All lanes closed. ",
-"lanes": "All lanes closed",
-"lat": 45.399133,
-"lon": -75.594011,
+"headline": "Hunt Club eastbound left-turn lanes reduced at Riverside due to emergency repairs.",
+"lanes": "left-turn lanes closed",
+"lat": 45.33415,
+"lon": -75.695445,
 "planned_end": null,
 "planned_start": null,
-"priority": "UNKNOWN",
-"road": "HWY 417",
+"priority": "HIGH",
+"road": "Hunt Club",
 "source": "city",
-"updated": "2026-12-18 07:27:00"
+"updated": "2026-12-18 08:44:00"
 },
-"fp": "52014928e321"
+"fp": "1dd55e04c53d"
 }
 }
 }
