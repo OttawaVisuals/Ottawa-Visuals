@@ -1127,28 +1127,97 @@
 },
 "fp": "4cb3bdfd187b"
 },
-"30564": {
+"30565": {
 "event": {
-"cause": "emergency repairs",
-"created": "2026-12-18 08:44:00",
-"cross_street_1": "Riverside",
-"cross_street_2": null,
+"cause": "a power outage",
+"created": "2026-12-18 09:16:00",
+"cross_street_1": "Lamarche",
+"cross_street_2": "Mer Bleue/Jeanne d'Arc",
 "direction": null,
-"event_id": "30564",
+"event_id": "30565",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "Hunt Club eastbound left-turn lanes reduced at Riverside due to emergency repairs.",
-"lanes": "left-turn lanes closed",
-"lat": 45.33415,
-"lon": -75.695445,
+"headline": "Innes between Lamarche and Jeanne d\u2019Arc/Mer Bleue; \tMer Bleue/Jeanne d\u2019Arc between Brian Coburn and Orl\u00e9ans blvd traffic disruption due to a power outage\n",
+"lanes": "traffic disruptions",
+"lat": 45.456762,
+"lon": -75.511828,
 "planned_end": null,
 "planned_start": null,
 "priority": "HIGH",
-"road": "Hunt Club",
+"road": "Innes",
 "source": "city",
-"updated": "2026-12-18 08:44:00"
+"updated": "2026-12-18 10:00:00"
 },
-"fp": "1dd55e04c53d"
+"fp": "cbe0b44b8060"
+},
+"30566": {
+"event": {
+"cause": "maintenance",
+"created": "2026-12-18 09:23:00",
+"cross_street_1": "Halifax",
+"cross_street_2": "Harding",
+"direction": null,
+"event_id": "30566",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Walkley westbound reduced to 1 lane between Halifax and Harding due to maintenance.",
+"lanes": "reduced to 1 lane",
+"lat": 45.385273,
+"lon": -75.626729,
+"planned_end": null,
+"planned_start": null,
+"priority": "MEDIUM",
+"road": "Walkley",
+"source": "city",
+"updated": "2026-12-18 09:23:00"
+},
+"fp": "2c629bdee4ad"
+},
+"30567": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-18 09:44:00",
+"cross_street_1": "Slater",
+"cross_street_2": "Albert",
+"direction": null,
+"event_id": "30567",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Kent lane reduction between Slater and Albert due to a collision.",
+"lanes": "lane reduction",
+"lat": 45.418726,
+"lon": -75.702096,
+"planned_end": null,
+"planned_start": null,
+"priority": "LOW",
+"road": "Kent",
+"source": "city",
+"updated": "2026-12-18 09:44:00"
+},
+"fp": "f9097ba3c03d"
+},
+"30568": {
+"event": {
+"cause": "a disabled vehicle",
+"created": "2026-12-18 09:50:00",
+"cross_street_1": "Prince of Wales",
+"cross_street_2": "Ch River Rd",
+"direction": null,
+"event_id": "30568",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Strandherd/Earl Armstrong eastbound lane reduction between Prince of Wales and River Rd due to a disabled vehicle.",
+"lanes": "lane reduction",
+"lat": 45.269903,
+"lon": -75.702706,
+"planned_end": null,
+"planned_start": null,
+"priority": "LOW",
+"road": "Strandherd/Earl Armstrong",
+"source": "city",
+"updated": "2026-12-18 09:50:00"
+},
+"fp": "6f0cd72e9416"
 }
 }
 }
