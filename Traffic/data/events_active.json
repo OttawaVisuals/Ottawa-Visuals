@@ -1127,29 +1127,6 @@
 },
 "fp": "4cb3bdfd187b"
 },
-"30565": {
-"event": {
-"cause": "a power outage",
-"created": "2026-12-18 09:16:00",
-"cross_street_1": "Lamarche",
-"cross_street_2": "Mer Bleue/Jeanne d'Arc",
-"direction": null,
-"event_id": "30565",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Innes between Lamarche and Jeanne d\u2019Arc/Mer Bleue; \tMer Bleue/Jeanne d\u2019Arc between Brian Coburn and Orl\u00e9ans blvd traffic disruption due to a power outage\n",
-"lanes": "traffic disruptions",
-"lat": 45.456762,
-"lon": -75.511828,
-"planned_end": null,
-"planned_start": null,
-"priority": "HIGH",
-"road": "Innes",
-"source": "city",
-"updated": "2026-12-18 10:00:00"
-},
-"fp": "cbe0b44b8060"
-},
 "30566": {
 "event": {
 "cause": "maintenance",
@@ -1173,51 +1150,51 @@
 },
 "fp": "2c629bdee4ad"
 },
-"30567": {
+"30570": {
 "event": {
 "cause": "a collision",
-"created": "2026-12-18 09:44:00",
-"cross_street_1": "Slater",
-"cross_street_2": "Albert",
+"created": "2026-12-18 10:30:00",
+"cross_street_1": "LAURIER",
+"cross_street_2": "SLATER",
 "direction": null,
-"event_id": "30567",
+"event_id": "30570",
 "event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Kent lane reduction between Slater and Albert due to a collision.",
-"lanes": "lane reduction",
-"lat": 45.418726,
-"lon": -75.702096,
+"full_closure": true,
+"headline": "ELGIN northbound closed between LAURIER and SLATER due to a collision. Police are directing traffic.",
+"lanes": "closed",
+"lat": 45.421116,
+"lon": -75.69288,
 "planned_end": null,
 "planned_start": null,
-"priority": "LOW",
-"road": "Kent",
+"priority": "MEDIUM",
+"road": "ELGIN",
 "source": "city",
-"updated": "2026-12-18 09:44:00"
+"updated": "2026-12-18 10:30:00"
 },
-"fp": "f9097ba3c03d"
+"fp": "d99d58b60695"
 },
-"30568": {
+"30572": {
 "event": {
-"cause": "a disabled vehicle",
-"created": "2026-12-18 09:50:00",
-"cross_street_1": "Prince of Wales",
-"cross_street_2": "Ch River Rd",
+"cause": "a collision",
+"created": "2026-12-18 10:45:00",
+"cross_street_1": "METCALFE",
+"cross_street_2": "ELGIN",
 "direction": null,
-"event_id": "30568",
+"event_id": "30572",
 "event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Strandherd/Earl Armstrong eastbound lane reduction between Prince of Wales and River Rd due to a disabled vehicle.",
-"lanes": "lane reduction",
-"lat": 45.269903,
-"lon": -75.702706,
+"full_closure": true,
+"headline": "SLATER eastbound closed between METCALFE and ELGIN due to a collision.",
+"lanes": "closed",
+"lat": 45.42105,
+"lon": -75.695857,
 "planned_end": null,
 "planned_start": null,
-"priority": "LOW",
-"road": "Strandherd/Earl Armstrong",
+"priority": "MEDIUM",
+"road": "SLATER",
 "source": "city",
-"updated": "2026-12-18 09:50:00"
+"updated": "2026-12-18 10:45:00"
 },
-"fp": "6f0cd72e9416"
+"fp": "492cc5f61651"
 }
 }
 }
