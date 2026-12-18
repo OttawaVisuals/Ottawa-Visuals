@@ -1012,75 +1012,6 @@
 },
 "fp": "f184a13c0d7e"
 },
-"30496": {
-"event": {
-"cause": "",
-"created": "2026-12-11 20:42:00",
-"cross_street_1": "3RD LINE RD",
-"cross_street_2": "ROGER STEVENS DR (IC 49)/CR 6",
-"direction": null,
-"event_id": "30496",
-"event_type": "CONSTRUCTION",
-"full_closure": false,
-"headline": "Highway 416 Northbound from 3RD LINE RD to ROGER STEVENS DR /CR 6 - Daily Construction. 1 Left Lane(s). 2026-12-14 00:00 to 2026-12-18 12:00",
-"lanes": "1 Left Lane(s)",
-"lat": 45.12595,
-"lon": -75.67518,
-"planned_end": "2026-12-18T12:00",
-"planned_start": "2026-12-14T00:00",
-"priority": "UNKNOWN",
-"road": "HWY 416",
-"source": "city",
-"updated": "2026-12-11 20:42:00"
-},
-"fp": "aedfe077a349"
-},
-"30497": {
-"event": {
-"cause": "",
-"created": "2026-12-11 20:48:00",
-"cross_street_1": "ROGER STEVENS DR (IC 49)/CR 6",
-"cross_street_2": "3RD LINE RD",
-"direction": null,
-"event_id": "30497",
-"event_type": "CONSTRUCTION",
-"full_closure": false,
-"headline": "Highway 416 Southbound from ROGER STEVENS DR /CR 6 to 3RD LINE RD - Daily Construction. 1 Left Lane(s). 2026-12-14 00:00 to 2026-12-18 12:00",
-"lanes": "1 Left Lane(s)",
-"lat": 45.14599,
-"lon": -75.6806,
-"planned_end": "2026-12-18T12:00",
-"planned_start": "2026-12-14T00:00",
-"priority": "UNKNOWN",
-"road": "HWY 416",
-"source": "city",
-"updated": "2026-12-11 20:48:00"
-},
-"fp": "02c8ae0707e8"
-},
-"30498": {
-"event": {
-"cause": "",
-"created": "2026-12-11 20:48:00",
-"cross_street_1": "CENTURY RD / PRINCE OF WALES DR (CR 73)",
-"cross_street_2": "L & G RD 43 (IC 34) (KEMPTVILLE)",
-"direction": null,
-"event_id": "30498",
-"event_type": "CONSTRUCTION",
-"full_closure": false,
-"headline": "Highway 416 Southbound from CENTURY RD / PRINCE OF WALES DR to L & G RD 43 (KEMPTVILLE) - Daily Construction. 1 Alternating Lane. 2026-12-14 00:00 to 2026-12-18 12:00",
-"lanes": "1 Alternating Lane(s)",
-"lat": 45.19425,
-"lon": -75.72434,
-"planned_end": "2026-12-18T12:00",
-"planned_start": "2026-12-14T00:00",
-"priority": "UNKNOWN",
-"road": "HWY 416",
-"source": "city",
-"updated": "2026-12-11 20:48:00"
-},
-"fp": "ea8922bab2e9"
-},
 "30520": {
 "event": {
 "cause": "flooding",
@@ -1127,52 +1058,6 @@
 },
 "fp": "4cb3bdfd187b"
 },
-"30566": {
-"event": {
-"cause": "maintenance",
-"created": "2026-12-18 09:23:00",
-"cross_street_1": "Halifax",
-"cross_street_2": "Harding",
-"direction": null,
-"event_id": "30566",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Walkley westbound reduced to 1 lane between Halifax and Harding due to maintenance.",
-"lanes": "reduced to 1 lane",
-"lat": 45.385273,
-"lon": -75.626729,
-"planned_end": null,
-"planned_start": null,
-"priority": "MEDIUM",
-"road": "Walkley",
-"source": "city",
-"updated": "2026-12-18 09:23:00"
-},
-"fp": "2c629bdee4ad"
-},
-"30570": {
-"event": {
-"cause": "a collision",
-"created": "2026-12-18 10:30:00",
-"cross_street_1": "LAURIER",
-"cross_street_2": "SLATER",
-"direction": null,
-"event_id": "30570",
-"event_type": "INCIDENT",
-"full_closure": true,
-"headline": "ELGIN northbound closed between LAURIER and SLATER due to a collision. Police are directing traffic.",
-"lanes": "closed",
-"lat": 45.421116,
-"lon": -75.69288,
-"planned_end": null,
-"planned_start": null,
-"priority": "MEDIUM",
-"road": "ELGIN",
-"source": "city",
-"updated": "2026-12-18 10:30:00"
-},
-"fp": "d99d58b60695"
-},
 "30573": {
 "event": {
 "cause": "maintenance",
@@ -1195,6 +1080,29 @@
 "updated": "2026-12-18 11:40:00"
 },
 "fp": "7544956e42be"
+},
+"30575": {
+"event": {
+"cause": "a disabled vehicle",
+"created": "2026-12-18 12:42:00",
+"cross_street_1": "Leitrim",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30575",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Albion southbound lane reduction at Leitrim due to a disabled vehicle. Duration is unknown.",
+"lanes": "lane reduction",
+"lat": 45.32047,
+"lon": -75.623712,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "Albion",
+"source": "city",
+"updated": "2026-12-18 12:42:00"
+},
+"fp": "d8f62f336570"
 }
 }
 }
