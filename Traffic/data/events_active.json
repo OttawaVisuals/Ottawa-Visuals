@@ -1058,28 +1058,51 @@
 },
 "fp": "4cb3bdfd187b"
 },
-"30573": {
+"30577": {
 "event": {
-"cause": "maintenance",
-"created": "2026-12-18 11:40:00",
-"cross_street_1": "North River",
+"cause": "firefighting support operations",
+"created": "2026-12-18 15:31:00",
+"cross_street_1": null,
 "cross_street_2": null,
 "direction": null,
-"event_id": "30573",
+"event_id": "30577",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "Rideau/Montr\u00e9al rd traffic disruptions at North River due to maintenance.",
-"lanes": "traffic disruptions",
-"lat": 45.432948,
-"lon": -75.67003,
+"headline": "Alexandra Bridge lane reductions due to firefighting support operations. Duration is unknown.",
+"lanes": "lane reductions",
+"lat": 45.429083,
+"lon": -75.700565,
 "planned_end": null,
 "planned_start": null,
-"priority": "MEDIUM",
-"road": "Rideau/Montr\u00e9al rd",
+"priority": "HIGH",
+"road": "Pont Alexandra Bridge",
 "source": "city",
-"updated": "2026-12-18 11:40:00"
+"updated": "2026-12-18 15:31:00"
 },
-"fp": "7544956e42be"
+"fp": "673ec501cd7c"
+},
+"30578": {
+"event": {
+"cause": "a disabled vehicle",
+"created": "2026-12-18 15:36:00",
+"cross_street_1": "Teron",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30578",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "March southbound reduced to 1 lane at Teron due to a disabled vehicle. Duration is unknown.",
+"lanes": "reduced to 1 lane",
+"lat": 45.334415,
+"lon": -75.905232,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "March",
+"source": "city",
+"updated": "2026-12-18 15:36:00"
+},
+"fp": "13a96d15fa3a"
 }
 }
 }
