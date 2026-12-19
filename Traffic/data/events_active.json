@@ -1,28 +1,5 @@
 {
 "city": {
-"26267": {
-"event": {
-"cause": "construction",
-"created": "2026-03-13 15:25:00",
-"cross_street_1": "Churchill",
-"cross_street_2": "Kirkwood",
-"direction": null,
-"event_id": "26267",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "Clare eastbound closed between Churchill and Kirkwood due to construction until December 18th 7:00pm. Follow the signed detour.",
-"lanes": "closed",
-"lat": 45.387277,
-"lon": -75.750756,
-"planned_end": "2026-12-18T19:00",
-"planned_start": "2026-03-23T06:00",
-"priority": "MEDIUM",
-"road": "Clare",
-"source": "city",
-"updated": "2026-11-26 12:21:00"
-},
-"fp": "da406e0cf61d"
-},
 "26371": {
 "event": {
 "cause": "construction",
@@ -781,6 +758,29 @@
 "updated": "2026-12-17 14:03:00"
 },
 "fp": "4cb3bdfd187b"
+},
+"30581": {
+"event": {
+"cause": "",
+"created": "2026-12-18 19:27:00",
+"cross_street_1": "ELGIN ST",
+"cross_street_2": "ELGIN ST",
+"direction": null,
+"event_id": "30581",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "Highway 417 Eastbound from ELGIN ST to ELGIN ST - Nightly Construction. 1 Right Lane(s). Traffic will encounter right lane closure. 2026-12-20 21:00 to 2026-12-23 06:00",
+"lanes": "1 Right Lane(s)",
+"lat": 45.41175,
+"lon": -75.68503,
+"planned_end": "2026-12-23T06:00",
+"planned_start": "2026-12-20T21:00",
+"priority": "UNKNOWN",
+"road": "HWY 417",
+"source": "city",
+"updated": "2026-12-18 19:27:00"
+},
+"fp": "1153ac952bbd"
 }
 }
 }
