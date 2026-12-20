@@ -10925,29 +10925,37 @@
   "date": "2026-12-20",
   "weekday": 6,
   "corridors": {
+   "barrhaven|from_downtown": {
+    "am_peak_s": null,
+    "pm_peak_s": null,
+    "overnight_s": null,
+    "min_s": 1403,
+    "max_s": 1403,
+    "n": 1
+   },
    "barrhaven|to_downtown": {
     "am_peak_s": null,
     "pm_peak_s": null,
     "overnight_s": 1359,
     "min_s": 1313,
     "max_s": 1435,
-    "n": 6
+    "n": 7
    },
    "gatineau|from_downtown": {
     "am_peak_s": null,
     "pm_peak_s": null,
     "overnight_s": null,
     "min_s": 707,
-    "max_s": 707,
-    "n": 1
+    "max_s": 715,
+    "n": 2
    },
    "gatineau|to_downtown": {
     "am_peak_s": null,
     "pm_peak_s": null,
     "overnight_s": null,
     "min_s": 712,
-    "max_s": 712,
-    "n": 1
+    "max_s": 717,
+    "n": 2
    },
    "kanata|from_downtown": {
     "am_peak_s": null,
@@ -10955,7 +10963,7 @@
     "overnight_s": 971,
     "min_s": 961,
     "max_s": 994,
-    "n": 6
+    "n": 7
    },
    "kanata|to_downtown": {
     "am_peak_s": null,
@@ -10963,7 +10971,7 @@
     "overnight_s": 1053,
     "min_s": 1035,
     "max_s": 1074,
-    "n": 6
+    "n": 7
    },
    "orleans|from_downtown": {
     "am_peak_s": null,
@@ -10971,7 +10979,7 @@
     "overnight_s": 1019,
     "min_s": 1003,
     "max_s": 1061,
-    "n": 6
+    "n": 7
    },
    "orleans|to_downtown": {
     "am_peak_s": null,
@@ -10979,7 +10987,7 @@
     "overnight_s": 1007,
     "min_s": 987,
     "max_s": 1045,
-    "n": 6
+    "n": 7
    },
    "riverside|from_downtown": {
     "am_peak_s": null,
