@@ -598,29 +598,6 @@
 },
 "fp": "16da68e94b17"
 },
-"30550": {
-"event": {
-"cause": "construction",
-"created": "2026-12-17 11:14:00",
-"cross_street_1": "CUMBERLAND",
-"cross_street_2": "DALHOUSIE",
-"direction": null,
-"event_id": "30550",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "CLARENCE westbound closed between CUMBERLAND and DALHOUSIE due to construction, on Monday December 21st between 7:00am and 10:00am.",
-"lanes": "closed",
-"lat": 45.430527,
-"lon": -75.689575,
-"planned_end": "2026-12-21T10:00",
-"planned_start": "2026-12-21T07:00",
-"priority": "MEDIUM",
-"road": "CLARENCE",
-"source": "city",
-"updated": "2026-12-21 06:56:00"
-},
-"fp": "2a8d5d6cb7f5"
-},
 "30553": {
 "event": {
 "cause": "",
@@ -759,52 +736,6 @@
 },
 "fp": "e4fa3071e0dd"
 },
-"30594": {
-"event": {
-"cause": "a collision",
-"created": "2026-12-21 08:00:00",
-"cross_street_1": "Maplehill",
-"cross_street_2": "Longfields",
-"direction": null,
-"event_id": "30594",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Prince of Wales southbound lane reduction between Maplehill and Longfields due to a collision.",
-"lanes": "lane reduction",
-"lat": 45.249529,
-"lon": -75.710854,
-"planned_end": null,
-"planned_start": null,
-"priority": "LOW",
-"road": "Prince of Wales",
-"source": "city",
-"updated": "2026-12-21 08:00:00"
-},
-"fp": "ea45f36a47c3"
-},
-"30596": {
-"event": {
-"cause": "a collision",
-"created": "2026-12-21 09:14:00",
-"cross_street_1": "St-Patrick",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30596",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "King Edward northbound lane reduction at St-Patrick due to a collision.",
-"lanes": "lane reduction",
-"lat": 45.432497,
-"lon": -75.68879,
-"planned_end": null,
-"planned_start": null,
-"priority": "HIGH",
-"road": "King Edward",
-"source": "city",
-"updated": "2026-12-21 09:14:00"
-},
-"fp": "3e00f6f20bd1"
-},
 "30597": {
 "event": {
 "cause": "a collision",
@@ -828,51 +759,74 @@
 },
 "fp": "b35bf2510ef0"
 },
-"30598": {
+"30600": {
 "event": {
-"cause": "a collision",
-"created": "2026-12-21 09:31:00",
-"cross_street_1": "Loretta",
+"cause": "traffic signals not working",
+"created": "2026-12-21 09:56:00",
+"cross_street_1": "Moodie",
 "cross_street_2": null,
 "direction": null,
-"event_id": "30598",
+"event_id": "30600",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "Gladstone lane reductions in both directions at Loretta due to a collision.",
-"lanes": "lane reductions in both directions",
-"lat": 45.40336,
-"lon": -75.715702,
+"headline": "417 E/B off-ramp traffic disruptions at Moodie due to traffic signals not working.",
+"lanes": "traffic disruptions",
+"lat": 45.336395,
+"lon": -75.840985,
 "planned_end": null,
 "planned_start": null,
 "priority": "LOW",
-"road": "Gladstone",
+"road": "417 E/B off-ramp",
 "source": "city",
-"updated": "2026-12-21 09:31:00"
+"updated": "2026-12-21 09:56:00"
 },
-"fp": "f9f2248e25e6"
+"fp": "cfad523aa7fe"
 },
-"30599": {
+"30601": {
 "event": {
-"cause": "a collision",
-"created": "2026-12-21 09:43:00",
-"cross_street_1": "Nepean Crossroad center Entrance",
+"cause": "",
+"created": "2026-12-21 10:18:00",
+"cross_street_1": "WOODROFFE AVE (IC 127)",
+"cross_street_2": "METCALFE ST (IC 119A)",
+"direction": null,
+"event_id": "30601",
+"event_type": "CONSTRUCTION",
+"full_closure": false,
+"headline": "Highway 417 Eastbound from WOODROFFE AVE to METCALFE ST - Continuous Maintenance. 1 Left Lane(s). On/Off ramps will be closed one at a time as required. Detailed closure information is as follows: All days: 23:00-05:00. 2026-12-22 23:00 to 2026-12-23 05:00",
+"lanes": "1 Left Lane(s)",
+"lat": 45.36114,
+"lon": -75.76829,
+"planned_end": "2026-12-23T05:00",
+"planned_start": "2026-12-22T23:00",
+"priority": "UNKNOWN",
+"road": "HWY 417",
+"source": "city",
+"updated": "2026-12-21 10:18:00"
+},
+"fp": "601ac36b5ae0"
+},
+"30602": {
+"event": {
+"cause": "",
+"created": "2026-12-21 10:33:00",
+"cross_street_1": "METCALFE ST (IC 119A)",
 "cross_street_2": null,
 "direction": null,
-"event_id": "30599",
-"event_type": "INCIDENT",
+"event_id": "30602",
+"event_type": "CONSTRUCTION",
 "full_closure": false,
-"headline": "Merivale southbound reduced to 1 lane at Nepean Crossroads center Entrance due to a collision.",
-"lanes": "reduced to 1 lane",
-"lat": 45.336214,
-"lon": -75.724931,
-"planned_end": null,
-"planned_start": null,
-"priority": "MEDIUM",
-"road": "Merivale",
+"headline": "Highway 417 Eastbound On-ramp at METCALFE ST - Continuous Maintenance. 1 Right Lane(s). 2026-12-21 22:00 to 2026-12-21 23:00",
+"lanes": "1 Right Lane(s)",
+"lat": 45.41096,
+"lon": -75.68708,
+"planned_end": "2026-12-21T23:00",
+"planned_start": "2026-12-21T22:00",
+"priority": "UNKNOWN",
+"road": "HWY 417",
 "source": "city",
-"updated": "2026-12-21 09:43:00"
+"updated": "2026-12-21 10:33:00"
 },
-"fp": "7b9913a84014"
+"fp": "309f45091d6b"
 }
 }
 }
