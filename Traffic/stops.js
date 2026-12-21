@@ -35,7 +35,7 @@ function panel(id, title, note, wide = false, tall = false) {
   return `<article class="card ${wide ? 'wide' : ''}"><h3>${title}</h3><p class="note">${note}</p><div class="chart-box ${tall ? 'tall' : ''}"><canvas id="${id}" role="img" aria-label="${esc(title)}; values in the data table below"></canvas></div><div id="${id}-data"></div></article>`;
 }
 function mapPanel(title, note, tableTitle = 'Most recorded locations') {
-  return `<article class="card wide"><h3>${title}</h3><p class="note">${note}</p><div id="map" class="map" role="region" aria-label="${esc(title)}"></div><p class="map-note">Larger circles indicate more records; sizes are capped for readability. Select a point for its count. The location table provides a text alternative.</p><div class="table-wrap" id="locations"><p>${tableTitle}</p></div></article>`;
+  return `<article class="card wide"><h3>${title}</h3><p class="note">${note}</p><p class="note" id="map-slicer-note" aria-live="polite"></p><div id="map" class="map" role="region" aria-label="${esc(title)}"></div><p class="map-note">Larger circles indicate more records; sizes are capped for readability. Select a point for its count. The location table provides a text alternative.</p><div class="table-wrap" id="locations"><p>${tableTitle}</p></div></article>`;
 }
 function table(headers, rows, caption = '') {
   return `<table>${caption ? `<caption>${esc(caption)}</caption>` : ''}<thead><tr>${headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map((c,i)=>`<td class="${i ? 'num' : ''}">${esc(typeof c === 'number' && i ? fmt(c) : c ?? '—')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -94,12 +94,13 @@ function initState(name) {
     return settings[name]=initial;
   }
   if (name === 'revenue') { const init = {...REV_DEFAULTS}; if (name === initialSection) Object.keys(init).forEach(k=>{ if (params.has(k) && Number.isFinite(Number(params.get(k)))) init[k] = params.get(k); }); return settings[name] = init; }
-  const initial = name === 'collisions' ? {year:String(Math.max(...data.collisions.map(r=>r.year))),ward:'all'} : name === 'speed' || name === 'redlight' ? {year:String(Math.max(...data[name].months.map(r=>r[0]))),site:'all',metric:'total',...(name==='speed'?{monitor:''}:{})} : {year:'all',outcome:'all'};
+  const initial = name === 'collisions' ? {year:String(Math.max(...data.collisions.map(r=>r.year))),ward:'all',involved:'all',severity:'all',light:'all'} : name === 'speed' || name === 'redlight' ? {year:String(Math.max(...data[name].months.map(r=>r[0]))),site:'all',metric:'total',...(name==='speed'?{monitor:''}:{})} : {year:'all',outcome:'all'};
   if (name === initialSection) Object.keys(initial).forEach(k=>{if(params.has(k)) initial[k] = params.get(k);});
   const years = name === 'collisions' ? [...new Set(data.collisions.map(r=>r.year))] : data.police.years;
   if (name === 'stops' || name === 'drivers' || name === 'collisions') {
     if (!yearsOptions(years,name !== 'collisions').some(([v])=>v === initial.year)) initial.year = name === 'collisions' ? String(Math.max(...years)) : 'all';
     if (initial.outcome && !['all',...outcomes].includes(initial.outcome)) initial.outcome = 'all';
+    if (name === 'collisions') for (const [k,opts] of Object.entries(COLLISION_SLICERS)) if (!opts.some(([v])=>v === initial[k])) initial[k] = 'all';
   } else {
     const years = [...new Set(data[name].months.map(r=>r[0]))];
     if (!yearsOptions(years).some(([v])=>v === initial.year)) initial.year = String(Math.max(...years));
@@ -240,15 +241,27 @@ async function renderNews(token) {
     if (token === generation) $('news-body').innerHTML = '<p class="empty">The news log could not load. The City records below are unaffected.</p>';
   }
 }
+// Map slicers. Each point carries [[flagMask, count], ...]; flags: 1 pedestrian, 2 cyclist, 4 motorcycle, 8 fatal, 16 non-fatal injury, 32 dark/dusk.
+const COLLISION_SLICERS = {
+  involved:[['all','Everyone'],['pedestrian','Pedestrian involved'],['cyclist','Cyclist involved'],['motorcycle','Motorcycle involved']],
+  severity:[['all','Any severity'],['fatal','Fatal'],['injury','Non-fatal injury'],['harm','Fatal or injury']],
+  light:[['all','Any light'],['dark','Dark or dusk'],['day','Daylight or dawn']],
+};
+const INVOLVED_BIT = {pedestrian:1,cyclist:2,motorcycle:4};
+function collisionMask(state) {
+  return mask => (state.involved === 'all' || (mask & INVOLVED_BIT[state.involved]))
+    && (state.severity === 'all' || (state.severity === 'fatal' ? mask & 8 : state.severity === 'injury' ? mask & 16 : mask & 24))
+    && (state.light === 'all' || (state.light === 'dark' ? mask & 32 : !(mask & 32)));
+}
 async function renderCollisions(state, token) {
   const years = [...new Set(data.collisions.map(r=>r.year))].sort();
   const wards = [...new Set(data.collisions.map(r=>r.ward))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
   if (state.ward !== 'all' && !wards.includes(state.ward)) state.ward='all';
-  $('filters').innerHTML = select('year','Detailed record year',yearsOptions(years,false),state.year)+select('ward','Ward (2022–2026 boundaries)',[['all','All wards'],...wards.map(w=>[w,w])],state.ward);
+  $('filters').innerHTML = select('year','Detailed record year',yearsOptions(years,false),state.year)+select('ward','Ward (2022–2026 boundaries)',[['all','All wards'],...wards.map(w=>[w,w])],state.ward)+select('involved','Map: who is involved',COLLISION_SLICERS.involved,state.involved)+select('severity','Map: severity',COLLISION_SLICERS.severity,state.severity)+select('light','Map: light',COLLISION_SLICERS.light,state.light);
   $('section-kicker').textContent = '01 · Reported collisions';
   $('section-title').textContent = 'Where collisions happen, and who is involved';
   $('section-description').textContent = 'Detailed City records cover 2017–2022 and 2024. Newer OPS summaries are shown separately below.';
-  $('filter-scope').textContent = 'Year and ward affect the detailed summary, severity, impact types, parties and map. The trend retains all years for the selected ward. The OPS summaries are citywide and do not respond to these filters.';
+  $('filter-scope').textContent = 'Year and ward affect the detailed summary, severity, impact types, parties and map. The three “Map” slicers (who is involved, severity, light) filter the map and location table only. The trend retains all years for the selected ward. The OPS summaries are citywide and do not respond to these filters.';
   const wardRows = data.collisions.filter(r=>state.ward === 'all'||r.ward === state.ward);
   const selected = wardRows.filter(r=>r.year===Number(state.year));
   const total = sum(selected.map(r=>r.total));
@@ -274,7 +287,11 @@ async function renderCollisions(state, token) {
     if (!collisionCache.has(state.year)) collisionCache.set(state.year,loadJSON(`collisions-${state.year}.json`).catch(e=>{collisionCache.delete(state.year);throw e;}));
     const points = (await collisionCache.get(state.year)).filter(r=>state.ward==='all'||r[3]===state.ward);
     if (token !== generation) return;
-    mapPoints(points.map(r=>({name:r[0],lat:r[1],lon:r[2],n:r[4],detail:r[3]})),state.year);
+    const keep = collisionMask(state);
+    const slicers = ['involved','severity','light'].filter(k=>state[k] !== 'all').map(k=>COLLISION_SLICERS[k].find(([v])=>v === state[k])[1]);
+    const shown = points.map(r=>({name:r[0],lat:r[1],lon:r[2],detail:r[3],n:sum(r[4].filter(([m])=>keep(m)).map(x=>x[1]))})).filter(p=>p.n > 0);
+    $('map-slicer-note').textContent = slicers.length ? `Map filtered to: ${slicers.join(' · ')}. ${fmt(sum(shown.map(p=>p.n)))} collisions at ${fmt(shown.length)} locations.` : '';
+    mapPoints(shown,slicers.length ? `${state.year} · ${slicers.join(' · ')}` : state.year);
   } catch(e) {
     if (token === generation) $('map').innerHTML = '<p class="empty">Location data could not load. Change the year to retry. Summary charts remain available.</p>';
   }

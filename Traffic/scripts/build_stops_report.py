@@ -129,7 +129,7 @@ def collisions():
     result = []
     for path in sorted((DATA / "city/collisions").glob("*.csv")):
         year = int(path.stem)
-        groups, points = {}, Counter()
+        groups, points = {}, defaultdict(Counter)
         for row in read(path):
             node = nodes.get(row["geo_id"], {})
             ward = node.get("ward") or "Unknown / outside ward match"
@@ -147,9 +147,14 @@ def collisions():
                 g[field] += int(row[field] or 0)
                 g["missing_" + field] += int(not row[field])
             if row["lat"] and row["lon"]:
-                points[(row["location"], round(float(row["lat"]), 5), round(float(row["lon"]), 5), ward)] += 1
+                # Per-location tally keyed by a flag bitmask so any slicer combination is exact:
+                # 1 pedestrian, 2 cyclist, 4 motorcycle, 8 fatal, 16 non-fatal injury, 32 dark/dusk.
+                mask = (1 * (int(row["pedestrians"] or 0) > 0) + 2 * (int(row["bicycles"] or 0) > 0)
+                        + 4 * (int(row["motorcycles"] or 0) > 0) + 8 * (row["severity"] == "Fatal injury")
+                        + 16 * (row["severity"] == "Non-fatal injury") + 32 * (row["light"] in ("Dark", "Dusk")))
+                points[(row["location"], round(float(row["lat"]), 5), round(float(row["lon"]), 5), ward)][mask] += 1
         result.extend(groups.values())
-        write(OUT / f"collisions-{year}.json", [[*key, n] for key, n in points.items()])
+        write(OUT / f"collisions-{year}.json", [[*key, sorted(c.items())] for key, c in points.items()])
     return result
 
 

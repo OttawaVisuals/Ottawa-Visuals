@@ -45,7 +45,7 @@ class ReportChecks(unittest.TestCase):
                 raw_count = sum(1 for _ in csv.DictReader(stream))
             self.assertEqual(raw_count, sum(r["total"] for r in rows if r["year"] == year))
             locations = json.loads((ROOT / f"derived/stops_report/collisions-{year}.json").read_text(encoding="utf-8"))
-            self.assertLessEqual(sum(r[4] for r in locations), raw_count)
+            self.assertLessEqual(sum(c for r in locations for _, c in r[4]), raw_count)
 
     def test_camera_keys_and_missing_periods(self):
         for key in ["speed", "redlight"]:
