@@ -782,28 +782,97 @@
 },
 "fp": "ea45f36a47c3"
 },
-"30595": {
+"30596": {
 "event": {
 "cause": "a collision",
-"created": "2026-12-21 08:22:00",
-"cross_street_1": "Ch Montr\u00e9al Rd",
+"created": "2026-12-21 09:14:00",
+"cross_street_1": "St-Patrick",
 "cross_street_2": null,
 "direction": null,
-"event_id": "30595",
+"event_id": "30596",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "174 eastbound lane reduction at Montr\u00e9al Rd due to a collision.",
+"headline": "King Edward northbound lane reduction at St-Patrick due to a collision.",
 "lanes": "lane reduction",
-"lat": 45.45433,
-"lon": -75.581435,
+"lat": 45.432497,
+"lon": -75.68879,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "King Edward",
+"source": "city",
+"updated": "2026-12-21 09:14:00"
+},
+"fp": "3e00f6f20bd1"
+},
+"30597": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-21 09:19:00",
+"cross_street_1": "Riverside/Limebank",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30597",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "River Rd southbound lane reduction at Riverside/Limebank due to a collision.",
+"lanes": "lane reduction",
+"lat": 45.321367,
+"lon": -75.688914,
 "planned_end": null,
 "planned_start": null,
 "priority": "LOW",
-"road": "174",
+"road": "Ch River Rd",
 "source": "city",
-"updated": "2026-12-21 08:22:00"
+"updated": "2026-12-21 09:19:00"
 },
-"fp": "705004d5c1cf"
+"fp": "b35bf2510ef0"
+},
+"30598": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-21 09:31:00",
+"cross_street_1": "Loretta",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30598",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Gladstone lane reductions in both directions at Loretta due to a collision.",
+"lanes": "lane reductions in both directions",
+"lat": 45.40336,
+"lon": -75.715702,
+"planned_end": null,
+"planned_start": null,
+"priority": "LOW",
+"road": "Gladstone",
+"source": "city",
+"updated": "2026-12-21 09:31:00"
+},
+"fp": "f9f2248e25e6"
+},
+"30599": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-21 09:43:00",
+"cross_street_1": "Nepean Crossroad center Entrance",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30599",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Merivale southbound reduced to 1 lane at Nepean Crossroads center Entrance due to a collision.",
+"lanes": "reduced to 1 lane",
+"lat": 45.336214,
+"lon": -75.724931,
+"planned_end": null,
+"planned_start": null,
+"priority": "MEDIUM",
+"road": "Merivale",
+"source": "city",
+"updated": "2026-12-21 09:43:00"
+},
+"fp": "7b9913a84014"
 }
 }
 }
