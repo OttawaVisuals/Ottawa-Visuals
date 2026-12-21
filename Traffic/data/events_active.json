@@ -735,6 +735,75 @@
 "updated": "2026-12-18 23:18:00"
 },
 "fp": "ff0d7e1d5346"
+},
+"30586": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-21 06:25:00",
+"cross_street_1": "Greenbank",
+"cross_street_2": "Rockway",
+"direction": null,
+"event_id": "30586",
+"event_type": "INCIDENT",
+"full_closure": true,
+"headline": "Baseline closed between Greenbank and Rockway due to a collision.",
+"lanes": "closed",
+"lat": 45.341031,
+"lon": -75.788037,
+"planned_end": null,
+"planned_start": null,
+"priority": "MEDIUM",
+"road": "Baseline",
+"source": "city",
+"updated": "2026-12-21 06:25:00"
+},
+"fp": "e4fa3071e0dd"
+},
+"30587": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-21 06:28:00",
+"cross_street_1": "Rochester",
+"cross_street_2": "Metcalfe",
+"direction": null,
+"event_id": "30587",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "417 eastbound traffic heavy & slow between Rochester and Metcalfe due to a collision. Expect delays or avoid area.",
+"lanes": "traffic heavy & slow",
+"lat": 45.403878,
+"lon": -75.70625,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "417",
+"source": "city",
+"updated": "2026-12-21 06:28:00"
+},
+"fp": "7f64f9b69ce0"
+},
+"30588": {
+"event": {
+"cause": "a disabled vehicle",
+"created": "2026-12-21 06:34:00",
+"cross_street_1": "Hunt Club",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30588",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Merivale southbound lane reduction at Hunt Club due to a disabled vehicle.",
+"lanes": "lane reduction",
+"lat": 45.334673,
+"lon": -75.724031,
+"planned_end": null,
+"planned_start": null,
+"priority": "MEDIUM",
+"road": "Merivale",
+"source": "city",
+"updated": "2026-12-21 06:34:00"
+},
+"fp": "df86e143cb65"
 }
 }
 }
