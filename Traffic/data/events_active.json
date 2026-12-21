@@ -736,52 +736,6 @@
 },
 "fp": "e4fa3071e0dd"
 },
-"30597": {
-"event": {
-"cause": "a collision",
-"created": "2026-12-21 09:19:00",
-"cross_street_1": "Riverside/Limebank",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30597",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "River Rd southbound lane reduction at Riverside/Limebank due to a collision.",
-"lanes": "lane reduction",
-"lat": 45.321367,
-"lon": -75.688914,
-"planned_end": null,
-"planned_start": null,
-"priority": "LOW",
-"road": "Ch River Rd",
-"source": "city",
-"updated": "2026-12-21 09:19:00"
-},
-"fp": "b35bf2510ef0"
-},
-"30600": {
-"event": {
-"cause": "traffic signals not working",
-"created": "2026-12-21 09:56:00",
-"cross_street_1": "Moodie",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30600",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "417 E/B off-ramp traffic disruptions at Moodie due to traffic signals not working.",
-"lanes": "traffic disruptions",
-"lat": 45.336395,
-"lon": -75.840985,
-"planned_end": null,
-"planned_start": null,
-"priority": "LOW",
-"road": "417 E/B off-ramp",
-"source": "city",
-"updated": "2026-12-21 09:56:00"
-},
-"fp": "cfad523aa7fe"
-},
 "30601": {
 "event": {
 "cause": "",
@@ -827,6 +781,29 @@
 "updated": "2026-12-21 10:33:00"
 },
 "fp": "309f45091d6b"
+},
+"30603": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-21 10:58:00",
+"cross_street_1": "Iris",
+"cross_street_2": "417 E/B on-ramp",
+"direction": null,
+"event_id": "30603",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Greenbank northbound lane reduction between Iris and 417 E/B on-ramp due to a collision.",
+"lanes": "lane reduction",
+"lat": 45.347962,
+"lon": -75.788896,
+"planned_end": null,
+"planned_start": null,
+"priority": "MEDIUM",
+"road": "Greenbank",
+"source": "city",
+"updated": "2026-12-21 10:58:00"
+},
+"fp": "b23d05d3c04f"
 }
 }
 }
