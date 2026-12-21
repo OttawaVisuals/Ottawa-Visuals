@@ -368,75 +368,6 @@
 },
 "fp": "38065786cb27"
 },
-"30118": {
-"event": {
-"cause": "construction",
-"created": "2026-11-19 09:19:00",
-"cross_street_1": "Marlowe",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30118",
-"event_type": "CONSTRUCTION",
-"full_closure": false,
-"headline": "Beckwith reduced to 1 lane in each direction at Marlowe due to construction, from November 19th to December 21st between 8:00am and 5:00pm.",
-"lanes": "reduced to 1 lane in each direction",
-"lat": 45.404673,
-"lon": -75.674422,
-"planned_end": "2026-12-21T17:00",
-"planned_start": "2026-11-19T00:00",
-"priority": "MEDIUM",
-"road": "Beckwith",
-"source": "city",
-"updated": "2026-11-19 09:20:00"
-},
-"fp": "f97c26c820fe"
-},
-"30126": {
-"event": {
-"cause": "construction",
-"created": "2026-11-19 12:58:00",
-"cross_street_1": "Adelaide",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30126",
-"event_type": "CONSTRUCTION",
-"full_closure": false,
-"headline": "Holmwood reduced to 1 lane in each direction at Adelaide due to construction, from November 19th to December 21st between 8:00am and 5:00pm. Flagpersons present. ",
-"lanes": "reduced to 1 lane in each direction",
-"lat": 45.401119,
-"lon": -75.683429,
-"planned_end": "2026-12-21T17:00",
-"planned_start": "2026-11-19T00:00",
-"priority": "UNKNOWN",
-"road": "Holmwood",
-"source": "city",
-"updated": "2026-11-19 13:00:00"
-},
-"fp": "f3159a446148"
-},
-"30127": {
-"event": {
-"cause": "construction",
-"created": "2026-11-19 13:05:00",
-"cross_street_1": "Vera",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30127",
-"event_type": "CONSTRUCTION",
-"full_closure": false,
-"headline": "Queen Mary reduced to 1 lane in each direction at Vera due to construction, from November 19th to December 21st between 8:00am and 5:00pm. Flagpersons present.",
-"lanes": "reduced to 1 lane in each direction",
-"lat": 45.424592,
-"lon": -75.660142,
-"planned_end": "2026-12-21T17:00",
-"planned_start": "2026-11-19T00:00",
-"priority": "LOW",
-"road": "Queen Mary",
-"source": "city",
-"updated": "2026-11-19 13:08:00"
-},
-"fp": "93581ee33b0b"
-},
 "30344": {
 "event": {
 "cause": "construction",
@@ -735,6 +666,29 @@
 "updated": "2026-12-21 10:33:00"
 },
 "fp": "309f45091d6b"
+},
+"30612": {
+"event": {
+"cause": "a disabled vehicle",
+"created": "2026-12-21 17:31:00",
+"cross_street_1": "Hunt Club",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30612",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Riverside southbound reduced to 1 lane at Hunt Club due to a disabled vehicle. Police are directing traffic. Duration is unknown.",
+"lanes": "reduced to 1 lane",
+"lat": 45.334657,
+"lon": -75.693226,
+"planned_end": null,
+"planned_start": null,
+"priority": "UNKNOWN",
+"road": "Riverside",
+"source": "city",
+"updated": "2026-12-21 17:31:00"
+},
+"fp": "affd35670e74"
 }
 }
 }
