@@ -598,28 +598,28 @@
 },
 "fp": "16da68e94b17"
 },
-"30520": {
+"30550": {
 "event": {
-"cause": "flooding",
-"created": "2026-12-15 06:50:00",
-"cross_street_1": "YORKS CORNERS",
-"cross_street_2": "GREGOIRE",
+"cause": "construction",
+"created": "2026-12-17 11:14:00",
+"cross_street_1": "CUMBERLAND",
+"cross_street_2": "DALHOUSIE",
 "direction": null,
-"event_id": "30520",
-"event_type": "INCIDENT",
+"event_id": "30550",
+"event_type": "CONSTRUCTION",
 "full_closure": true,
-"headline": "RAY WILSON closed between YORKS CORNERS and GREGOIRE due to flooding. Access for local traffic maintained.",
+"headline": "CLARENCE westbound closed between CUMBERLAND and DALHOUSIE due to construction, on Monday December 21st between 7:00am and 10:00am.",
 "lanes": "closed",
-"lat": 45.237376,
-"lon": -75.419884,
-"planned_end": null,
-"planned_start": null,
-"priority": "LOW",
-"road": "RAY WILSON",
+"lat": 45.430527,
+"lon": -75.689575,
+"planned_end": "2026-12-21T10:00",
+"planned_start": "2026-12-21T07:00",
+"priority": "MEDIUM",
+"road": "CLARENCE",
 "source": "city",
-"updated": "2026-12-15 06:50:00"
+"updated": "2026-12-21 06:56:00"
 },
-"fp": "9245412ea88e"
+"fp": "2a8d5d6cb7f5"
 },
 "30553": {
 "event": {
@@ -759,51 +759,51 @@
 },
 "fp": "e4fa3071e0dd"
 },
-"30587": {
+"30592": {
 "event": {
 "cause": "a collision",
-"created": "2026-12-21 06:28:00",
-"cross_street_1": "Rochester",
-"cross_street_2": "Metcalfe",
+"created": "2026-12-21 07:07:00",
+"cross_street_1": "Limebank",
+"cross_street_2": "Bowesville",
 "direction": null,
-"event_id": "30587",
+"event_id": "30592",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "417 eastbound traffic heavy & slow between Rochester and Metcalfe due to a collision. Expect delays or avoid area.",
+"headline": "Leitrim lane reduction in both directions between Limebank and Bowesville due to a collision. Expect delays.",
+"lanes": "lane reduction in both directions",
+"lat": 45.304593,
+"lon": -75.660802,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "Leitrim",
+"source": "city",
+"updated": "2026-12-21 07:27:00"
+},
+"fp": "5ab8b5a7fa9c"
+},
+"30593": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-21 07:14:00",
+"cross_street_1": "Kirkwood/Carling",
+"cross_street_2": "Nicholas",
+"direction": null,
+"event_id": "30593",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "417 eastbound traffic heavy & slow between Kirkwood/Carling and Nicholas due to a collision. Expect delays or avoid area.",
 "lanes": "traffic heavy & slow",
-"lat": 45.403878,
-"lon": -75.70625,
+"lat": 45.373187,
+"lon": -75.751553,
 "planned_end": null,
 "planned_start": null,
 "priority": "HIGH",
 "road": "417",
 "source": "city",
-"updated": "2026-12-21 06:28:00"
+"updated": "2026-12-21 07:14:00"
 },
-"fp": "7f64f9b69ce0"
-},
-"30588": {
-"event": {
-"cause": "a disabled vehicle",
-"created": "2026-12-21 06:34:00",
-"cross_street_1": "Hunt Club",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30588",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Merivale southbound lane reduction at Hunt Club due to a disabled vehicle.",
-"lanes": "lane reduction",
-"lat": 45.334673,
-"lon": -75.724031,
-"planned_end": null,
-"planned_start": null,
-"priority": "MEDIUM",
-"road": "Merivale",
-"source": "city",
-"updated": "2026-12-21 06:34:00"
-},
-"fp": "df86e143cb65"
+"fp": "9b0e56297081"
 }
 }
 }
