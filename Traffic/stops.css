@@ -18,3 +18,8 @@
 .chart-box:has(> #court-outcomes){height:370.5px}
 @media(max-width:760px){.chart-box:has(> #court-outcomes){height:351px}}
 @media(max-width:420px){.chart-box:has(> #court-outcomes){height:331.5px}}
+/* Collisions slicers stay visible below the top bar while reading the map and news. */
+.filters.pinned{position:sticky;top:var(--pin-top,68px);z-index:999;background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+@media(max-width:760px){.filters.pinned{flex-wrap:nowrap;overflow-x:auto;align-items:end}.filters.pinned label{width:auto;flex:0 0 auto}.filters.pinned select{width:auto;min-width:130px}}
+.filters.pinned{gap:8px;margin-bottom:8px}.filters.pinned select{min-width:0;width:134px}
+#map{isolation:isolate}

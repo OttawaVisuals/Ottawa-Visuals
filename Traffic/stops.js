@@ -212,21 +212,28 @@ function subPanel(id, title, note, tall = false) {
   return `<div><p class="eyebrow">${title}</p><p class="note">${note}</p><div class="chart-box ${tall ? 'tall' : ''}"><canvas id="${id}" role="img" aria-label="${esc(title)}; values in the data table below"></canvas></div><div id="${id}-data"></div></div>`;
 }
 function newsCard() {
-  return `<article class="card wide" id="news"><p class="eyebrow">Live · news releases and headlines since December 2025 · updated hourly</p><h3>Serious crashes in the news</h3><p class="note">A sample, not a complete record: Ottawa Police issue releases mostly for fatal and serious crashes, and CTV Ottawa covers the crashes it chooses. One crash can produce several stories. Nothing here is added to the City records below, and the year and ward filters do not apply. Counts are of releases and stories, not a collision rate.</p><div id="news-body"><p class="note">Loading the news log…</p></div></article>`;
+  return `<article class="card wide" id="news"><p class="eyebrow">Live · news releases and headlines since December 2025 · updated hourly</p><h3>Serious crashes in the news</h3><p class="note">A sample, not a complete record: Ottawa Police issue releases mostly for fatal and serious crashes, and CTV Ottawa covers the crashes it chooses. One crash can produce several stories. Nothing here is added to the City records below, and the “Who is involved” and “Severity” slicers apply here; year, ward and light do not. Counts are of releases and stories, not a collision rate.</p><div id="news-body"><p class="note">Loading the news log…</p></div></article>`;
 }
 function storyRows(rows) {
   return `<div class="table-wrap"><table><thead><tr><th scope="col">Date</th><th scope="col">CTV headline</th><th scope="col">Type</th><th scope="col">Severity</th><th scope="col">OPS release</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.sitemap_date)}</td><td>${link(r.url, headline(r.slug))}</td><td>${esc(crashType(r.collision_type))}</td><td>${esc(severityGroup(r.severity))}</td><td>${r.matched_ops_url ? link(r.matched_ops_url, r.match_basis === 'road' ? 'Yes' : 'Probably') : 'None matched'}</td></tr>`).join('')}</tbody></table></div>`;
 }
-async function renderNews(token) {
+// News rows carry pedestrian/cyclist/motorcycle flags and a headline severity, but no ward or light, so only two slicers apply.
+function newsMatches(state) {
+  const levels = {fatal:['fatal'],injury:['critical','serious','injury'],harm:['fatal','critical','serious','injury']};
+  return r => (state.involved === 'all' || r[state.involved] === '1') && (state.severity === 'all' || levels[state.severity].includes(r.severity));
+}
+async function renderNews(token, state) {
   try {
     newsTask ??= Promise.all(newsFiles.map(loadCSV)).catch(e=>{ newsTask = null; throw e; });
     const [ops, ctv] = await newsTask;
     if (token !== generation) return;
-    const releases = ops.filter(r=>r.kind === 'collision' && r.follow_up === '0').sort((a,b)=>b.release_utc.localeCompare(a.release_utc));
-    const stories = ctv.filter(r=>r.in_ottawa_ops === '1' && r.story_kind === 'incident').sort((a,b)=>b.lastmod_utc.localeCompare(a.lastmod_utc));
+    const allReleases = ops.filter(r=>r.kind === 'collision' && r.follow_up === '0').sort((a,b)=>b.release_utc.localeCompare(a.release_utc));
+    const allStories = ctv.filter(r=>r.in_ottawa_ops === '1' && r.story_kind === 'incident').sort((a,b)=>b.lastmod_utc.localeCompare(a.lastmod_utc));
+    const keep = newsMatches(state), releases = allReleases.filter(keep), stories = allStories.filter(keep);
+    const active = ['involved','severity'].filter(k=>state[k] !== 'all').map(k=>COLLISION_SLICERS[k].find(([v])=>v === state[k])[1]);
     const serious = stories.filter(r=>['fatal','critical','serious'].includes(r.severity));
     const matched = serious.filter(r=>r.matched_ops_url).length;
-    const dates = [...stories.map(r=>r.sitemap_date), ...releases.map(r=>r.release_utc.slice(0,10))].sort();
+    const dates = [...allStories.map(r=>r.sitemap_date), ...allReleases.map(r=>r.release_utc.slice(0,10))].sort();
     const months = [];
     for (let [y, m] = dates[0].split('-').map(Number); `${y}-${String(m).padStart(2,'0')}` <= dates.at(-1).slice(0,7); m === 12 ? (y++, m = 1) : m++) months.push(`${y}-${String(m).padStart(2,'0')}`);
     const monthLabel = ym => `${monthNames[Number(ym.slice(5))-1]} ${ym.slice(0,4)}`;
@@ -234,7 +241,7 @@ async function renderNews(token) {
     const yearReleases = releases.filter(r=>r.release_utc.startsWith(year)), yearStories = stories.filter(r=>r.sitemap_date.startsWith(year));
     const vulnerable = yearReleases.filter(r=>r.pedestrian === '1' || r.cyclist === '1').length;
     const recent = [stories.filter(r=>r.sitemap_date >= cutoff).length, releases.filter(r=>r.release_utc.slice(0,10) >= cutoff).length];
-    $('news-body').innerHTML = `<div class="stats">${stat(fmt(yearReleases.length),`OPS collision releases in ${year} so far · ${yearReleases.filter(r=>r.severity==='fatal').length} fatal · ${vulnerable} involving a pedestrian or cyclist`)}${stat(fmt(yearStories.length),`CTV Ottawa crash stories in ${year} so far, inside the city on roads OPS patrols`)}${stat(fmt(recent[0]),`CTV stories in the last 30 days · ${recent[1]} OPS release${recent[1] === 1 ? '' : 's'}`)}${stat(`${matched} of ${serious.length}`,'Fatal, critical or serious CTV stories since December 2025 with a matched OPS release')}</div><p class="note">Stories are matched to releases automatically by road, crash type and date, and the matching misses some pairs. A hand check of March 1 to October 19, 2026 found an OPS release for 14 of 18 fatal crashes but only 8 of 28 serious or critical ones. <a href="README.md#ctv-ottawa-crash-headlines-hourly">How rows are tagged and matched</a>.</p><div class="grid">${subPanel('news-monthly','CTV crash stories by month',`Stories, not crashes. ${monthLabel(months.at(-1))} is partial.`)}${subPanel('news-types','By type of crash','CTV stories and original OPS releases. Types come from headlines and release text.',true)}</div><p class="eyebrow">Latest stories</p>${storyRows(stories.slice(0,10))}<details class="chart-data"><summary>All ${fmt(stories.length)} CTV stories</summary>${storyRows(stories)}</details><details class="chart-data"><summary>All ${fmt(releases.length)} OPS collision releases</summary><div class="table-wrap"><table><thead><tr><th scope="col">Released</th><th scope="col">Title</th><th scope="col">Type</th><th scope="col">Severity</th><th scope="col">Location</th></tr></thead><tbody>${releases.map(r=>`<tr><td>${esc(r.release_utc.slice(0,10))}</td><td>${link(r.url, r.title)}</td><td>${esc(crashType(r.collision_type))}</td><td>${esc(r.severity || '—')}</td><td>${esc(r.location || '—')}</td></tr>`).join('')}</tbody></table></div></details><p class="note"><a href="${newsFiles[0]}" download>Download OPS releases (CSV)</a> · <a href="${newsFiles[1]}" download>Download CTV headlines (CSV)</a></p>`;
+    $('news-body').innerHTML = `${active.length ? `<p class="note"><strong>News filtered to: ${esc(active.join(' · '))}.</strong> ${fmt(stories.length)} CTV stories and ${fmt(releases.length)} OPS releases. Items whose headline or release does not state it are left out.</p>` : ''}<div class="stats">${stat(fmt(yearReleases.length),`OPS collision releases in ${year} so far · ${yearReleases.filter(r=>r.severity==='fatal').length} fatal · ${vulnerable} involving a pedestrian or cyclist`)}${stat(fmt(yearStories.length),`CTV Ottawa crash stories in ${year} so far, inside the city on roads OPS patrols`)}${stat(fmt(recent[0]),`CTV stories in the last 30 days · ${recent[1]} OPS release${recent[1] === 1 ? '' : 's'}`)}${stat(`${matched} of ${serious.length}`,'Fatal, critical or serious CTV stories since December 2025 with a matched OPS release')}</div><p class="note">Stories are matched to releases automatically by road, crash type and date, and the matching misses some pairs. A hand check of March 1 to October 19, 2026 found an OPS release for 14 of 18 fatal crashes but only 8 of 28 serious or critical ones. <a href="README.md#ctv-ottawa-crash-headlines-hourly">How rows are tagged and matched</a>.</p><div class="grid">${subPanel('news-monthly','CTV crash stories by month',`Stories, not crashes. ${monthLabel(months.at(-1))} is partial.`)}${subPanel('news-types','By type of crash','CTV stories and original OPS releases. Types come from headlines and release text.',true)}</div><p class="eyebrow">Latest stories</p>${storyRows(stories.slice(0,10))}<details class="chart-data"><summary>All ${fmt(stories.length)} CTV stories</summary>${storyRows(stories)}</details><details class="chart-data"><summary>All ${fmt(releases.length)} OPS collision releases</summary><div class="table-wrap"><table><thead><tr><th scope="col">Released</th><th scope="col">Title</th><th scope="col">Type</th><th scope="col">Severity</th><th scope="col">Location</th></tr></thead><tbody>${releases.map(r=>`<tr><td>${esc(r.release_utc.slice(0,10))}</td><td>${link(r.url, r.title)}</td><td>${esc(crashType(r.collision_type))}</td><td>${esc(r.severity || '—')}</td><td>${esc(r.location || '—')}</td></tr>`).join('')}</tbody></table></div></details><p class="note"><a href="${newsFiles[0]}" download>Download OPS releases (CSV)</a> · <a href="${newsFiles[1]}" download>Download CTV headlines (CSV)</a></p>`;
     chart('news-monthly','bar',months.map(monthLabel),severityGroups.map(([label,,colour])=>({label,backgroundColor:css(colour),data:months.map(m=>stories.filter(r=>r.sitemap_date.startsWith(m)&&severityGroup(r.severity)===label).length)})),{stacked:true});
     chart('news-types','bar',crashTypes.map(t=>t[1]),[{label:'CTV stories',data:crashTypes.map(([k])=>stories.filter(r=>(r.collision_type||'unknown')===k).length)},{label:'OPS releases',data:crashTypes.map(([k])=>releases.filter(r=>(r.collision_type||'unknown')===k).length)}],{horizontal:true});
   } catch(e) {
@@ -257,30 +264,30 @@ async function renderCollisions(state, token) {
   const years = [...new Set(data.collisions.map(r=>r.year))].sort();
   const wards = [...new Set(data.collisions.map(r=>r.ward))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
   if (state.ward !== 'all' && !wards.includes(state.ward)) state.ward='all';
-  $('filters').innerHTML = select('year','Detailed record year',yearsOptions(years,false),state.year)+select('ward','Ward (2022–2026 boundaries)',[['all','All wards'],...wards.map(w=>[w,w])],state.ward)+select('involved','Map: who is involved',COLLISION_SLICERS.involved,state.involved)+select('severity','Map: severity',COLLISION_SLICERS.severity,state.severity)+select('light','Map: light',COLLISION_SLICERS.light,state.light);
+  $('filters').innerHTML = select('year','Year',yearsOptions(years,false),state.year)+select('ward','Ward',[['all','All wards'],...wards.map(w=>[w,w])],state.ward)+select('involved','Involved',COLLISION_SLICERS.involved,state.involved)+select('severity','Severity',COLLISION_SLICERS.severity,state.severity)+select('light','Light (map only)',COLLISION_SLICERS.light,state.light);
   $('section-kicker').textContent = '01 · Reported collisions';
   $('section-title').textContent = 'Where collisions happen, and who is involved';
   $('section-description').textContent = 'Detailed City records cover 2017–2022 and 2024. Newer OPS summaries are shown separately below.';
-  $('filter-scope').textContent = 'Year and ward affect the detailed summary, severity, impact types, parties and map. The three “Map” slicers (who is involved, severity, light) filter the map and location table only. The trend retains all years for the selected ward. The OPS summaries are citywide and do not respond to these filters.';
+  $('filter-scope').textContent = 'Year and ward affect the detailed summary, severity, impact types, parties and map. Who is involved and severity filter the map, location table and news; light filters the map and location table. The trend retains all years for the selected ward. The OPS summaries are citywide and do not respond to these filters.';
   const wardRows = data.collisions.filter(r=>state.ward === 'all'||r.ward === state.ward);
   const selected = wardRows.filter(r=>r.year===Number(state.year));
   const total = sum(selected.map(r=>r.total));
   const severity = aggregate(selected.flatMap(r=>Object.entries(r.severity)),r=>r[0],r=>r[1]);
   const fatal = severity.get('Fatal injury')||0, injury = severity.get('Non-fatal injury')||0;
   $('stats').innerHTML = stat(fmt(total),`Collision records · ${esc(state.year)} · selected ward(s)`)+stat(fmt(injury),'Non-fatal injury collisions')+stat(fmt(fatal),'Fatal collisions · not people killed');
-  $('panels').innerHTML = '<div class="grid">'+newsCard()+snapshots()+panel('collision-trend','Detailed collision records over time','Selected ward(s). 2023 is missing at source; the gap is not zero.',true)+panel('fatal-trend','Fatal collisions by year','Selected ward(s), all available detailed years. Counts collisions, not people killed.')+panel('injury-trend','Non-fatal injury collisions by year','Selected ward(s), all available detailed years. Counts collisions, not injured people.')+panel('severity','Collision severity','Collision records classified by their most severe outcome.')+panel('impact','How collisions occurred','Top 10 recorded impact types.',false,true)+panel('parties','Parties involved','Sum of recorded vehicles and road users. These categories can overlap; motorcycles may also be included in vehicles. Blank fields are omitted.',true)+mapPanel('Collision locations',`${esc(state.year)} · ${esc(state.ward==='all'?'all wards':state.ward)}. Counts at reported coordinates, not a measure of road risk or traffic exposure.`)+'</div>';
+  $('panels').innerHTML = '<div class="grid">'+newsCard()+snapshots()+panel('collision-trend','Detailed collision records over time','Selected ward(s). 2023 is missing at source; the gap is not zero.',true)+panel('fatal-trend','Fatal collisions by year','Selected ward(s), all available detailed years. Counts collisions, not people killed.')+panel('injury-trend','Non-fatal injury collisions by year','Selected ward(s), all available detailed years. Counts collisions, not injured people.')+panel('severity-chart','Collision severity','Collision records classified by their most severe outcome.')+panel('impact','How collisions occurred','Top 10 recorded impact types.',false,true)+panel('parties','Parties involved','Sum of recorded vehicles and road users. These categories can overlap; motorcycles may also be included in vehicles. Blank fields are omitted.',true)+mapPanel('Collision locations',`${esc(state.year)} · ${esc(state.ward==='all'?'all wards':state.ward)}. Counts at reported coordinates, not a measure of road risk or traffic exposure.`)+'</div>';
   const range = Array.from({length:Math.max(...years)-Math.min(...years)+1},(_,i)=>Math.min(...years)+i);
   chart('collision-trend','line',range,[{label:'Collision records',data:range.map(y=>years.includes(y) ? sum(wardRows.filter(r=>r.year===y).map(r=>r.total)) : null)}]);
   for(const [id,kind] of [['fatal-trend','Fatal injury'],['injury-trend','Non-fatal injury']]) {
     chart(id,'line',range,[{label:kind==='Fatal injury'?'Fatal collisions':'Non-fatal injury collisions',data:range.map(y=>years.includes(y)?sum(wardRows.filter(r=>r.year===y).map(r=>r.severity[kind]||0)):null)}]);
   }
   const severityRows = [...severity].sort((a,b)=>b[1]-a[1]);
-  chart('severity','bar',severityRows.map(r=>r[0]),[{label:'Collisions',data:severityRows.map(r=>r[1])}],{horizontal:true});
+  chart('severity-chart','bar',severityRows.map(r=>r[0]),[{label:'Collisions',data:severityRows.map(r=>r[1])}],{horizontal:true});
   const impact = [...aggregate(selected.flatMap(r=>Object.entries(r.impact)),r=>r[0],r=>r[1])].sort((a,b)=>b[1]-a[1]).slice(0,10);
   chart('impact','bar',impact.map(r=>r[0]),[{label:'Collisions',data:impact.map(r=>r[1])}],{horizontal:true});
   const participants = ['vehicles','pedestrians','bicycles','motorcycles'];
   chart('parties','bar',['Vehicles','Pedestrians','Bicycles','Motorcycles'],[{label:'Recorded parties',data:participants.map(k=>sum(selected.map(r=>r.participants[k]||0)))}]);
-  const news = renderNews(token);
+  const news = renderNews(token, state);
   $('locations').innerHTML = '<p class="note">Loading selected year’s locations…</p>';
   exports = [['year','ward','collision_records','non_fatal_injury_collisions','fatal_collisions'],...selected.map(r=>[r.year,r.ward,r.total,r.severity['Non-fatal injury']||0,r.severity['Fatal injury']||0])];
   try {
@@ -529,6 +536,7 @@ async function render() {
   if ($('summary')) $('summary').hidden = section!=='summary';
   $('report').hidden = section==='summary';
   $('download').disabled=false;
+  $('filters').classList.toggle('pinned',section==='collisions');
   if (section==='summary') { saveState(); return; }
   const state=initState(section);
   let mapTask;
