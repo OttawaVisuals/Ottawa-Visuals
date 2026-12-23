@@ -552,29 +552,6 @@
 },
 "fp": "4df9d4a941e1"
 },
-"30644": {
-"event": {
-"cause": "a disabled vehicle",
-"created": "2026-12-23 15:58:00",
-"cross_street_1": "Terry Fox",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30644",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Roland Michener southbound reduced to 1 left-turn lane at Terry Fox due to a disabled vehicle. Duration is unknown.",
-"lanes": "reduced to 1 left-turn lane",
-"lat": 45.308715,
-"lon": -75.915613,
-"planned_end": null,
-"planned_start": null,
-"priority": "HIGH",
-"road": "Roland Michener",
-"source": "city",
-"updated": "2026-12-23 15:58:00"
-},
-"fp": "497498702f5e"
-},
 "30646": {
 "event": {
 "cause": "a disabled vehicle",
@@ -597,6 +574,29 @@
 "updated": "2026-12-23 16:55:00"
 },
 "fp": "d5b70724fe11"
+},
+"30647": {
+"event": {
+"cause": "traffic signals not working",
+"created": "2026-12-23 17:13:00",
+"cross_street_1": "Barrhaven Crossing",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30647",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Fallowfield traffic disruptions at Barrhaven Crossing due to traffic signals not working. Duration is unknown.",
+"lanes": "traffic disruptions",
+"lat": 45.294099,
+"lon": -75.742494,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "Fallowfield",
+"source": "city",
+"updated": "2026-12-23 17:13:00"
+},
+"fp": "2d9630ce3fd0"
 }
 }
 }
