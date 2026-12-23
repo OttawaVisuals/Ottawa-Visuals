@@ -19,7 +19,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install pandas numpy
+        run: pip install pandas==3.1.2 numpy==2.4.6
 
       - name: Build JSON files
         run: python Mortgage/Pipeline/build_json.py

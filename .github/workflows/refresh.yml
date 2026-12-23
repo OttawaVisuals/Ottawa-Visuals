@@ -52,7 +52,7 @@ jobs:
 
       - name: Rebuild Mortgage JSON
         run: |
-          pip install pandas numpy
+          pip install pandas==3.1.2 numpy==2.4.6
           python Mortgage/Pipeline/build_json.py
 
       - name: Commit and push
