@@ -1,5 +1,10 @@
 # Public report artwork
 
+**Sizes, December 23, 2026.** The files here are 640 px wide copies for the pages.
+The full-size files described below are in `../originals/report-art/`. To add or
+change artwork, put the full-size file there and run
+`python assets/resize_images.py`.
+
 ## Council and contract icons — November 4, 2026
 
 `cityhall.webp` (civic building, agenda and search) and `govcontracts.webp`
