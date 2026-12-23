@@ -585,8 +585,8 @@
 "event_id": "30641",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "Riverside reduced to 1 lane in each direction at Ridgewood due to a collision.",
-"lanes": "reduced to 1 lane in each direction",
+"headline": "Riverside northbound reduced to 1 lane at Ridgewood due to a collision.",
+"lanes": "reduced to 1 lane",
 "lat": 45.367562,
 "lon": -75.689572,
 "planned_end": null,
@@ -594,9 +594,32 @@
 "priority": "MEDIUM",
 "road": "Riverside",
 "source": "city",
-"updated": "2026-12-23 12:48:00"
+"updated": "2026-12-23 13:43:00"
 },
-"fp": "d5e8b06b11c6"
+"fp": "97399c7b43ad"
+},
+"30642": {
+"event": {
+"cause": "emergency repairs",
+"created": "2026-12-23 13:34:00",
+"cross_street_1": "Didsbury",
+"cross_street_2": "417",
+"direction": null,
+"event_id": "30642",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Terry Fox northbound reduced to 1 lane between Didsbury and 417 due to emergency repairs. Duration is unknown.",
+"lanes": "reduced to 1 lane",
+"lat": 45.308027,
+"lon": -75.914629,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "Terry Fox",
+"source": "city",
+"updated": "2026-12-23 13:34:00"
+},
+"fp": "f10c902ae7e7"
 }
 }
 }
