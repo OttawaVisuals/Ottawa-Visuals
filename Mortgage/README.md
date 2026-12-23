@@ -23,6 +23,10 @@ python Mortgage/Pipeline/build_json.py
 
 Run from the repo root; it reads `Static/` and (re)writes `JSON/`.
 
+Ottawa sales refresh every Monday: `.github/workflows/refresh.yml` downloads the
+CSVs to `/data` and rebuilds `JSON/` in the same job. The page shows the 52 weeks
+ending at the newest reading and prints that date under the chart.
+
 ## Method
 
 Qualifying uses OSFI B-20 rules: GDS ≤ 39% and TDS ≤ 44% at the greater of your

@@ -36,6 +36,7 @@ Output:
 import json
 import os
 import re
+import sys
 import math
 import pandas as pd
 import numpy as np
@@ -49,6 +50,7 @@ OTTAWA  = ROOT / "data"
 OUT     = ROOT / "Mortgage" / "JSON"
 
 OUT.mkdir(parents=True, exist_ok=True)
+sys.stdout.reconfigure(encoding="utf-8")  # default Windows terminals can't print the tick marks
 
 def write_json(data, path):
     with open(path, "w", encoding="utf-8") as f:
@@ -267,6 +269,11 @@ for _, row in condos.iterrows():
         })
     except Exception:
         continue
+
+# A bad download must fail the job, not publish an empty chart.
+empty = [k for k, rows in ottawa.items() if not rows]
+if empty:
+    sys.exit(f"No rows read for {', '.join(empty)}; ottawa_sales.json left unchanged")
 
 write_json(ottawa, OUT / "ottawa_sales.json")
 

@@ -44,11 +44,22 @@ jobs:
       - name: Fetch Misc Stats (Freehold and Condo)
         run: curl -L "https://docs.google.com/spreadsheets/d/11e_xLB3ekOhBol1iefpJXgNRUJ48r0RsqJUytoiMhjo/export?format=csv&gid=1735196781&range=A1:P500" -o data/misc_stats.csv
 
+      # Rebuild here: a push made with the workflow's own token does not start
+      # build_mortgage_json.yml, which left the Mortgage page stuck at June 2026.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Rebuild Mortgage JSON
+        run: |
+          pip install pandas numpy
+          python Mortgage/Pipeline/build_json.py
+
       - name: Commit and push
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add data/
+          git add data/ Mortgage/JSON/
           git diff --cached --quiet || git commit -m "Weekly data refresh $(date +%Y-%m-%d)"
           git pull --rebase origin main
           git push

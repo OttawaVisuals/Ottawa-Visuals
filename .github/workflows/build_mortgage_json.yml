@@ -2,7 +2,7 @@ name: Build Mortgage JSON
 on:
   push:
     paths:
-      - 'data/**'               # Ottawa CSVs updated by weekly workflow
+      - 'data/**'               # Manual pushes only; refresh.yml rebuilds after its own weekly update
       - 'Mortgage/Static/**'    # Static CSVs updated manually (incl. fsa/province/canada.csv)
   workflow_dispatch:            # Manual trigger from GitHub UI
 
@@ -30,4 +30,5 @@ jobs:
           git config user.email "actions@github.com"
           git add Mortgage/JSON/
           git diff --cached --quiet || git commit -m "Rebuild mortgage JSON $(date +%Y-%m-%d)"
+          git pull --rebase origin main
           git push

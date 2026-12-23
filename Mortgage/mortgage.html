@@ -709,7 +709,7 @@ p{margin:0;}
             <div class="chart-note" id="afford-note"></div>
           </div>
         </div>
-        <!-- Ottawa freehold market KPIs — trailing 12 weeks average -->
+        <!-- Ottawa freehold market KPIs — trailing 12 months -->
         <div id="ottawa-kpis" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line);">
           <div class="met"><div class="ml">Avg sold</div><div class="mv" id="ott-avg-sold">—</div></div>
           <div class="met"><div class="ml">Median sold</div><div class="mv" id="ott-med-sold">—</div></div>
@@ -1613,17 +1613,29 @@ function renderAmortChart(principal, rate, amort, proptax, heat, lumpsum, p1sal,
 // ================================================================
 // OTTAWA BRACKET CHART
 // ================================================================
+// Sales dates look like "21-Dec-26" or "21-Dec-2026"; not every browser's Date() reads those.
+function parseSalesDate(s) {
+  const m = /^(\d{1,2})-([A-Za-z]{3})[a-z]*-(\d{2}|\d{4})$/.exec((s || '').trim());
+  if (!m) return null;
+  const mon = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(m[2].toLowerCase());
+  return mon < 0 ? null : new Date(+m[3] < 100 ? 2000 + +m[3] : +m[3], mon, +m[1]);
+}
+// The 52 weeks ending at the newest reading, so an old file never shows a part-year as a full one.
+function lastYearOfSales(rows) {
+  const dated = (rows || []).map(r => ({ r, d: parseSalesDate(r.date) })).filter(x => x.d);
+  if (!dated.length) return { rows: [], latest: null };
+  const latest = new Date(Math.max(...dated.map(x => x.d.getTime())));
+  const cutoff = new Date(latest); cutoff.setDate(cutoff.getDate() - 364);
+  return { rows: dated.filter(x => x.d > cutoff).map(x => x.r), latest };
+}
 function renderBracketChart(budget) {
   if (!DATA.ottawa_sales) return;
-  const brackets = DATA.ottawa_sales.price_brackets || [];
-  const cutoff = new Date(); cutoff.setFullYear(cutoff.getFullYear()-1);
+  const { rows: brackets, latest } = lastYearOfSales(DATA.ottawa_sales.price_brackets);
   const tot = {a:0,b:0,c:0,d:0,e:0,f:0};
   brackets.forEach(b => {
-    if (new Date(b.date) >= cutoff) {
-      tot.a += b.fh_0_249||0; tot.b += b.fh_250_499||0;
-      tot.c += b.fh_500_749||0; tot.d += b.fh_750_999||0;
-      tot.e += b.fh_1m_2m||0; tot.f += b.fh_2m_plus||0;
-    }
+    tot.a += b.fh_0_249||0; tot.b += b.fh_250_499||0;
+    tot.c += b.fh_500_749||0; tot.d += b.fh_750_999||0;
+    tot.e += b.fh_1m_2m||0; tot.f += b.fh_2m_plus||0;
   });
   const vals = [tot.a,tot.b,tot.c,tot.d,tot.e,tot.f];
   const labels = ['<$250K','$250–500K','$500–750K','$750K–1M','$1M–2M','$2M+'];
@@ -1652,7 +1664,7 @@ function renderBracketChart(budget) {
   // Build trailing 12-month freehold stats from the weekly data
   let t12AvgSold = null, t12MedSold = null, t12AvgDOM = null, t12ListSoldPct = null, t12Weeks = 0;
   if (DATA.ottawa_sales && DATA.ottawa_sales.freehold && DATA.ottawa_sales.freehold.length) {
-    const wks = DATA.ottawa_sales.freehold.slice(-52);
+    const wks = lastYearOfSales(DATA.ottawa_sales.freehold).rows;
     const valid = wks.filter(w => w.avg_sold);
     if (valid.length) {
       t12AvgSold     = Math.round(valid.reduce((s,w) => s + w.avg_sold, 0) / valid.length);
@@ -1672,7 +1684,8 @@ function renderBracketChart(budget) {
   setKpi('ott-list-sold',  t12ListSoldPct ? t12ListSoldPct + '%'     : null);
   setKpi('ott-dom',        t12AvgDOM    ? t12AvgDOM + ' days'        : null);
   document.getElementById('bracket-note').textContent = 'Highlighted bar = your price range.'
-    + (t12Weeks ? ` Trailing ${t12Weeks}-week averages above.` : '');
+    + (latest ? ` Sales through ${latest.toLocaleDateString('en-CA', { year:'numeric', month:'short', day:'numeric' })}.` : '')
+    + (t12Weeks ? ` Sale price and days on market are ${t12Weeks}-week averages.` : '');
 }
 
 // ================================================================
