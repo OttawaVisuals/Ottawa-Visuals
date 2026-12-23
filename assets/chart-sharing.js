@@ -263,7 +263,7 @@
     charts.forEach(el => {
       if (el.closest(ignored) || !visible(el)) return;
       const parent = el.parentElement;
-      const container = el.ovChartContainer || el.closest('.spiral-wrap') || (parent && /chart|canvas|cw|donut/.test(parent.className) && parent.querySelectorAll('canvas,svg').length === 1 ? parent : el);
+      const container = el.ovChartContainer || el.closest('.spiral-wrap,.rink-wrap') || (parent && /chart|canvas|cw|donut/.test(parent.className) && parent.querySelectorAll('canvas,svg').length === 1 ? parent : el);
       if (entries.has(el)) {
         const bar = entries.get(el);
         if (bar.previousElementSibling !== container) container.after(bar);
