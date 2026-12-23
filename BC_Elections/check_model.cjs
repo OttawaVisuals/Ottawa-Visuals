@@ -33,7 +33,7 @@ for(const r of data.ridings){
     thresholds.push({riding:r.name,boundary:c.pctNeeded*100,firstWinningSliderPercent:Math.floor(c.pctNeeded*100+1e-8)+1});
   }
 }
-assert.deepEqual(actualSeats,year===2024?{CP:44,NDP:47,GP:2}:{CP:63,NDP:28,GP:2});
+assert.deepEqual(actualSeats,year===2024?{CP:44,NDP:47,GP:2}:{CP:64,NDP:27,GP:2});
 const fake={name:'Tie',votes:{CP:100,NDP:90,GP:20},candidates:[]};
 assert.equal(compute(fake,.5).tied,true);assert.equal(compute(fake,.5).flipped,false);assert.equal(compute(fake,.51).hypoCode,'NDP');
 const other={name:'Separate independents',votes:{CP:100,NDP:90,GP:0,IND:120},candidates:[{party:'IND',votes:60},{party:'IND',votes:60}]};

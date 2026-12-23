@@ -225,7 +225,7 @@ function renderSeason(sid) {
   const homeGames = games.filter(g => g.home && !g.takeover && g.attendance);
   const cap = homeGames.filter(g => g.capacity);
   const capPct = cap.length ? 100 * cap.reduce((a, g) => a + g.attendance, 0) / cap.reduce((a, g) => a + g.capacity, 0) : null;
-  document.getElementById('season-sub').textContent = st ? `Finished #${st.rank} with ${st.pts} points.` : '';
+  document.getElementById('season-sub').textContent = st ? `Ranked #${st.rank} with ${st.pts} points after ${st.gp} games.` : '';
   const tiles = [
     [st ? `${st.w + (st.otw || 0) + (st.sow || 0)}-${st.l}-${(st.otl || 0) + (st.sol || 0)}` : '—', 'W-L-OT'],
     [st ? fmt(st.pts) : '—', 'Points'],

@@ -231,6 +231,7 @@ the before/after comparison depends entirely on the TomTom MOVE backfill
 
 
 ### British Columbia Elections Visual (consolidation scenarios)
+- **Final count imported December 23, 2026.** As of Nov 9: Conservative 64, NDP 27, Green 2; turnout 52.17%. Burnaby South-Metrotown moved from NDP to Conservative since the initial count. Judicial recounts confirmed Kelowna Centre and Ladysmith-Oceanside. Consolidation changes 11 seats at 65% transfer and 13 at full transfer. The entry below describes the superseded initial count.
 - **Published November 1, 2026.** `BC_Elections/BCelections.html` now defaults to the **2026 preliminary initial count**, as of Oct 26 at 10:34 PST, retrieved Nov 1. All 353 candidates reconcile to 93 riding rows and provincial totals/leads: Conservative 63, NDP 28, Green 2. Mail-in/absentee ballots await final count Nov 6–10. NDP/Green consolidation changes seven leads at illustrative 65% transfer (Conservative 56, NDP 35, Green 2) or twelve at full transfer (51/40/2). Preliminary status and timestamp appear on the page and CSVs; unavailable riding turnout is not estimated. The audited 2024 final baseline remains available at `BCelections-2024.html`. See `BC_Elections/README.md` for source and QA details.
 
 ### Federal Elections Visual (consolidation scenarios)

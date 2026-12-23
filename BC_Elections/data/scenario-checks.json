@@ -3,8 +3,8 @@
     {
       "transfer": 0,
       "seats": {
-        "Conservative Party": 63,
-        "BC New Democratic Party": 28,
+        "Conservative Party": 64,
+        "BC New Democratic Party": 27,
         "BC Green Party": 2
       },
       "flips": []
@@ -12,18 +12,22 @@
     {
       "transfer": 65,
       "seats": {
-        "Conservative Party": 56,
-        "BC New Democratic Party": 35,
+        "Conservative Party": 53,
+        "BC New Democratic Party": 38,
         "BC Green Party": 2
       },
       "flips": [
+        "Burnaby Centre",
         "Burnaby North",
+        "Burnaby South-Metrotown",
         "Cowichan Valley",
         "Juan de Fuca-Malahat",
+        "North Island",
         "Penticton-Summerland",
         "Port Moody-Burquitlam",
         "Saanich South",
-        "Vancouver-Fraserview"
+        "Vancouver-Fraserview",
+        "Vancouver-Yaletown"
       ]
     },
     {
@@ -36,6 +40,7 @@
       "flips": [
         "Burnaby Centre",
         "Burnaby North",
+        "Burnaby South-Metrotown",
         "Coquitlam-Maillardville",
         "Cowichan Valley",
         "Juan de Fuca-Malahat",
@@ -52,63 +57,68 @@
   "thresholds": [
     {
       "riding": "Cowichan Valley",
-      "boundary": 4.026666666666666,
-      "firstWinningSliderPercent": 5
+      "boundary": 2.1994501374656337,
+      "firstWinningSliderPercent": 3
+    },
+    {
+      "riding": "Burnaby South-Metrotown",
+      "boundary": 5.047318611987381,
+      "firstWinningSliderPercent": 6
     },
     {
       "riding": "Vancouver-Fraserview",
-      "boundary": 16.811468288444832,
-      "firstWinningSliderPercent": 17
+      "boundary": 9.132594573939626,
+      "firstWinningSliderPercent": 10
     },
     {
       "riding": "Saanich South",
-      "boundary": 17.56621331424481,
-      "firstWinningSliderPercent": 18
+      "boundary": 16.17261280167891,
+      "firstWinningSliderPercent": 17
     },
     {
       "riding": "Juan de Fuca-Malahat",
-      "boundary": 19.79381443298969,
-      "firstWinningSliderPercent": 20
+      "boundary": 18.461166223082508,
+      "firstWinningSliderPercent": 19
     },
     {
       "riding": "Burnaby North",
-      "boundary": 48.331273176761435,
-      "firstWinningSliderPercent": 49
+      "boundary": 44.51754385964912,
+      "firstWinningSliderPercent": 45
     },
     {
       "riding": "Penticton-Summerland",
-      "boundary": 55.096011816838995,
-      "firstWinningSliderPercent": 56
+      "boundary": 48.77030162412993,
+      "firstWinningSliderPercent": 49
     },
     {
       "riding": "Port Moody-Burquitlam",
-      "boundary": 57.52401280683031,
-      "firstWinningSliderPercent": 58
+      "boundary": 55.58725630052306,
+      "firstWinningSliderPercent": 56
     },
     {
       "riding": "North Island",
-      "boundary": 66.28131021194605,
-      "firstWinningSliderPercent": 67
-    },
-    {
-      "riding": "Burnaby Centre",
-      "boundary": 66.72369546621043,
-      "firstWinningSliderPercent": 67
+      "boundary": 57.92682926829268,
+      "firstWinningSliderPercent": 58
     },
     {
       "riding": "Vancouver-Yaletown",
-      "boundary": 67.35833998403831,
-      "firstWinningSliderPercent": 68
+      "boundary": 59.209645010046884,
+      "firstWinningSliderPercent": 60
     },
     {
-      "riding": "North Vancouver-Seymour",
-      "boundary": 87.29203539823008,
-      "firstWinningSliderPercent": 88
+      "riding": "Burnaby Centre",
+      "boundary": 63.66459627329193,
+      "firstWinningSliderPercent": 64
     },
     {
       "riding": "Coquitlam-Maillardville",
-      "boundary": 90.58891454965358,
-      "firstWinningSliderPercent": 91
+      "boundary": 84.19647624132408,
+      "firstWinningSliderPercent": 85
+    },
+    {
+      "riding": "North Vancouver-Seymour",
+      "boundary": 85.2818035426731,
+      "firstWinningSliderPercent": 86
     }
   ]
 }

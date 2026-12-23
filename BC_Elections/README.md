@@ -1,24 +1,28 @@
 # BC election consolidation
 
-Open [2026 preliminary](BCelections.html), the default, or [2024 final](BCelections-2024.html).
+Open [2026 final count](BCelections.html), the default, or [2024 final](BCelections-2024.html).
 
-## 2026 preliminary snapshot
+## 2026 final count
 
-The source is Elections BC's initial count for October 24, 2026, with its **“As of October 26, 2026 10:34 PST”** timestamp, retrieved November 1. Final count is scheduled November 6–10 and will add mail-in and absentee ballots. Leads are not certified seats. The page is a saved snapshot, not a live feed.
+The source is Elections BC's final count for October 24, 2026, with its **“As of November 09, 2026 14:37 PCT”** timestamp, retrieved December 23. Both reports state that the final count is complete. The page is a saved snapshot, not a live feed.
 
-| NDP/Green transfer | Conservative leads | NDP leads | Green leads | Changed leads |
+| NDP/Green transfer | Conservative seats | NDP seats | Green seats | Changed seats |
 |---|---:|---:|---:|---:|
-| Initial count / 0% | 63 | 28 | 2 | 0 |
-| 65% illustrative | 56 | 35 | 2 | 7 |
-| 100% | 51 | 40 | 2 | 12 |
+| Final count / 0% | 64 | 27 | 2 | 0 |
+| 65% illustrative | 53 | 38 | 2 | 11 |
+| 100% | 51 | 40 | 2 | 13 |
 
-Conservatives and every other candidate stay fixed. This is not a ranked-ballot forecast. Outstanding votes can change both the baseline and scenario.
+Conservatives and every other candidate stay fixed. This is not a ranked-ballot forecast.
 
-Sources: [party report](https://results.elections.bc.ca/) and [candidate report](https://results.elections.bc.ca/Results_11684_GE-2026-10-24_Candidate.html). Both HTML snapshots are retained. All 353 candidate sums match all 93 riding totals and provincial party totals/leads: 1,795,133 valid votes + 4,417 rejected ballots = 1,799,550 ballots considered. Preliminary turnout is 48.14% using 3,738,182 registered voters as of October 14. Riding registration denominators are unavailable and not inferred. Historical turnout through 2024 is final; the 2026 endpoint is preliminary and the page avoids a completed-election turnout-change claim.
+**Recounts.** Judicial recounts in Kelowna Centre and Ladysmith-Oceanside [confirmed both winners](https://elections.bc.ca/news/ladysmith-oceanside-and-kelowna-centre-judicial-recounts-complete/). The downloaded reports still show the totals from before the recounts, so their small vote changes are not included.
 
-Candidate and scenario CSVs carry year, preliminary status and source timestamp. `data/audit.json` includes the retrieval date, reconciliation and raw-source hashes. To refresh, download both reports together, inspect their timestamp/status, update the explicit snapshot assertions and metadata in `build_preliminary.py`, then run `python BC_Elections/build_preliminary.py` and `node BC_Elections/check_model.cjs`. Do not treat final count as the same initial-count dataset.
+**Change since the initial count** (October 26, shown on the page until this update): one riding, Burnaby South-Metrotown, moved from NDP to Conservative (64 votes). The initial-count reports are kept as `data/preliminary-2026*.html` and are no longer used.
 
-2026 verification: all 93 baseline leaders recovered at 0%; all 9,393 whole-percent scenarios, exact boundary ties and separate independent candidates checked. Nine phone/desktop/theme combinations had no marker overlaps or page-width overflow. Browser slider endpoints, missing riding turnout, 2024/2026 navigation and CSV metadata were checked; the 100% scenario export contains 93 preliminary rows and twelve changed leads. Observations are retained in `data/ui-checks-2026.json`.
+Sources: [party report](https://results.elections.bc.ca/) and [candidate report](https://results.elections.bc.ca/Results_11684_GE-2026-10-24_Candidate.html), saved as `data/final-2026*.html`. All 353 candidate sums match all 93 riding totals and provincial party totals/seats: 1,944,989 valid votes + 5,204 rejected ballots = 1,950,193 ballots considered. Turnout is 52.17% using 3,738,182 registered voters as of October 14; Elections BC still labels that rate preliminary. Riding registration denominators are unavailable and not inferred.
+
+Candidate and scenario CSVs carry year, count status and source timestamp. `data/audit.json` includes the retrieval date, reconciliation and raw-source hashes. To refresh, download both reports together, inspect their timestamp/status, update the explicit snapshot assertions and constants in `build_2026.py`, then run `python BC_Elections/build_2026.py` and `node BC_Elections/check_model.cjs`.
+
+2026 verification: all 93 winners recovered at 0%; all 9,393 whole-percent scenarios, exact boundary ties and separate independent candidates checked. `data/ui-checks-2026.json` records layout checks made on the earlier initial-count version.
 
 ## 2024 final archive
 
@@ -51,6 +55,6 @@ Source URLs, retrieval date and file hashes are in `data/audit.json`. The large 
 2. `python BC_Elections/build_data.py` (pypdf, beautifulsoup4, shapely).
 3. `node BC_Elections/check_model.cjs`.
 
-The 2024 builder regenerates suffixed archive data/turnout, shared maps, candidate CSV, results JSON and source audit. The preliminary builder updates the default files. Both years are checked by the model checker. For each year, the model check extracts its actual page function and independently checks all 9,393 whole-percent riding scenarios, zero-transfer leaders, exact boundary ties, Green seats and separate independents (18,786 scenarios across both years). No build step is needed to view the page.
+The 2024 builder regenerates suffixed archive data/turnout, shared maps, candidate CSV, results JSON and source audit. `build_2026.py` updates the default files. Both years are checked by the model checker. For each year, the model check extracts its actual page function and independently checks all 9,393 whole-percent riding scenarios, zero-transfer leaders, exact boundary ties, Green seats and separate independents (18,786 scenarios across both years). No build step is needed to view the page.
 
 Layout uses the shared colour-key component from Ontario/Alberta. Browser checks passed at 320/390/1280 CSS pixels in light/dark/colour-blind themes: no shared marker overlaps or page-width overflow, 93 table rows and 93 map districts. The insets contain 42 Metro Vancouver and six Victoria-area districts. Slider endpoints recover the checked seat totals; flips-only returns zero/eleven rows at 0%/100%; riding selection/reset and name search work. Both 65% and 100% CSV downloads were inspected (93 rows, eight/eleven flips). Browser console had no reported errors. Nine layout/theme observations are in `data/ui-checks.json`. Published November 1, 2026.

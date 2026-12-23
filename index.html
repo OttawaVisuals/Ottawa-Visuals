@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <title>Ottawa Visuals — open data, charted simply.</title>
-<meta name="description" content="A personal project publishing interactive reports and Power BI dashboards about Ottawa and Ontario — traffic, road safety, elections, housing, climate." />
+<meta name="description" content="A personal project publishing interactive reports about Ottawa and Ontario — traffic, road safety, elections, housing, climate." />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="icon" type="image/png" href="assets/img/avatar.png" />
 
@@ -752,7 +752,7 @@
         <span class="hl">charted</span> <span class="accent">simply.</span>
       </h1>
       <p class="lede">
-        Interactive reports and Power BI dashboards about Ottawa and Ontario —
+        Interactive reports about Ottawa and Ontario —
         traffic, elections, housing, climate — built from open data.
       </p>
       <div class="hero-ctas">
@@ -970,7 +970,7 @@
       <p>
         Ottawa Visuals is a personal project. I take publicly available data about
         the city and province — traffic, collisions, elections, housing, climate —
-        and turn it into Power BI reports or data visualizations anyone can poke around in.
+        and turn it into interactive reports anyone can poke around in.
       </p>
       <p>
         I'm a data enthusiast and a visual learner, and this site is where I share the
@@ -1038,7 +1038,7 @@
   </div>
   <div class="wrap foot-bottom">
     <span>© 2026 Ottawa Visuals · all charts CC-BY 4.0</span>
-    <span>built in Power BI or HTML · published on GitHub</span>
+    <span>built in HTML · published on GitHub</span>
   </div>
 </footer>
 
@@ -1362,16 +1362,17 @@
     {
       id: "bc-elections",
       topic: "British Columbia elections",
-      title: "BC 2026 preliminary: what could vote consolidation change?",
-      lede: "A dated initial-count snapshot across all 93 ridings, with NDP/Green consolidation scenarios and the 2024 final result available separately.",
-      date: "Updated Nov 2026",
+      title: "BC 2026: what could vote consolidation change?",
+      lede: "The final count across all 93 ridings, with NDP/Green consolidation scenarios and the 2024 final result available separately.",
+      date: "Updated Dec 2026",
+      publishedAt: "2026-11-01",
       readTime: "~ 5 min explore",
       tag: "#elections",
       page: "BC_Elections/BCelections.html",
       why: "Explore how recorded seats change under an explicit vote-consolidation assumption.",
-      method: "Elections BC 2026 preliminary initial count, source as of Oct 26 at 10:34 PST, retrieved Nov 1. All 353 candidate totals reconcile to 93 riding rows and provincial totals/leads. Mail-in and absentee ballots await final count Nov 6–10. NDP/Green transfer is illustrative, not a forecast. 2024 final results retained separately.",
-      sources: [{name: "Elections BC — 2026 preliminary initial count", meta: "snapshot · not final", url: "https://results.elections.bc.ca/"}],
-      takeaways: [["63 / 93", "preliminary Conservative leads; NDP 28, Greens 2"], ["7", "riding leads change at 65% NDP/Green transfer"], ["12", "riding leads change at full transfer; preliminary votes"]],
+      method: "Elections BC 2026 final count, source as of Nov 9, retrieved Dec 23. All 353 candidate totals reconcile to 93 riding rows and provincial totals. Two later judicial recounts confirmed the winners; their small vote changes are not included. NDP/Green transfer is illustrative, not a forecast. 2024 final results retained separately.",
+      sources: [{name: "Elections BC — 2026 final count", meta: "snapshot · Nov 9, 2026", url: "https://results.elections.bc.ca/"}],
+      takeaways: [["64 / 93", "seats won by Conservatives; NDP 27, Greens 2"], ["11", "seats change at 65% NDP/Green transfer"], ["13", "seats change at full transfer"]],
       thumb: "report-art",
       artwork: "assets/report-art/bc-elections.webp",
     },
@@ -1591,7 +1592,7 @@
       topic: "Hockey",
       title: "PWHL dashboard",
       lede: "Standings, leaders, and a page for every team and player across every PWHL season — refreshed daily from the league's own stats feed.",
-      date: "Updated Oct 2026",
+      date: "Updated daily",
       readTime: "~ 3 min read",
       tag: "#hockey",
       page: "PWHL/pwhl.html",
@@ -1601,7 +1602,7 @@
         { name: "PWHL — official stats feed (HockeyTech)", meta: "daily", url: "https://www.thepwhl.com/en/stats" },
       ],
       takeaways: [
-        ["3 seasons", "of standings, leaders, shot maps and playoffs"],
+        ["4 seasons", "of standings, leaders and shot maps, including 2026–27"],
         ["daily", "auto-refreshed from the league's official feed"],
         ["12 teams", "a page per team and per player, plus playoff odds"],
       ],

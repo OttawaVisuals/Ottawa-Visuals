@@ -1,0 +1,3660 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> - Event Night Reporting</title>
+    <base href="https://electionsbcenr.blob.core.windows.net/electionsbcenr/" />
+
+    <link href="/ENR_Prod_MVC/Content/css?v=oG0yXyeHRFIX8atIyj_IKAPNqNYnwJIOoVYAPNlLPaI1" rel="stylesheet"/>
+
+    <script src="/ENR_Prod_MVC/bundles/modernizr?v=inCVuEFe6J4Q07A0AcRsbJic_UE5MwpRMNGcOtk94TE1"></script>
+
+    <link href="/ENR_Prod_MVC/Content/navigation-bar.css" rel="stylesheet"/>
+
+
+    <!--This is for Azure since bundling is not working from that URL
+
+
+    <!-- Common base URL for scripts and styles -->
+
+
+
+
+    <!-- Individual script links for ~/bundles/jquery -->
+    <script src="https://electionsbcenr.blob.core.windows.net/electionsbcenr/Scripts/jquery-3.4.1.js"></script>
+    <script src="https://electionsbcenr.blob.core.windows.net/electionsbcenr/Scripts/jquery.validate.min.js"></script>
+    <script src="https://electionsbcenr.blob.core.windows.net/electionsbcenr/Scripts/jquery.validate.unobtrusive.min.js"></script>
+    <script src="https://electionsbcenr.blob.core.windows.net/electionsbcenr/Scripts/jquery-ui-1.12.1.js"></script>
+
+    <!-- Individual script links for ~/bundles/jqueryval -->
+    <script src="https://electionsbcenr.blob.core.windows.net/electionsbcenr/Scripts/jquery.validate.js"></script>
+    <script src="https://electionsbcenr.blob.core.windows.net/electionsbcenr/Scripts/jquery.validate.unobtrusive.js"></script>
+
+    <!-- Individual script link for ~/bundles/modernizr -->
+    <script src="https://electionsbcenr.blob.core.windows.net/electionsbcenr/Scripts/modernizr-2.8.3.js"></script>
+
+    <!-- Individual script link for ~/bundles/bootstrap -->
+    <script src="https://electionsbcenr.blob.core.windows.net/electionsbcenr/Scripts/bootstrap.js"></script>
+
+    <!-- Individual script link for replaceCanName -->
+    <script src="https://electionsbcenr.blob.core.windows.net/electionsbcenr/Scripts/replaceCanName.js?v=2"></script>
+
+    <style>
+
+    
+            @font-face {
+                font-family: 'BcSans';
+                src: url('https://electionsbcenr.blob.core.windows.net/electionsbcenr/BcSansFont_Web/2023_01_01_BCSans-Regular_2f.otf') format('opentype');
+            }
+    
+     @font-face {
+         font-family: 'BebasNeue Bold';
+         src: url('https://electionsbcenr.blob.core.windows.net/electionsbcenr/BebasNeue/BebasNeue-Bold.otf') format('opentype');
+     }
+
+
+
+
+    </style>
+
+    <!-- Individual style links for ~/Content/css -->
+    <link href="https://electionsbcenr.blob.core.windows.net/electionsbcenr/Content/bootstrap.css" rel="stylesheet" />
+    <link href="https://electionsbcenr.blob.core.windows.net/electionsbcenr/Content/starter.css" rel="stylesheet" />
+    <link href="https://electionsbcenr.blob.core.windows.net/electionsbcenr/Content/Site.css" rel="stylesheet" />
+    <link href="https://electionsbcenr.blob.core.windows.net/electionsbcenr/Content/navigation-bar.css" rel="stylesheet" />
+
+
+
+<meta http-equiv="refresh" content="180"></head>
+<body>
+    <header class="bg-white" style="padding: 1rem; border-bottom:10px solid #DB282E">
+        <div class="hcontainer bg-white row" style="display: flex; justify-content: space-between; align-items: center;">
+
+            <div style="font-size: 2rem; " class="col-sm-9 col-9 order-md-1 order-2 ">
+                <h3 id="eventFullName" class="" style="font-size: 4rem; margin-bottom: 0; font-weight: bold; font-family: 'BebasNeue Bold'; text-transform: uppercase;padding-left:2.5rem;">2026 Provincial General Election</h3>
+            </div>
+
+            <div id="div1" style="padding: .5rem; text-align: center;" class="col-sm-3 col-3 order-md-2 order-1">
+                <div style="margin-bottom: 1rem;">
+                    <a href="http://elections.bc.ca/" class="image-link bg-white" target="_blank">
+                        <img src="https://electionsbcenr.blob.core.windows.net/electionsbcenr/Images/EBC_logo.png" alt="Home" class="logo" style="max-width: 100%;width:80%" />
+                        <img src="https://electionsbcenr.blob.core.windows.net/electionsbcenr/Images/_logo_mobile.png" alt="Mobile Screen Image" class="logo-mobile" style="" />
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+
+
+<div class="container body-content">
+    
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+    /* Add styling for the pinned rows */
+    .pinned td {
+        background-color: #d6eaf8; /* You can adjust the background color */
+    }
+
+    .push-right {
+        margin-left: auto;
+        width: 25rem;
+        text-align:right;
+    }
+</style>
+<script>
+    var currentUrl = window.location.href;
+    //alert(currentUrl);
+    // JavaScript function to toggle the 'pinned' class and reorder rows for a specific table
+    function togglePinned(edName) {
+        // Replace 'yourTableId' with the ID of the table you want to target
+        var tableId = 'tblReport';
+
+        // Find all rows with the specified ED name within the specific table
+        var rows = document.querySelectorAll('#' + tableId + ' tr[data-ed="' + edName + '"]');
+
+        // Toggle the 'pinned' class for each row
+        rows.forEach(function (row) {
+            row.classList.toggle('pinned');
+        });
+
+        // Update button label based on the current state
+        var button = document.querySelector('#' + tableId + ' button[data-ed="' + edName + '"]');
+        if (button) {
+            var isPinned = rows[0].classList.contains('pinned');
+            button.innerHTML = isPinned ? '<i class="fa-solid fa-thumb-tack" style="color:white;border:black;"></i> ' : '<i class="fa-solid fa-thumb-tack"></i> ';
+
+            // Store the pinned state in localStorage
+            localStorage.setItem(edName, isPinned ? 'pinned' : 'unpinned');
+        }
+
+        // Get all rows in the tbody of the specific table
+        var tbody = document.querySelector('#' + tableId + ' tbody');
+        var allRows = Array.from(tbody.children);
+
+        // Sort the rows to prioritize pinned rows at the top
+        allRows.sort(function (a, b) {
+            var aPinned = a.classList.contains('pinned');
+            var bPinned = b.classList.contains('pinned');
+
+            if (aPinned && !bPinned) {
+                return -1;
+            } else if (!aPinned && bPinned) {
+                return 1;
+            } else {
+                return parseInt(a.getAttribute('data-index')) - parseInt(b.getAttribute('data-index'));
+            }
+        });
+
+        // Remove all rows from the tbody
+        tbody.innerHTML = '';
+
+        // Reappend rows in the correct order
+        allRows.forEach(function (row) {
+            tbody.appendChild(row);
+        });
+    }
+
+    // Restore pinned state on page load for a specific table
+    document.addEventListener('DOMContentLoaded', function () {
+        var pinningEnabled = false;
+        if (!pinningEnabled) { return; }
+        // Replace 'yourTableId' with the ID of the table you want to restore pinned state for
+        var tableId = 'tblReport';
+        var allRows = Array.from(document.querySelector('#' + tableId + ' tbody').children);
+
+        allRows.forEach(function (row) {
+            var edName = row.getAttribute('data-ed');
+            var isPinned = localStorage.getItem(edName);
+
+            if (isPinned === 'pinned') {
+                row.classList.add('pinned');
+                var button = document.querySelector('#' + tableId + ' button[data-ed="' + edName + '"]');
+                if (button) {
+                    button.innerHTML = '<i class="fa-solid fa-thumb-tack" style="color:white;border:black;"></i> ';
+                }
+            }
+        });
+
+        // Sort the rows to prioritize pinned rows at the top on page load
+        allRows.sort(function (a, b) {
+            var aPinned = a.classList.contains('pinned');
+            var bPinned = b.classList.contains('pinned');
+
+            if (aPinned && !bPinned) {
+                return -1;
+            } else if (!aPinned && bPinned) {
+                return 1;
+            } else {
+                return parseInt(a.getAttribute('data-index')) - parseInt(b.getAttribute('data-index'));
+            }
+        });
+
+        // Remove all rows from the tbody
+        var tbody = document.querySelector('#' + tableId + ' tbody');
+        tbody.innerHTML = '';
+
+        // Reappend rows in the correct order
+        allRows.forEach(function (row) {
+            tbody.appendChild(row);
+        });
+    });
+
+
+</script>
+
+
+<div id="divViewStart">
+    <div class="row justify-content-center" id="divTotals">
+        <div class="box col-lg-3 col-md-4 col-sm-6 col-5">
+            <div class="content">
+                <div class="main-line">
+                        <a href="https://results.elections.bc.ca/Results_11684_GE-2026-10-24_Party_init_saved.html" target="_blank">INITIAL COUNT</a>
+
+                </div>
+                <div class="icon cross-mark">
+                    <i class="fas fa-circle"></i>
+                </div>
+            </div>
+            <div class="small-line">Complete</div>
+        </div>
+
+        <div class="box col-lg-3 col-md-4 col-sm-6 col-5">
+            <div class="content">
+                <div class="main-line">FINAL COUNT</div>
+                <div class="icon tick-mark">
+                    <i class="fas fa-circle"></i>
+                </div>
+            </div>
+            <div class="small-line">Complete</div>
+        </div>
+
+        <div class="push-right">
+            <div class="content">
+                As of November 09, 2026 14:37 PCT<br />
+                
+            </div>
+        </div>
+
+        <div class="row">
+            <p>Final count is complete. Complete voting results for the election are shown below.
+ </p>
+            <p></p>
+        </div>
+
+
+
+
+
+
+        <!--<div>-->
+        <!--Common table-->
+        <!--<label for="partySelection" style="vertical-align:top;">Select Party:</label>
+        <select id="partySelection" style="width:34rem;text-align:center;" multiple onchange="filterTableByParty(this)">
+                    <option value="BC Green Party" style="background-color: #808080">BC Green Party</option>
+                    <option value="BC NDP" style="background-color: #808080">BC NDP</option>
+                    <option value="Conservative Party" style="background-color: #808080">Conservative Party</option>
+                    <option value="CWP" style="background-color: #808080">CWP</option>
+                    <option value="CentreBC" style="background-color: #808080">CentreBC</option>
+                    <option value="Christian Heritage Party of B.C." style="background-color: #808080">Christian Heritage Party of B.C.</option>
+                    <option value="Communist Party of BC" style="background-color: #808080">Communist Party of BC</option>
+                    <option value="Freedom Party of BC" style="background-color: #808080">Freedom Party of BC</option>
+                    <option value="Libertarian" style="background-color: #808080">Libertarian</option>
+                    <option value="OneBC" style="background-color: #808080">OneBC</option>
+                    <option value="Independent" style="background-color: #808080">Independent</option>
+                    <option value="Other" style="background-color: #808080">Other</option>
+        </select>
+    </div>-->
+        
+        <div class="content">
+                <div id="partyTableContainer">
+                    <br />
+                    <table border="1" style="">
+                        <thead>
+                            <tr>
+                                <th class="col-sm-3">Party</th>
+                                <th colspan="2" class="col-sm-5" style="text-align:center">Electoral Districts Leading</th>
+                                <th style="text-align:center" align="center" class="col-sm-2">Total Votes</th>
+                                <th style="text-align:center" align="center" class="col-sm-2">% of Vote</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="partyTableBody">
+                                                        <tr data-party="BC Green Party" class="visible-row">
+                                                            <td>
+                                                                BC Green Party
+                                                            </td>
+                                                            <td class="col-sm-4">
+                                                                <div class="bar" style="width: 4.3010752688172px;background-color: #009A44"></div>
+
+                                                                
+
+
+                                                            </td>
+                                                            <td style="text-align:center" lass="col-sm-1">2</td>
+                                                            <td style="text-align:center">
+
+                                                                216,808
+                                                            </td>
+                                                            
+                                                            <td style="text-align:center">
+
+                                                                11.15 <span>%</span>
+                                                            </td>
+
+
+                                                        </tr>
+                                                        <tr data-party="BC NDP" class="visible-row">
+                                                            <td>
+                                                                BC NDP
+                                                            </td>
+                                                            <td class="col-sm-4">
+                                                                <div class="bar" style="width: 58.0645161290323px;background-color: #ff6633"></div>
+
+                                                                
+
+
+                                                            </td>
+                                                            <td style="text-align:center" lass="col-sm-1">27</td>
+                                                            <td style="text-align:center">
+
+                                                                730,952
+                                                            </td>
+                                                            
+                                                            <td style="text-align:center">
+
+                                                                37.58 <span>%</span>
+                                                            </td>
+
+
+                                                        </tr>
+                                                        <tr data-party="Conservative Party" class="visible-row">
+                                                            <td>
+                                                                Conservative Party
+                                                            </td>
+                                                            <td class="col-sm-4">
+                                                                <div class="bar" style="width: 137.634408602151px;background-color: #004AAD"></div>
+
+                                                                
+
+
+                                                            </td>
+                                                            <td style="text-align:center" lass="col-sm-1">64</td>
+                                                            <td style="text-align:center">
+
+                                                                928,027
+                                                            </td>
+                                                            
+                                                            <td style="text-align:center">
+
+                                                                47.71 <span>%</span>
+                                                            </td>
+
+
+                                                        </tr>
+                                                        <tr data-party="CWP" class="hidden-row">
+                                                            <td>
+                                                                CWP
+                                                            </td>
+                                                            <td class="col-sm-4">
+                                                                <div class="bar" style="width: 0px;background-color: #808080"></div>
+
+                                                                
+
+
+                                                            </td>
+                                                            <td style="text-align:center" lass="col-sm-1">0</td>
+                                                            <td style="text-align:center">
+
+                                                                488
+                                                            </td>
+                                                            
+                                                            <td style="text-align:center">
+
+                                                                0.03 <span>%</span>
+                                                            </td>
+
+
+                                                        </tr>
+                                                        <tr data-party="CentreBC" class="hidden-row">
+                                                            <td>
+                                                                CentreBC
+                                                            </td>
+                                                            <td class="col-sm-4">
+                                                                <div class="bar" style="width: 0px;background-color: #808080"></div>
+
+                                                                
+
+
+                                                            </td>
+                                                            <td style="text-align:center" lass="col-sm-1">0</td>
+                                                            <td style="text-align:center">
+
+                                                                31,673
+                                                            </td>
+                                                            
+                                                            <td style="text-align:center">
+
+                                                                1.63 <span>%</span>
+                                                            </td>
+
+
+                                                        </tr>
+                                                        <tr data-party="Christian Heritage Party of B.C." class="hidden-row">
+                                                            <td>
+                                                                Christian Heritage Party of B.C.
+                                                            </td>
+                                                            <td class="col-sm-4">
+                                                                <div class="bar" style="width: 0px;background-color: #808080"></div>
+
+                                                                
+
+
+                                                            </td>
+                                                            <td style="text-align:center" lass="col-sm-1">0</td>
+                                                            <td style="text-align:center">
+
+                                                                478
+                                                            </td>
+                                                            
+                                                            <td style="text-align:center">
+
+                                                                0.02 <span>%</span>
+                                                            </td>
+
+
+                                                        </tr>
+                                                        <tr data-party="Communist Party of BC" class="hidden-row">
+                                                            <td>
+                                                                Communist Party of BC
+                                                            </td>
+                                                            <td class="col-sm-4">
+                                                                <div class="bar" style="width: 0px;background-color: #808080"></div>
+
+                                                                
+
+
+                                                            </td>
+                                                            <td style="text-align:center" lass="col-sm-1">0</td>
+                                                            <td style="text-align:center">
+
+                                                                621
+                                                            </td>
+                                                            
+                                                            <td style="text-align:center">
+
+                                                                0.03 <span>%</span>
+                                                            </td>
+
+
+                                                        </tr>
+                                                        <tr data-party="Freedom Party of BC" class="hidden-row">
+                                                            <td>
+                                                                Freedom Party of BC
+                                                            </td>
+                                                            <td class="col-sm-4">
+                                                                <div class="bar" style="width: 0px;background-color: #808080"></div>
+
+                                                                
+
+
+                                                            </td>
+                                                            <td style="text-align:center" lass="col-sm-1">0</td>
+                                                            <td style="text-align:center">
+
+                                                                131
+                                                            </td>
+                                                            
+                                                            <td style="text-align:center">
+
+                                                                0.01 <span>%</span>
+                                                            </td>
+
+
+                                                        </tr>
+                                                        <tr data-party="Libertarian" class="hidden-row">
+                                                            <td>
+                                                                Libertarian
+                                                            </td>
+                                                            <td class="col-sm-4">
+                                                                <div class="bar" style="width: 0px;background-color: #808080"></div>
+
+                                                                
+
+
+                                                            </td>
+                                                            <td style="text-align:center" lass="col-sm-1">0</td>
+                                                            <td style="text-align:center">
+
+                                                                1,178
+                                                            </td>
+                                                            
+                                                            <td style="text-align:center">
+
+                                                                0.06 <span>%</span>
+                                                            </td>
+
+
+                                                        </tr>
+                                                        <tr data-party="OneBC" class="hidden-row">
+                                                            <td>
+                                                                OneBC
+                                                            </td>
+                                                            <td class="col-sm-4">
+                                                                <div class="bar" style="width: 0px;background-color: #808080"></div>
+
+                                                                
+
+
+                                                            </td>
+                                                            <td style="text-align:center" lass="col-sm-1">0</td>
+                                                            <td style="text-align:center">
+
+                                                                28,482
+                                                            </td>
+                                                            
+                                                            <td style="text-align:center">
+
+                                                                1.46 <span>%</span>
+                                                            </td>
+
+
+                                                        </tr>
+                                                        <tr data-party="Independent" class="hidden-row">
+                                                            <td>
+                                                                Independent
+                                                            </td>
+                                                            <td class="col-sm-4">
+                                                                <div class="bar" style="width: 0px;background-color: #808080"></div>
+
+                                                                
+
+
+                                                            </td>
+                                                            <td style="text-align:center" lass="col-sm-1">0</td>
+                                                            <td style="text-align:center">
+
+                                                                3,313
+                                                            </td>
+                                                            
+                                                            <td style="text-align:center">
+
+                                                                0.17 <span>%</span>
+                                                            </td>
+
+
+                                                        </tr>
+                                                        <tr data-party="Other" class="hidden-row">
+                                                            <td>
+                                                                Unaffiliated
+                                                            </td>
+                                                            <td class="col-sm-4">
+                                                                <div class="bar" style="width: 0px;background-color: #808080"></div>
+
+                                                                
+
+
+                                                            </td>
+                                                            <td style="text-align:center" lass="col-sm-1">0</td>
+                                                            <td style="text-align:center">
+
+                                                                2,838
+                                                            </td>
+                                                            
+                                                            <td style="text-align:center">
+
+                                                                0.15 <span>%</span>
+                                                            </td>
+
+
+                                                        </tr>
+
+                        </tbody>
+                            <tr id="viewMoreRow">
+                                <td colspan="6">
+                                    <button id="viewMoreButton">View More</button>
+                                </td>
+                            </tr>
+                    </table>
+                    <br />
+
+
+                </div>
+            <!---->
+        </div>
+        
+        <div class="row justify-content-center" style="padding:10px;display:none;" id="divInfoTable">
+            <div class="box col-md-3 col-12" style="margin:0px;">
+                <div class="content">
+                    <div class="main-line">100%</div>
+                </div>
+                <div class="small-line">Of ballot boxes reporting</div>
+            </div>
+
+            <div class="box col-md-3 col-12" style="margin:0px;">
+                <div class="content">
+                    <div class="main-line">52.17%</div>
+                </div>
+                <div class="small-line">Preliminary Voter Turnout</div>
+            </div>
+
+            <div class="box col-md-3 col-12" style="margin:0px;">
+                <div class="content">
+                    <div class="main-line">1,950,193</div>
+                </div>
+                <div class="small-line">Total Votes Considered</div>
+            </div>
+
+            <div class="box col-md-3 col-12" style="margin:0px;">
+                <div class="content">
+                    <div class="main-line">3,738,182</div>
+                </div>
+                <div class="small-line">Registered voters as of October 14, 2026</div>
+            </div>
+        </div>
+        <style>
+            .bar {
+                height: 20px; /* Set the height of the bar */
+                /*border: 1px solid #2980b9;*/ /* Add a border for visual distinction */
+                margin-top: 5px; /* Add some margin for spacing between bars */
+            }
+
+            .visible-row {
+                display: table-row;
+            }
+
+            .hidden-row {
+                display: none;
+            }
+        </style>
+        <script>
+            function filterTableByParty(selectElement) {
+                const selectedParties = Array.from(selectElement.selectedOptions).map(option => option.value);
+                const tableContainer = document.getElementById('partyTableContainer');
+                const table = tableContainer.querySelector('table');
+                const rows = table.querySelectorAll('#partyTableBody tr');
+
+                if (!selectedParties.length) {
+                    // Updated: Show the table with all parties when none selected
+                    table.style.display = 'none';
+                    rows.forEach(row => {
+                        row.style.display = 'none';
+                    });
+                } else {
+                    rows.forEach(row => {
+                        const party = row.getAttribute('data-party');
+                        if (selectedParties.includes(party)) {
+                            row.style.display = '';
+                        } else {
+                            row.style.display = 'none';
+                        }
+                    });
+                }
+            }
+
+            document.getElementById("viewMoreButton").addEventListener("click", function () {
+                var rowsToToggle = document.querySelectorAll("#partyTableBody tr.hidden-row");
+                var button = document.getElementById("viewMoreButton");
+
+                if (button.innerText === "View More") {
+                    rowsToToggle.forEach(function (row) {
+                        row.classList.toggle("hidden-row");
+                        row.classList.toggle("visible-row");
+                    });
+                    button.innerText = "View Less";
+                } else {
+                    //alert("less clicked");
+                    var rowsToToggle = document.querySelectorAll("#partyTableBody tr.visible-row");
+                    // Iterate over all hidden rows except the first four and toggle their visibility
+                    for (var i = 3; i < rowsToToggle.length; i++) {
+                        rowsToToggle[i].classList.toggle("visible-row");
+                        rowsToToggle[i].classList.toggle("hidden-row");
+                    }
+                    button.innerText = "View More";
+                }
+            });
+        </script>
+
+    </div>
+</div>
+<br />
+<style>
+    #divHeader #mainNavbar {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        gap: 1rem;
+    }
+
+    #divHeader #searchContainer {
+        margin-left: auto;
+    }
+
+    #divHeader .search-box-wrapper {
+        position: relative;
+        display: inline-block;
+    }
+
+    #divHeader #searchBox {
+        padding: 8px 34px 8px 12px;
+        width: 320px;
+        max-width: 100%;
+        font-size: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    #divHeader #clearSearch {
+        position: absolute;
+        right: 6px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        font-size: 1rem;
+        line-height: 1;
+        cursor: pointer;
+        color: #555;
+        padding: 4px 6px;
+    }
+
+    @media (max-width: 768px) {
+        #divHeader .container {
+            width: 100%;
+            max-width: 100%;
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+
+        #divHeader #mainNavbar {
+            flex-wrap: wrap;
+        }
+
+        #divHeader #searchContainer {
+            margin-left: 0;
+            width: 100%;
+        }
+
+        #divHeader .search-box-wrapper {
+            display: block;
+            width: 100%;
+        }
+
+        #divHeader #searchBox {
+            width: 100%;
+        }
+    }
+</style>
+<nav id="divHeader" class="navbar navbar-expand navbar-light" style="">
+    <div class="container">
+        
+
+        <!-- Add Azure Links Here-->
+        <div class="" id="mainNavbar">
+            <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="https://results.elections.bc.ca/Results_11684_GE-2026-10-24_Candidate.html">Results by Candidate</a></li>
+                        <li class="nav-item"><a class="nav-link" style="background-color: #da282e;" href="https://results.elections.bc.ca/Results_11684_GE-2026-10-24_Party.html">Results by Party</a></li>
+
+            </ul>
+
+            <div id="searchContainer">
+                <div class="search-box-wrapper">
+                    <input type="text" id="searchBox" placeholder="Search by Electoral District" aria-label="Search by Electoral District" autocomplete="off" />
+                    <button type="button" id="clearSearch" aria-label="Clear search">X</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+<br />
+<br />
+
+<!DOCTYPE html>
+<html>
+<head>
+   
+    <title>Party Report View</title>
+    <style>
+        #searchContainer {
+            margin: 10px 0;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .search-box-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        #searchBox {
+            padding: 8px 34px 8px 12px;
+            width: 360px;
+            max-width: 100%;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        #clearSearch {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 1rem;
+            line-height: 1;
+            cursor: pointer;
+            color: #555;
+            padding: 4px 6px;
+        }
+
+        @media (max-width: 768px) {
+            #resultsWrapper {
+                display: flex;
+                flex-direction: column;
+            }
+
+            #resultsWrapper .content {
+                order: 1;
+            }
+
+            #searchContainer {
+                order: 2;
+                justify-content: flex-start;
+            }
+        }
+    </style>
+
+<meta http-equiv="refresh" content="180"></head>
+<body>
+
+    <div></div>
+    <div id="resultsWrapper">
+    <div class="content" style=" overflow-x: auto; ">
+            <table border="1" id="tblReport">
+                <thead>
+                    <tr>
+                                                    <th style="text-align:center" class=col-sm-2>Electoral District </th>
+                            <th style="text-align:center" class=col-sm-1>GP</th>
+                            <th style="text-align:center" class=col-sm-1>NDP</th>
+                            <th style="text-align:center" class=col-sm-1>CP</th>
+                            <th style="text-align:center" class=col-sm-1>Other</th>
+                            <th style="text-align:center" class=col-sm-1>Total Valid Votes</th>
+                            <th style="text-align:center" class=col-sm-1>Rejected Ballots*</th>
+                            <th style="text-align:center" class=col-sm-1>Total Votes Considered</th>
+                            <th style="text-align:center" class=col-sm-1>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                        <tr data-ed="Abbotsford-Mission" data-index=1>
+                                                            <td style="text-align:left">
+Abbotsford-Mission
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+7,965
+                                </td>
+                                <td style="text-align:right">
+12,583
+                                </td>
+                                <td style="text-align:right">
+1,668
+                                </td>
+                                <td style="text-align:right">
+22,216
+                                </td>
+                                <td style="text-align:right">
+50
+                                </td>
+                                <td style="text-align:right">
+22,266
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Abbotsford South" data-index=2>
+                                                            <td style="text-align:left">
+Abbotsford South
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+5,588
+                                </td>
+                                <td style="text-align:right">
+11,717
+                                </td>
+                                <td style="text-align:right">
+1,207
+                                </td>
+                                <td style="text-align:right">
+18,512
+                                </td>
+                                <td style="text-align:right">
+70
+                                </td>
+                                <td style="text-align:right">
+18,582
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Abbotsford West" data-index=3>
+                                                            <td style="text-align:left">
+Abbotsford West
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+5,028
+                                </td>
+                                <td style="text-align:right">
+10,552
+                                </td>
+                                <td style="text-align:right">
+1,680
+                                </td>
+                                <td style="text-align:right">
+17,260
+                                </td>
+                                <td style="text-align:right">
+63
+                                </td>
+                                <td style="text-align:right">
+17,323
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Boundary-Similkameen" data-index=4>
+                                                            <td style="text-align:left">
+Boundary-Similkameen
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+9,205
+                                </td>
+                                <td style="text-align:right">
+11,855
+                                </td>
+                                <td style="text-align:right">
+1,534
+                                </td>
+                                <td style="text-align:right">
+22,594
+                                </td>
+                                <td style="text-align:right">
+70
+                                </td>
+                                <td style="text-align:right">
+22,664
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Bulkley Valley-Stikine" data-index=5>
+                                                            <td style="text-align:left">
+Bulkley Valley-Stikine
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+4,123
+                                </td>
+                                <td style="text-align:right">
+4,486
+                                </td>
+                                <td style="text-align:right">
+292
+                                </td>
+                                <td style="text-align:right">
+8,901
+                                </td>
+                                <td style="text-align:right">
+57
+                                </td>
+                                <td style="text-align:right">
+8,958
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Burnaby Centre" data-index=6>
+                                                            <td style="text-align:left">
+Burnaby Centre
+                                </td>
+                                <td style="text-align:right">
+1,288
+                                </td>
+                                <td style="text-align:right">
+6,645
+                                </td>
+                                <td style="text-align:right">
+7,465
+                                </td>
+                                <td style="text-align:right">
+402
+                                </td>
+                                <td style="text-align:right">
+15,800
+                                </td>
+                                <td style="text-align:right">
+50
+                                </td>
+                                <td style="text-align:right">
+15,850
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Burnaby East" data-index=7>
+                                                            <td style="text-align:left">
+Burnaby East
+                                </td>
+                                <td style="text-align:right">
+1,818
+                                </td>
+                                <td style="text-align:right">
+8,382
+                                </td>
+                                <td style="text-align:right">
+8,096
+                                </td>
+                                <td style="text-align:right">
+554
+                                </td>
+                                <td style="text-align:right">
+18,850
+                                </td>
+                                <td style="text-align:right">
+49
+                                </td>
+                                <td style="text-align:right">
+18,899
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Burnaby-New Westminster" data-index=8>
+                                                            <td style="text-align:left">
+Burnaby-New Westminster
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+8,417
+                                </td>
+                                <td style="text-align:right">
+6,712
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+15,129
+                                </td>
+                                <td style="text-align:right">
+581
+                                </td>
+                                <td style="text-align:right">
+15,710
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Burnaby North" data-index=9>
+                                                            <td style="text-align:left">
+Burnaby North
+                                </td>
+                                <td style="text-align:right">
+1,824
+                                </td>
+                                <td style="text-align:right">
+8,265
+                                </td>
+                                <td style="text-align:right">
+9,077
+                                </td>
+                                <td style="text-align:right">
+447
+                                </td>
+                                <td style="text-align:right">
+19,613
+                                </td>
+                                <td style="text-align:right">
+55
+                                </td>
+                                <td style="text-align:right">
+19,668
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Burnaby South-Metrotown" data-index=10>
+                                                            <td style="text-align:left">
+Burnaby South-Metrotown
+                                </td>
+                                <td style="text-align:right">
+1,268
+                                </td>
+                                <td style="text-align:right">
+6,506
+                                </td>
+                                <td style="text-align:right">
+6,570
+                                </td>
+                                <td style="text-align:right">
+419
+                                </td>
+                                <td style="text-align:right">
+14,763
+                                </td>
+                                <td style="text-align:right">
+63
+                                </td>
+                                <td style="text-align:right">
+14,826
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Cariboo-Chilcotin" data-index=11>
+                                                            <td style="text-align:left">
+Cariboo-Chilcotin
+                                </td>
+                                <td style="text-align:right">
+1,173
+                                </td>
+                                <td style="text-align:right">
+3,365
+                                </td>
+                                <td style="text-align:right">
+14,988
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+19,526
+                                </td>
+                                <td style="text-align:right">
+52
+                                </td>
+                                <td style="text-align:right">
+19,578
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Chilliwack-Cultus Lake" data-index=12>
+                                                            <td style="text-align:left">
+Chilliwack-Cultus Lake
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+9,028
+                                </td>
+                                <td style="text-align:right">
+13,399
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+22,427
+                                </td>
+                                <td style="text-align:right">
+90
+                                </td>
+                                <td style="text-align:right">
+22,517
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Chilliwack North" data-index=13>
+                                                            <td style="text-align:left">
+Chilliwack North
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+6,299
+                                </td>
+                                <td style="text-align:right">
+11,149
+                                </td>
+                                <td style="text-align:right">
+1,422
+                                </td>
+                                <td style="text-align:right">
+18,870
+                                </td>
+                                <td style="text-align:right">
+44
+                                </td>
+                                <td style="text-align:right">
+18,914
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Columbia River-Revelstoke" data-index=14>
+                                                            <td style="text-align:left">
+Columbia River-Revelstoke
+                                </td>
+                                <td style="text-align:right">
+2,029
+                                </td>
+                                <td style="text-align:right">
+6,349
+                                </td>
+                                <td style="text-align:right">
+9,390
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+17,768
+                                </td>
+                                <td style="text-align:right">
+32
+                                </td>
+                                <td style="text-align:right">
+17,800
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Coquitlam-Burke Mountain" data-index=15>
+                                                            <td style="text-align:left">
+Coquitlam-Burke Mountain
+                                </td>
+                                <td style="text-align:right">
+1,226
+                                </td>
+                                <td style="text-align:right">
+8,051
+                                </td>
+                                <td style="text-align:right">
+10,771
+                                </td>
+                                <td style="text-align:right">
+450
+                                </td>
+                                <td style="text-align:right">
+20,498
+                                </td>
+                                <td style="text-align:right">
+40
+                                </td>
+                                <td style="text-align:right">
+20,538
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Coquitlam-Maillardville" data-index=16>
+                                                            <td style="text-align:left">
+Coquitlam-Maillardville
+                                </td>
+                                <td style="text-align:right">
+1,873
+                                </td>
+                                <td style="text-align:right">
+8,776
+                                </td>
+                                <td style="text-align:right">
+10,353
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+21,002
+                                </td>
+                                <td style="text-align:right">
+40
+                                </td>
+                                <td style="text-align:right">
+21,042
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Courtenay-Comox" data-index=17>
+                                                            <td style="text-align:left">
+Courtenay-Comox
+                                </td>
+                                <td style="text-align:right">
+3,134
+                                </td>
+                                <td style="text-align:right">
+14,532
+                                </td>
+                                <td style="text-align:right">
+13,602
+                                </td>
+                                <td style="text-align:right">
+792
+                                </td>
+                                <td style="text-align:right">
+32,060
+                                </td>
+                                <td style="text-align:right">
+24
+                                </td>
+                                <td style="text-align:right">
+32,084
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Cowichan Valley" data-index=18>
+                                                            <td style="text-align:left">
+Cowichan Valley
+                                </td>
+                                <td style="text-align:right">
+4,001
+                                </td>
+                                <td style="text-align:right">
+11,626
+                                </td>
+                                <td style="text-align:right">
+11,714
+                                </td>
+                                <td style="text-align:right">
+109
+                                </td>
+                                <td style="text-align:right">
+27,450
+                                </td>
+                                <td style="text-align:right">
+50
+                                </td>
+                                <td style="text-align:right">
+27,500
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Delta North" data-index=19>
+                                                            <td style="text-align:left">
+Delta North
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+7,830
+                                </td>
+                                <td style="text-align:right">
+10,319
+                                </td>
+                                <td style="text-align:right">
+1,123
+                                </td>
+                                <td style="text-align:right">
+19,272
+                                </td>
+                                <td style="text-align:right">
+58
+                                </td>
+                                <td style="text-align:right">
+19,330
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Delta South" data-index=20>
+                                                            <td style="text-align:left">
+Delta South
+                                </td>
+                                <td style="text-align:right">
+2,127
+                                </td>
+                                <td style="text-align:right">
+7,357
+                                </td>
+                                <td style="text-align:right">
+15,338
+                                </td>
+                                <td style="text-align:right">
+838
+                                </td>
+                                <td style="text-align:right">
+25,660
+                                </td>
+                                <td style="text-align:right">
+37
+                                </td>
+                                <td style="text-align:right">
+25,697
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Esquimalt-Colwood" data-index=21>
+                                                            <td style="text-align:left">
+Esquimalt-Colwood
+                                </td>
+                                <td style="text-align:right">
+6,489
+                                </td>
+                                <td style="text-align:right">
+12,220
+                                </td>
+                                <td style="text-align:right">
+8,242
+                                </td>
+                                <td style="text-align:right">
+1,365
+                                </td>
+                                <td style="text-align:right">
+28,316
+                                </td>
+                                <td style="text-align:right">
+38
+                                </td>
+                                <td style="text-align:right">
+28,354
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Fraser-Nicola" data-index=22>
+                                                            <td style="text-align:left">
+Fraser-Nicola
+                                </td>
+                                <td style="text-align:right">
+2,270
+                                </td>
+                                <td style="text-align:right">
+4,965
+                                </td>
+                                <td style="text-align:right">
+10,095
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+17,330
+                                </td>
+                                <td style="text-align:right">
+33
+                                </td>
+                                <td style="text-align:right">
+17,363
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Juan de Fuca-Malahat" data-index=23>
+                                                            <td style="text-align:left">
+Juan de Fuca-Malahat
+                                </td>
+                                <td style="text-align:right">
+4,133
+                                </td>
+                                <td style="text-align:right">
+9,075
+                                </td>
+                                <td style="text-align:right">
+9,838
+                                </td>
+                                <td style="text-align:right">
+647
+                                </td>
+                                <td style="text-align:right">
+23,693
+                                </td>
+                                <td style="text-align:right">
+23
+                                </td>
+                                <td style="text-align:right">
+23,716
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Kamloops Centre" data-index=24>
+                                                            <td style="text-align:left">
+Kamloops Centre
+                                </td>
+                                <td style="text-align:right">
+2,658
+                                </td>
+                                <td style="text-align:right">
+7,220
+                                </td>
+                                <td style="text-align:right">
+12,414
+                                </td>
+                                <td style="text-align:right">
+1,128
+                                </td>
+                                <td style="text-align:right">
+23,420
+                                </td>
+                                <td style="text-align:right">
+28
+                                </td>
+                                <td style="text-align:right">
+23,448
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Kamloops-North Thompson" data-index=25>
+                                                            <td style="text-align:left">
+Kamloops-North Thompson
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+8,200
+                                </td>
+                                <td style="text-align:right">
+18,237
+                                </td>
+                                <td style="text-align:right">
+1,767
+                                </td>
+                                <td style="text-align:right">
+28,204
+                                </td>
+                                <td style="text-align:right">
+95
+                                </td>
+                                <td style="text-align:right">
+28,299
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Kelowna Centre" data-index=26>
+                                                            <td style="text-align:left">
+Kelowna Centre
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+11,646
+                                </td>
+                                <td style="text-align:right">
+11,689
+                                </td>
+                                <td style="text-align:right">
+937
+                                </td>
+                                <td style="text-align:right">
+24,272
+                                </td>
+                                <td style="text-align:right">
+74
+                                </td>
+                                <td style="text-align:right">
+24,346
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Kelowna-Lake Country-Coldstream" data-index=27>
+                                                            <td style="text-align:left">
+Kelowna-Lake Country-Coldstream
+                                </td>
+                                <td style="text-align:right">
+1,983
+                                </td>
+                                <td style="text-align:right">
+7,853
+                                </td>
+                                <td style="text-align:right">
+11,488
+                                </td>
+                                <td style="text-align:right">
+2,705
+                                </td>
+                                <td style="text-align:right">
+24,029
+                                </td>
+                                <td style="text-align:right">
+53
+                                </td>
+                                <td style="text-align:right">
+24,082
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Kelowna-Mission" data-index=28>
+                                                            <td style="text-align:left">
+Kelowna-Mission
+                                </td>
+                                <td style="text-align:right">
+2,550
+                                </td>
+                                <td style="text-align:right">
+6,993
+                                </td>
+                                <td style="text-align:right">
+14,572
+                                </td>
+                                <td style="text-align:right">
+825
+                                </td>
+                                <td style="text-align:right">
+24,940
+                                </td>
+                                <td style="text-align:right">
+40
+                                </td>
+                                <td style="text-align:right">
+24,980
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Kootenay Central" data-index=29>
+                                                            <td style="text-align:left">
+Kootenay Central
+                                </td>
+                                <td style="text-align:right">
+4,089
+                                </td>
+                                <td style="text-align:right">
+8,196
+                                </td>
+                                <td style="text-align:right">
+7,531
+                                </td>
+                                <td style="text-align:right">
+772
+                                </td>
+                                <td style="text-align:right">
+20,588
+                                </td>
+                                <td style="text-align:right">
+54
+                                </td>
+                                <td style="text-align:right">
+20,642
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Kootenay-Monashee" data-index=30>
+                                                            <td style="text-align:left">
+Kootenay-Monashee
+                                </td>
+                                <td style="text-align:right">
+1,928
+                                </td>
+                                <td style="text-align:right">
+8,862
+                                </td>
+                                <td style="text-align:right">
+6,929
+                                </td>
+                                <td style="text-align:right">
+820
+                                </td>
+                                <td style="text-align:right">
+18,539
+                                </td>
+                                <td style="text-align:right">
+25
+                                </td>
+                                <td style="text-align:right">
+18,564
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Kootenay-Rockies" data-index=31>
+                                                            <td style="text-align:left">
+Kootenay-Rockies
+                                </td>
+                                <td style="text-align:right">
+1,205
+                                </td>
+                                <td style="text-align:right">
+4,586
+                                </td>
+                                <td style="text-align:right">
+9,389
+                                </td>
+                                <td style="text-align:right">
+1,559
+                                </td>
+                                <td style="text-align:right">
+16,739
+                                </td>
+                                <td style="text-align:right">
+32
+                                </td>
+                                <td style="text-align:right">
+16,771
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Ladysmith-Oceanside" data-index=32>
+                                                            <td style="text-align:left">
+Ladysmith-Oceanside
+                                </td>
+                                <td style="text-align:right">
+3,616
+                                </td>
+                                <td style="text-align:right">
+14,354
+                                </td>
+                                <td style="text-align:right">
+14,304
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+32,274
+                                </td>
+                                <td style="text-align:right">
+44
+                                </td>
+                                <td style="text-align:right">
+32,318
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Langford-Highlands" data-index=33>
+                                                            <td style="text-align:left">
+Langford-Highlands
+                                </td>
+                                <td style="text-align:right">
+2,810
+                                </td>
+                                <td style="text-align:right">
+9,522
+                                </td>
+                                <td style="text-align:right">
+8,260
+                                </td>
+                                <td style="text-align:right">
+704
+                                </td>
+                                <td style="text-align:right">
+21,296
+                                </td>
+                                <td style="text-align:right">
+18
+                                </td>
+                                <td style="text-align:right">
+21,314
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Langley-Abbotsford" data-index=34>
+                                                            <td style="text-align:left">
+Langley-Abbotsford
+                                </td>
+                                <td style="text-align:right">
+1,994
+                                </td>
+                                <td style="text-align:right">
+5,614
+                                </td>
+                                <td style="text-align:right">
+14,455
+                                </td>
+                                <td style="text-align:right">
+1,394
+                                </td>
+                                <td style="text-align:right">
+23,457
+                                </td>
+                                <td style="text-align:right">
+63
+                                </td>
+                                <td style="text-align:right">
+23,520
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Langley-Walnut Grove" data-index=35>
+                                                            <td style="text-align:left">
+Langley-Walnut Grove
+                                </td>
+                                <td style="text-align:right">
+1,696
+                                </td>
+                                <td style="text-align:right">
+7,447
+                                </td>
+                                <td style="text-align:right">
+13,330
+                                </td>
+                                <td style="text-align:right">
+1,006
+                                </td>
+                                <td style="text-align:right">
+23,479
+                                </td>
+                                <td style="text-align:right">
+21
+                                </td>
+                                <td style="text-align:right">
+23,500
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Langley-Willowbrook" data-index=36>
+                                                            <td style="text-align:left">
+Langley-Willowbrook
+                                </td>
+                                <td style="text-align:right">
+1,580
+                                </td>
+                                <td style="text-align:right">
+7,400
+                                </td>
+                                <td style="text-align:right">
+10,720
+                                </td>
+                                <td style="text-align:right">
+755
+                                </td>
+                                <td style="text-align:right">
+20,455
+                                </td>
+                                <td style="text-align:right">
+43
+                                </td>
+                                <td style="text-align:right">
+20,498
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Maple Ridge East" data-index=37>
+                                                            <td style="text-align:left">
+Maple Ridge East
+                                </td>
+                                <td style="text-align:right">
+1,832
+                                </td>
+                                <td style="text-align:right">
+9,082
+                                </td>
+                                <td style="text-align:right">
+12,926
+                                </td>
+                                <td style="text-align:right">
+347
+                                </td>
+                                <td style="text-align:right">
+24,187
+                                </td>
+                                <td style="text-align:right">
+51
+                                </td>
+                                <td style="text-align:right">
+24,238
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Maple Ridge-Pitt Meadows" data-index=38>
+                                                            <td style="text-align:left">
+Maple Ridge-Pitt Meadows
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+10,873
+                                </td>
+                                <td style="text-align:right">
+11,780
+                                </td>
+                                <td style="text-align:right">
+1,721
+                                </td>
+                                <td style="text-align:right">
+24,374
+                                </td>
+                                <td style="text-align:right">
+65
+                                </td>
+                                <td style="text-align:right">
+24,439
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Mid Island-Pacific Rim" data-index=39>
+                                                            <td style="text-align:left">
+Mid Island-Pacific Rim
+                                </td>
+                                <td style="text-align:right">
+3,424
+                                </td>
+                                <td style="text-align:right">
+12,687
+                                </td>
+                                <td style="text-align:right">
+10,883
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+26,994
+                                </td>
+                                <td style="text-align:right">
+50
+                                </td>
+                                <td style="text-align:right">
+27,044
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Nanaimo-Gabriola Island" data-index=40>
+                                                            <td style="text-align:left">
+Nanaimo-Gabriola Island
+                                </td>
+                                <td style="text-align:right">
+4,063
+                                </td>
+                                <td style="text-align:right">
+12,168
+                                </td>
+                                <td style="text-align:right">
+8,970
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+25,201
+                                </td>
+                                <td style="text-align:right">
+55
+                                </td>
+                                <td style="text-align:right">
+25,256
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Nanaimo-Lantzville" data-index=41>
+                                                            <td style="text-align:left">
+Nanaimo-Lantzville
+                                </td>
+                                <td style="text-align:right">
+2,661
+                                </td>
+                                <td style="text-align:right">
+12,556
+                                </td>
+                                <td style="text-align:right">
+11,531
+                                </td>
+                                <td style="text-align:right">
+85
+                                </td>
+                                <td style="text-align:right">
+26,833
+                                </td>
+                                <td style="text-align:right">
+48
+                                </td>
+                                <td style="text-align:right">
+26,881
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Nechako Lakes" data-index=42>
+                                                            <td style="text-align:left">
+Nechako Lakes
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+2,365
+                                </td>
+                                <td style="text-align:right">
+6,322
+                                </td>
+                                <td style="text-align:right">
+1,314
+                                </td>
+                                <td style="text-align:right">
+10,001
+                                </td>
+                                <td style="text-align:right">
+17
+                                </td>
+                                <td style="text-align:right">
+10,018
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="New Westminster-Coquitlam" data-index=43>
+                                                            <td style="text-align:left">
+New Westminster-Coquitlam
+                                </td>
+                                <td style="text-align:right">
+3,084
+                                </td>
+                                <td style="text-align:right">
+10,309
+                                </td>
+                                <td style="text-align:right">
+6,960
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+20,353
+                                </td>
+                                <td style="text-align:right">
+110
+                                </td>
+                                <td style="text-align:right">
+20,463
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="North Coast-Haida Gwaii" data-index=44>
+                                                            <td style="text-align:left">
+North Coast-Haida Gwaii
+                                </td>
+                                <td style="text-align:right">
+677
+                                </td>
+                                <td style="text-align:right">
+4,305
+                                </td>
+                                <td style="text-align:right">
+1,981
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+6,963
+                                </td>
+                                <td style="text-align:right">
+29
+                                </td>
+                                <td style="text-align:right">
+6,992
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="North Island" data-index=45>
+                                                            <td style="text-align:left">
+North Island
+                                </td>
+                                <td style="text-align:right">
+2,132
+                                </td>
+                                <td style="text-align:right">
+11,577
+                                </td>
+                                <td style="text-align:right">
+12,812
+                                </td>
+                                <td style="text-align:right">
+369
+                                </td>
+                                <td style="text-align:right">
+26,890
+                                </td>
+                                <td style="text-align:right">
+25
+                                </td>
+                                <td style="text-align:right">
+26,915
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="North Vancouver-Lonsdale" data-index=46>
+                                                            <td style="text-align:left">
+North Vancouver-Lonsdale
+                                </td>
+                                <td style="text-align:right">
+2,756
+                                </td>
+                                <td style="text-align:right">
+11,306
+                                </td>
+                                <td style="text-align:right">
+10,005
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+24,067
+                                </td>
+                                <td style="text-align:right">
+47
+                                </td>
+                                <td style="text-align:right">
+24,114
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="North Vancouver-Seymour" data-index=47>
+                                                            <td style="text-align:left">
+North Vancouver-Seymour
+                                </td>
+                                <td style="text-align:right">
+3,105
+                                </td>
+                                <td style="text-align:right">
+10,650
+                                </td>
+                                <td style="text-align:right">
+13,298
+                                </td>
+                                <td style="text-align:right">
+1,402
+                                </td>
+                                <td style="text-align:right">
+28,455
+                                </td>
+                                <td style="text-align:right">
+100
+                                </td>
+                                <td style="text-align:right">
+28,555
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Oak Bay-Gordon Head" data-index=48>
+                                                            <td style="text-align:left">
+Oak Bay-Gordon Head
+                                </td>
+                                <td style="text-align:right">
+6,164
+                                </td>
+                                <td style="text-align:right">
+10,176
+                                </td>
+                                <td style="text-align:right">
+8,373
+                                </td>
+                                <td style="text-align:right">
+2,846
+                                </td>
+                                <td style="text-align:right">
+27,559
+                                </td>
+                                <td style="text-align:right">
+32
+                                </td>
+                                <td style="text-align:right">
+27,591
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Peace River North" data-index=49>
+                                                            <td style="text-align:left">
+Peace River North
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+9,371
+                                </td>
+                                <td style="text-align:right">
+1,563
+                                </td>
+                                <td style="text-align:right">
+10,934
+                                </td>
+                                <td style="text-align:right">
+322
+                                </td>
+                                <td style="text-align:right">
+11,256
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Peace River South" data-index=50>
+                                                            <td style="text-align:left">
+Peace River South
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+1,233
+                                </td>
+                                <td style="text-align:right">
+6,243
+                                </td>
+                                <td style="text-align:right">
+561
+                                </td>
+                                <td style="text-align:right">
+8,037
+                                </td>
+                                <td style="text-align:right">
+29
+                                </td>
+                                <td style="text-align:right">
+8,066
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Penticton-Summerland" data-index=51>
+                                                            <td style="text-align:left">
+Penticton-Summerland
+                                </td>
+                                <td style="text-align:right">
+2,155
+                                </td>
+                                <td style="text-align:right">
+11,112
+                                </td>
+                                <td style="text-align:right">
+12,163
+                                </td>
+                                <td style="text-align:right">
+1,411
+                                </td>
+                                <td style="text-align:right">
+26,841
+                                </td>
+                                <td style="text-align:right">
+32
+                                </td>
+                                <td style="text-align:right">
+26,873
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Port Coquitlam" data-index=52>
+                                                            <td style="text-align:left">
+Port Coquitlam
+                                </td>
+                                <td style="text-align:right">
+2,034
+                                </td>
+                                <td style="text-align:right">
+10,626
+                                </td>
+                                <td style="text-align:right">
+10,201
+                                </td>
+                                <td style="text-align:right">
+598
+                                </td>
+                                <td style="text-align:right">
+23,459
+                                </td>
+                                <td style="text-align:right">
+52
+                                </td>
+                                <td style="text-align:right">
+23,511
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Port Moody-Burquitlam" data-index=53>
+                                                            <td style="text-align:left">
+Port Moody-Burquitlam
+                                </td>
+                                <td style="text-align:right">
+2,103
+                                </td>
+                                <td style="text-align:right">
+10,760
+                                </td>
+                                <td style="text-align:right">
+11,929
+                                </td>
+                                <td style="text-align:right">
+715
+                                </td>
+                                <td style="text-align:right">
+25,507
+                                </td>
+                                <td style="text-align:right">
+44
+                                </td>
+                                <td style="text-align:right">
+25,551
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Powell River-Sunshine Coast" data-index=54>
+                                                            <td style="text-align:left">
+Powell River-Sunshine Coast
+                                </td>
+                                <td style="text-align:right">
+3,251
+                                </td>
+                                <td style="text-align:right">
+13,314
+                                </td>
+                                <td style="text-align:right">
+10,672
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+27,237
+                                </td>
+                                <td style="text-align:right">
+40
+                                </td>
+                                <td style="text-align:right">
+27,277
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Prince George-Mackenzie" data-index=55>
+                                                            <td style="text-align:left">
+Prince George-Mackenzie
+                                </td>
+                                <td style="text-align:right">
+1,618
+                                </td>
+                                <td style="text-align:right">
+3,770
+                                </td>
+                                <td style="text-align:right">
+10,473
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+15,861
+                                </td>
+                                <td style="text-align:right">
+52
+                                </td>
+                                <td style="text-align:right">
+15,913
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Prince George-North Cariboo" data-index=56>
+                                                            <td style="text-align:left">
+Prince George-North Cariboo
+                                </td>
+                                <td style="text-align:right">
+1,714
+                                </td>
+                                <td style="text-align:right">
+3,637
+                                </td>
+                                <td style="text-align:right">
+12,437
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+17,788
+                                </td>
+                                <td style="text-align:right">
+45
+                                </td>
+                                <td style="text-align:right">
+17,833
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Prince George-Valemount" data-index=57>
+                                                            <td style="text-align:left">
+Prince George-Valemount
+                                </td>
+                                <td style="text-align:right">
+1,655
+                                </td>
+                                <td style="text-align:right">
+4,111
+                                </td>
+                                <td style="text-align:right">
+6,965
+                                </td>
+                                <td style="text-align:right">
+1,076
+                                </td>
+                                <td style="text-align:right">
+13,807
+                                </td>
+                                <td style="text-align:right">
+29
+                                </td>
+                                <td style="text-align:right">
+13,836
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Richmond-Bridgeport" data-index=58>
+                                                            <td style="text-align:left">
+Richmond-Bridgeport
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+4,789
+                                </td>
+                                <td style="text-align:right">
+10,145
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+14,934
+                                </td>
+                                <td style="text-align:right">
+105
+                                </td>
+                                <td style="text-align:right">
+15,039
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Richmond Centre" data-index=59>
+                                                            <td style="text-align:left">
+Richmond Centre
+                                </td>
+                                <td style="text-align:right">
+836
+                                </td>
+                                <td style="text-align:right">
+4,762
+                                </td>
+                                <td style="text-align:right">
+7,937
+                                </td>
+                                <td style="text-align:right">
+346
+                                </td>
+                                <td style="text-align:right">
+13,881
+                                </td>
+                                <td style="text-align:right">
+41
+                                </td>
+                                <td style="text-align:right">
+13,922
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Richmond-Queensborough" data-index=60>
+                                                            <td style="text-align:left">
+Richmond-Queensborough
+                                </td>
+                                <td style="text-align:right">
+1,311
+                                </td>
+                                <td style="text-align:right">
+5,723
+                                </td>
+                                <td style="text-align:right">
+10,101
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+17,135
+                                </td>
+                                <td style="text-align:right">
+55
+                                </td>
+                                <td style="text-align:right">
+17,190
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Richmond-Steveston" data-index=61>
+                                                            <td style="text-align:left">
+Richmond-Steveston
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+7,543
+                                </td>
+                                <td style="text-align:right">
+11,665
+                                </td>
+                                <td style="text-align:right">
+2,308
+                                </td>
+                                <td style="text-align:right">
+21,516
+                                </td>
+                                <td style="text-align:right">
+58
+                                </td>
+                                <td style="text-align:right">
+21,574
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Saanich North and the Islands" data-index=62>
+                                                            <td style="text-align:left">
+Saanich North and the Islands
+                                </td>
+                                <td style="text-align:right">
+15,708
+                                </td>
+                                <td style="text-align:right">
+5,759
+                                </td>
+                                <td style="text-align:right">
+10,251
+                                </td>
+                                <td style="text-align:right">
+755
+                                </td>
+                                <td style="text-align:right">
+32,473
+                                </td>
+                                <td style="text-align:right">
+39
+                                </td>
+                                <td style="text-align:right">
+32,512
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Saanich South" data-index=63>
+                                                            <td style="text-align:left">
+Saanich South
+                                </td>
+                                <td style="text-align:right">
+7,624
+                                </td>
+                                <td style="text-align:right">
+10,160
+                                </td>
+                                <td style="text-align:right">
+11,393
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+29,177
+                                </td>
+                                <td style="text-align:right">
+31
+                                </td>
+                                <td style="text-align:right">
+29,208
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Salmon Arm-Shuswap" data-index=64>
+                                                            <td style="text-align:left">
+Salmon Arm-Shuswap
+                                </td>
+                                <td style="text-align:right">
+2,461
+                                </td>
+                                <td style="text-align:right">
+8,372
+                                </td>
+                                <td style="text-align:right">
+16,144
+                                </td>
+                                <td style="text-align:right">
+2,588
+                                </td>
+                                <td style="text-align:right">
+29,565
+                                </td>
+                                <td style="text-align:right">
+55
+                                </td>
+                                <td style="text-align:right">
+29,620
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Skeena" data-index=65>
+                                                            <td style="text-align:left">
+Skeena
+                                </td>
+                                <td style="text-align:right">
+969
+                                </td>
+                                <td style="text-align:right">
+4,328
+                                </td>
+                                <td style="text-align:right">
+5,851
+                                </td>
+                                <td style="text-align:right">
+287
+                                </td>
+                                <td style="text-align:right">
+11,435
+                                </td>
+                                <td style="text-align:right">
+25
+                                </td>
+                                <td style="text-align:right">
+11,460
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Surrey City Centre" data-index=66>
+                                                            <td style="text-align:left">
+Surrey City Centre
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+6,012
+                                </td>
+                                <td style="text-align:right">
+6,396
+                                </td>
+                                <td style="text-align:right">
+1,117
+                                </td>
+                                <td style="text-align:right">
+13,525
+                                </td>
+                                <td style="text-align:right">
+41
+                                </td>
+                                <td style="text-align:right">
+13,566
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Surrey-Cloverdale" data-index=67>
+                                                            <td style="text-align:left">
+Surrey-Cloverdale
+                                </td>
+                                <td style="text-align:right">
+1,318
+                                </td>
+                                <td style="text-align:right">
+6,351
+                                </td>
+                                <td style="text-align:right">
+9,915
+                                </td>
+                                <td style="text-align:right">
+1,100
+                                </td>
+                                <td style="text-align:right">
+18,684
+                                </td>
+                                <td style="text-align:right">
+21
+                                </td>
+                                <td style="text-align:right">
+18,705
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Surrey-Fleetwood" data-index=68>
+                                                            <td style="text-align:left">
+Surrey-Fleetwood
+                                </td>
+                                <td style="text-align:right">
+1,122
+                                </td>
+                                <td style="text-align:right">
+7,086
+                                </td>
+                                <td style="text-align:right">
+9,471
+                                </td>
+                                <td style="text-align:right">
+943
+                                </td>
+                                <td style="text-align:right">
+18,622
+                                </td>
+                                <td style="text-align:right">
+39
+                                </td>
+                                <td style="text-align:right">
+18,661
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Surrey-Guildford" data-index=69>
+                                                            <td style="text-align:left">
+Surrey-Guildford
+                                </td>
+                                <td style="text-align:right">
+1,079
+                                </td>
+                                <td style="text-align:right">
+6,905
+                                </td>
+                                <td style="text-align:right">
+8,469
+                                </td>
+                                <td style="text-align:right">
+327
+                                </td>
+                                <td style="text-align:right">
+16,780
+                                </td>
+                                <td style="text-align:right">
+43
+                                </td>
+                                <td style="text-align:right">
+16,823
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Surrey-Newton" data-index=70>
+                                                            <td style="text-align:left">
+Surrey-Newton
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+5,924
+                                </td>
+                                <td style="text-align:right">
+8,003
+                                </td>
+                                <td style="text-align:right">
+698
+                                </td>
+                                <td style="text-align:right">
+14,625
+                                </td>
+                                <td style="text-align:right">
+52
+                                </td>
+                                <td style="text-align:right">
+14,677
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Surrey North" data-index=71>
+                                                            <td style="text-align:left">
+Surrey North
+                                </td>
+                                <td style="text-align:right">
+627
+                                </td>
+                                <td style="text-align:right">
+4,611
+                                </td>
+                                <td style="text-align:right">
+8,024
+                                </td>
+                                <td style="text-align:right">
+664
+                                </td>
+                                <td style="text-align:right">
+13,926
+                                </td>
+                                <td style="text-align:right">
+53
+                                </td>
+                                <td style="text-align:right">
+13,979
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Surrey-Panorama" data-index=72>
+                                                            <td style="text-align:left">
+Surrey-Panorama
+                                </td>
+                                <td style="text-align:right">
+807
+                                </td>
+                                <td style="text-align:right">
+5,334
+                                </td>
+                                <td style="text-align:right">
+9,409
+                                </td>
+                                <td style="text-align:right">
+426
+                                </td>
+                                <td style="text-align:right">
+15,976
+                                </td>
+                                <td style="text-align:right">
+21
+                                </td>
+                                <td style="text-align:right">
+15,997
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Surrey-Serpentine River" data-index=73>
+                                                            <td style="text-align:left">
+Surrey-Serpentine River
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+6,090
+                                </td>
+                                <td style="text-align:right">
+10,857
+                                </td>
+                                <td style="text-align:right">
+1,701
+                                </td>
+                                <td style="text-align:right">
+18,648
+                                </td>
+                                <td style="text-align:right">
+53
+                                </td>
+                                <td style="text-align:right">
+18,701
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Surrey South" data-index=74>
+                                                            <td style="text-align:left">
+Surrey South
+                                </td>
+                                <td style="text-align:right">
+1,122
+                                </td>
+                                <td style="text-align:right">
+4,901
+                                </td>
+                                <td style="text-align:right">
+13,479
+                                </td>
+                                <td style="text-align:right">
+2,452
+                                </td>
+                                <td style="text-align:right">
+21,954
+                                </td>
+                                <td style="text-align:right">
+24
+                                </td>
+                                <td style="text-align:right">
+21,978
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Surrey-White Rock" data-index=75>
+                                                            <td style="text-align:left">
+Surrey-White Rock
+                                </td>
+                                <td style="text-align:right">
+2,055
+                                </td>
+                                <td style="text-align:right">
+7,744
+                                </td>
+                                <td style="text-align:right">
+15,402
+                                </td>
+                                <td style="text-align:right">
+1,387
+                                </td>
+                                <td style="text-align:right">
+26,588
+                                </td>
+                                <td style="text-align:right">
+44
+                                </td>
+                                <td style="text-align:right">
+26,632
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Vancouver-Fraserview" data-index=76>
+                                                            <td style="text-align:left">
+Vancouver-Fraserview
+                                </td>
+                                <td style="text-align:right">
+2,617
+                                </td>
+                                <td style="text-align:right">
+7,693
+                                </td>
+                                <td style="text-align:right">
+7,932
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+18,242
+                                </td>
+                                <td style="text-align:right">
+32
+                                </td>
+                                <td style="text-align:right">
+18,274
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Vancouver-Hastings" data-index=77>
+                                                            <td style="text-align:left">
+Vancouver-Hastings
+                                </td>
+                                <td style="text-align:right">
+4,168
+                                </td>
+                                <td style="text-align:right">
+11,071
+                                </td>
+                                <td style="text-align:right">
+5,344
+                                </td>
+                                <td style="text-align:right">
+964
+                                </td>
+                                <td style="text-align:right">
+21,547
+                                </td>
+                                <td style="text-align:right">
+47
+                                </td>
+                                <td style="text-align:right">
+21,594
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Vancouver-Kensington" data-index=78>
+                                                            <td style="text-align:left">
+Vancouver-Kensington
+                                </td>
+                                <td style="text-align:right">
+3,121
+                                </td>
+                                <td style="text-align:right">
+8,316
+                                </td>
+                                <td style="text-align:right">
+6,308
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+17,745
+                                </td>
+                                <td style="text-align:right">
+38
+                                </td>
+                                <td style="text-align:right">
+17,783
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Vancouver-Langara" data-index=79>
+                                                            <td style="text-align:left">
+Vancouver-Langara
+                                </td>
+                                <td style="text-align:right">
+1,317
+                                </td>
+                                <td style="text-align:right">
+6,366
+                                </td>
+                                <td style="text-align:right">
+8,275
+                                </td>
+                                <td style="text-align:right">
+413
+                                </td>
+                                <td style="text-align:right">
+16,371
+                                </td>
+                                <td style="text-align:right">
+31
+                                </td>
+                                <td style="text-align:right">
+16,402
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Vancouver-Little Mountain" data-index=80>
+                                                            <td style="text-align:left">
+Vancouver-Little Mountain
+                                </td>
+                                <td style="text-align:right">
+4,013
+                                </td>
+                                <td style="text-align:right">
+11,638
+                                </td>
+                                <td style="text-align:right">
+7,945
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+23,596
+                                </td>
+                                <td style="text-align:right">
+55
+                                </td>
+                                <td style="text-align:right">
+23,651
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Vancouver-Point Grey" data-index=81>
+                                                            <td style="text-align:left">
+Vancouver-Point Grey
+                                </td>
+                                <td style="text-align:right">
+2,876
+                                </td>
+                                <td style="text-align:right">
+8,794
+                                </td>
+                                <td style="text-align:right">
+8,050
+                                </td>
+                                <td style="text-align:right">
+737
+                                </td>
+                                <td style="text-align:right">
+20,457
+                                </td>
+                                <td style="text-align:right">
+24
+                                </td>
+                                <td style="text-align:right">
+20,481
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Vancouver-Quilchena" data-index=82>
+                                                            <td style="text-align:left">
+Vancouver-Quilchena
+                                </td>
+                                <td style="text-align:right">
+2,065
+                                </td>
+                                <td style="text-align:right">
+5,981
+                                </td>
+                                <td style="text-align:right">
+12,017
+                                </td>
+                                <td style="text-align:right">
+1,986
+                                </td>
+                                <td style="text-align:right">
+22,049
+                                </td>
+                                <td style="text-align:right">
+31
+                                </td>
+                                <td style="text-align:right">
+22,080
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Vancouver-Renfrew" data-index=83>
+                                                            <td style="text-align:left">
+Vancouver-Renfrew
+                                </td>
+                                <td style="text-align:right">
+1,949
+                                </td>
+                                <td style="text-align:right">
+8,702
+                                </td>
+                                <td style="text-align:right">
+4,956
+                                </td>
+                                <td style="text-align:right">
+351
+                                </td>
+                                <td style="text-align:right">
+15,958
+                                </td>
+                                <td style="text-align:right">
+68
+                                </td>
+                                <td style="text-align:right">
+16,026
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Vancouver-South Granville" data-index=84>
+                                                            <td style="text-align:left">
+Vancouver-South Granville
+                                </td>
+                                <td style="text-align:right">
+4,792
+                                </td>
+                                <td style="text-align:right">
+11,841
+                                </td>
+                                <td style="text-align:right">
+7,336
+                                </td>
+                                <td style="text-align:right">
+1,035
+                                </td>
+                                <td style="text-align:right">
+25,004
+                                </td>
+                                <td style="text-align:right">
+31
+                                </td>
+                                <td style="text-align:right">
+25,035
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Vancouver-Strathcona" data-index=85>
+                                                            <td style="text-align:left">
+Vancouver-Strathcona
+                                </td>
+                                <td style="text-align:right">
+5,680
+                                </td>
+                                <td style="text-align:right">
+10,684
+                                </td>
+                                <td style="text-align:right">
+2,878
+                                </td>
+                                <td style="text-align:right">
+245
+                                </td>
+                                <td style="text-align:right">
+19,487
+                                </td>
+                                <td style="text-align:right">
+101
+                                </td>
+                                <td style="text-align:right">
+19,588
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Vancouver-West End" data-index=86>
+                                                            <td style="text-align:left">
+Vancouver-West End
+                                </td>
+                                <td style="text-align:right">
+3,433
+                                </td>
+                                <td style="text-align:right">
+9,930
+                                </td>
+                                <td style="text-align:right">
+5,895
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+19,258
+                                </td>
+                                <td style="text-align:right">
+39
+                                </td>
+                                <td style="text-align:right">
+19,297
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Vancouver-Yaletown" data-index=87>
+                                                            <td style="text-align:left">
+Vancouver-Yaletown
+                                </td>
+                                <td style="text-align:right">
+1,493
+                                </td>
+                                <td style="text-align:right">
+6,950
+                                </td>
+                                <td style="text-align:right">
+7,834
+                                </td>
+                                <td style="text-align:right">
+560
+                                </td>
+                                <td style="text-align:right">
+16,837
+                                </td>
+                                <td style="text-align:right">
+81
+                                </td>
+                                <td style="text-align:right">
+16,918
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Vernon-Lumby" data-index=88>
+                                                            <td style="text-align:left">
+Vernon-Lumby
+                                </td>
+                                <td style="text-align:right">
+1,842
+                                </td>
+                                <td style="text-align:right">
+9,920
+                                </td>
+                                <td style="text-align:right">
+13,304
+                                </td>
+                                <td style="text-align:right">
+1,178
+                                </td>
+                                <td style="text-align:right">
+26,244
+                                </td>
+                                <td style="text-align:right">
+33
+                                </td>
+                                <td style="text-align:right">
+26,277
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Victoria-Beacon Hill" data-index=89>
+                                                            <td style="text-align:left">
+Victoria-Beacon Hill
+                                </td>
+                                <td style="text-align:right">
+10,562
+                                </td>
+                                <td style="text-align:right">
+11,818
+                                </td>
+                                <td style="text-align:right">
+3,631
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+26,011
+                                </td>
+                                <td style="text-align:right">
+87
+                                </td>
+                                <td style="text-align:right">
+26,098
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="Victoria-Swan Lake" data-index=90>
+                                                            <td style="text-align:left">
+Victoria-Swan Lake
+                                </td>
+                                <td style="text-align:right">
+8,356
+                                </td>
+                                <td style="text-align:right">
+10,249
+                                </td>
+                                <td style="text-align:right">
+4,963
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+23,568
+                                </td>
+                                <td style="text-align:right">
+50
+                                </td>
+                                <td style="text-align:right">
+23,618
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="West Kelowna-Peachland" data-index=91>
+                                                            <td style="text-align:left">
+West Kelowna-Peachland
+                                </td>
+                                <td style="text-align:right">
+1,895
+                                </td>
+                                <td style="text-align:right">
+7,067
+                                </td>
+                                <td style="text-align:right">
+15,008
+                                </td>
+                                <td style="text-align:right">
+0
+                                </td>
+                                <td style="text-align:right">
+23,970
+                                </td>
+                                <td style="text-align:right">
+54
+                                </td>
+                                <td style="text-align:right">
+24,024
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="West Vancouver-Capilano" data-index=92>
+                                                            <td style="text-align:left">
+West Vancouver-Capilano
+                                </td>
+                                <td style="text-align:right">
+2,566
+                                </td>
+                                <td style="text-align:right">
+4,870
+                                </td>
+                                <td style="text-align:right">
+16,039
+                                </td>
+                                <td style="text-align:right">
+415
+                                </td>
+                                <td style="text-align:right">
+23,890
+                                </td>
+                                <td style="text-align:right">
+47
+                                </td>
+                                <td style="text-align:right">
+23,937
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                        <tr data-ed="West Vancouver-Sea to Sky" data-index=93>
+                                                            <td style="text-align:left">
+West Vancouver-Sea to Sky
+                                </td>
+                                <td style="text-align:right">
+11,834
+                                </td>
+                                <td style="text-align:right">
+2,561
+                                </td>
+                                <td style="text-align:right">
+9,476
+                                </td>
+                                <td style="text-align:right">
+890
+                                </td>
+                                <td style="text-align:right">
+24,761
+                                </td>
+                                <td style="text-align:right">
+22
+                                </td>
+                                <td style="text-align:right">
+24,783
+                                </td>
+                                <td style="text-align:right">
+Complete
+                                </td>
+                        </tr>
+                </tbody>
+            </table>
+            <br />
+    </div>
+    </div>
+
+    <script>
+        (function () {
+            var SEARCH_KEY = 'partySearchTerm';
+            var MIN_CHARS = 3;
+            var DEBOUNCE_MS = 300;
+            var tableId = 'tblReport';
+
+            function applySearch(term) {
+                term = (term || '').trim().toLowerCase();
+                var tbody = document.querySelector('#' + tableId + ' tbody');
+                if (!tbody) { return; }
+                var rows = Array.from(tbody.querySelectorAll('tr'));
+
+                if (term.length < MIN_CHARS) {
+                    rows.forEach(function (row) { row.style.display = ''; });
+                    return;
+                }
+
+                // Party page: match Electoral District name only.
+                rows.forEach(function (row) {
+                    var ed = (row.getAttribute('data-ed') || '');
+                    row.style.display = ed.toLowerCase().indexOf(term) !== -1 ? '' : 'none';
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                var searchBox = document.getElementById('searchBox');
+                if (!searchBox) { return; }
+
+                // Restore persisted term so auto-refresh does not break the search.
+                var saved = '';
+                try { saved = sessionStorage.getItem(SEARCH_KEY) || ''; } catch (e) { }
+                if (saved) {
+                    searchBox.value = saved;
+                    applySearch(saved);
+                }
+
+                var timer = null;
+                searchBox.addEventListener('input', function () {
+                    var value = searchBox.value;
+                    try { sessionStorage.setItem(SEARCH_KEY, value); } catch (e) { }
+                    if (timer) { clearTimeout(timer); }
+                    timer = setTimeout(function () {
+                        applySearch(value);
+                    }, DEBOUNCE_MS);
+                });
+
+                var clearBtn = document.getElementById('clearSearch');
+                if (clearBtn) {
+                    clearBtn.addEventListener('click', function () {
+                        searchBox.value = '';
+                        try { sessionStorage.removeItem(SEARCH_KEY); } catch (e) { }
+                        if (timer) { clearTimeout(timer); }
+                        applySearch('');
+                        searchBox.focus();
+                    });
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>
+    
+    <div style="padding-left:20px;">
+        <p style="font-size:small;">*Rejected ballots are ballots that cannot be counted because they were not marked clearly for one candidate.</p>
+        <br />
+        <br />
+        		
+			<span><strong>List of Political Party Abbreviations</strong></span>
+            <ul>
+              <li><strong>NDP         </strong>       BC NDP</li>
+              <li><strong>BCG          </strong>       BC Green Party</li>
+              <li><strong>CP              </strong>       Conservative Party</li>
+              <li><strong>OTHER    </strong>       Parties not listed individually are grouped in the "OTHER" category above: 
+                 CentreBC, Christian Heritage Party of BC, Communist Party of BC, CWP, Freedom Party of BC, Libertarian, OneBC.
+				 The "OTHER" category also includes Independent and Unaffiliated candidates.               
+              </li>
+            </ul>
+
+    </div>
+   
+</div>
+<footer>
+    <div style="padding:20px;" class="container row">
+        <div class="col-md-8" >
+            <a href="http://elections.bc.ca/" target="_blank">
+                <img src="images/footerLogo.png" class="ebcLogo" alt="Elections BC logo">
+            </a>
+           
+        </div>
+        <div class="col-md-4 pull-right">
+            <span style="margin-top: 10px; vertical-align: -webkit-baseline-middle; font-size: clamp(0.7rem, 1vw + 0.5rem, 1.2rem);" >Copyright © 2026 Elections BC</span>
+        </div>
+       
+    </div>
+</footer>
+
+
+   
+    
+    
+</body>
+</html>

@@ -1,6 +1,7 @@
-"""Build the 2026 initial-count snapshot; does not fetch or imply a live feed.
-Run: python BC_Elections/build_preliminary.py
+"""Build the 2026 final-count snapshot; does not fetch or imply a live feed.
+Run: python BC_Elections/build_2026.py
 Refresh both retained source HTML files together before rebuilding.
+The superseded October 26 initial count stays in data/preliminary-2026*.html.
 """
 from pathlib import Path
 from collections import Counter, defaultdict
@@ -15,6 +16,9 @@ ROOT=Path(__file__).resolve().parent
 RAW=ROOT/'data'
 PARTY_URL='https://results.elections.bc.ca/'
 CANDIDATE_URL='https://results.elections.bc.ca/Results_11684_GE-2026-10-24_Candidate.html'
+BALLOTS=1950193
+REGISTERED=3738182
+TURNOUT_PCT=round(100*BALLOTS/REGISTERED,2)
 
 def norm(s):
     return re.sub(r'[^a-z0-9]','',s.lower())
@@ -31,12 +35,13 @@ def build():
     code['Christian Heritage Party of BC']='CHP'
     code['']='UNA'
     names={norm(r['name']):r for r in previous['ridings']}
-    party=BeautifulSoup((RAW/'preliminary-2026.html').read_text(encoding='utf-8'),'html.parser')
-    candidate=BeautifulSoup((RAW/'preliminary-2026-candidates.html').read_text(encoding='utf-8'),'html.parser')
+    party=BeautifulSoup((RAW/'final-2026.html').read_text(encoding='utf-8'),'html.parser')
+    candidate=BeautifulSoup((RAW/'final-2026-candidates.html').read_text(encoding='utf-8'),'html.parser')
     assert '2026 Provincial General Election' in party.get_text()
-    stamp=re.search(r'As of\s+October 26, 2026 10:34 PST',party.get_text(' ',strip=True)).group()
+    stamp=re.search(r'As of\s+November 09, 2026 14:37',party.get_text(' ',strip=True)).group()
     assert stamp in candidate.get_text(' ',strip=True)
-    assert 'November 6 to 10, 2026' in party.get_text(' ',strip=True)
+    for report in (party,candidate):
+        assert 'Final count is complete.' in report.get_text(' ',strip=True)
     totals,leaders={},{}
     for tr in party.find_all('table')[0].find_all('tr')[1:]:
         cells=[c.get_text(' ',strip=True) for c in tr.find_all('td')]
@@ -49,7 +54,7 @@ def build():
     summaries={}
     for tr in party.find_all('table')[1].find_all('tr')[1:]:
         cells=[c.get_text(' ',strip=True) for c in tr.find_all('td')]
-        assert len(cells)==10,cells
+        assert len(cells)==9 and cells[8]=='Complete',cells
         name=cells[0]
         nums=[int(x.replace(',','')) for x in cells[1:8]]
         assert nums[4]+nums[5]==nums[6],name
@@ -81,27 +86,29 @@ def build():
                        'rejected':a[5],'ballots':a[6],'registered':None,'boxes_reported':boxes})
     assert dict(aggregate)==totals,(aggregate,totals)
     assert all(seat_counts[k]==v for k,v in leaders.items())
-    assert sum(r['ballots'] for r in ridings)==1799550
-    assert sum(aggregate.values())+sum(r['rejected'] for r in ridings)==1799550
-    meta={'title':'British Columbia — 2026 preliminary initial count','source':'Elections BC — 2026 preliminary initial count',
-          'year':2026,'preliminary':True,'retrieved':'2026-11-01','source_as_of':stamp,'final_count':'November 6–10, 2026',
+    assert sum(r['ballots'] for r in ridings)==BALLOTS
+    assert sum(aggregate.values())+sum(r['rejected'] for r in ridings)==BALLOTS
+    meta={'title':'British Columbia — 2026 final count','source':'Elections BC — 2026 final count',
+          'year':2026,'preliminary':False,'retrieved':'2026-12-23','source_as_of':stamp,
           'sources':{'party':PARTY_URL,'candidate':CANDIDATE_URL},'snapshot':True}
     data={'meta':meta,'parties':parties,'ridings':sorted(ridings,key=lambda r:r['name'])}
     write_js('data.js','ELECTION_DATA',data)
     (RAW/'results.json').write_text(json.dumps(data,indent=2),encoding='utf-8')
     with (RAW/'candidates.csv').open('w',encoding='utf-8',newline='') as f:
-        export_rows=[{'election_year':2026,'count_status':'preliminary','source_as_of':stamp,**c} for c in candidates]
+        export_rows=[{'election_year':2026,'count_status':'final_count','source_as_of':stamp,**c} for c in candidates]
         w=csv.DictWriter(f,fieldnames=list(export_rows[0]));w.writeheader();w.writerows(export_rows)
     # Provincial denominator is published as of Oct 14; no riding denominators are inferred.
     history_js=(ROOT/'turnout-2024.js').read_text(encoding='utf-8')
     history=json.loads(history_js.split(' = ',1)[1].rstrip(';\n'))['provinceAll']
-    history.append({'year':2026,'turnoutPct':48.14,'turnout':1799550,'registered':3738182,'preliminary':True})
+    # Elections BC still labels this rate preliminary, so the flag stays on.
+    assert f'{TURNOUT_PCT}%' in party.get_text(' ',strip=True)
+    history.append({'year':2026,'turnoutPct':TURNOUT_PCT,'turnout':BALLOTS,'registered':REGISTERED,'preliminary':True})
     write_js('turnout.js','TURNOUT_DATA',{'provinceAll':history,'province':history[-3:],'districts':{},'preliminary':True})
     audit={'meta':meta,'candidates':len(candidates),'ridings':len(ridings),'party_votes':aggregate,'seats':seat_counts,
-           'majority_seats':majority,'valid_votes':sum(aggregate.values()),'ballots':1799550,'rejected':sum(r['rejected'] for r in ridings),
-           'registered':3738182,'registered_as_of':'2026-10-14','turnout_pct':48.14,'riding_registered_voters_available':False,
+           'majority_seats':majority,'valid_votes':sum(aggregate.values()),'ballots':BALLOTS,'rejected':sum(r['rejected'] for r in ridings),
+           'registered':REGISTERED,'registered_as_of':'2026-10-14','turnout_pct':TURNOUT_PCT,'riding_registered_voters_available':False,
            'checks':'All candidate sums reconcile with each of 93 party-report riding rows and provincial party totals/leads.',
-           'sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [RAW/'preliminary-2026.html',RAW/'preliminary-2026-candidates.html']}}
+           'sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [RAW/'final-2026.html',RAW/'final-2026-candidates.html']}}
     (RAW/'audit.json').write_text(json.dumps(audit,indent=2),encoding='utf-8')
     print(json.dumps({k:v for k,v in audit.items() if k not in ('meta','sha256')},indent=2))
 

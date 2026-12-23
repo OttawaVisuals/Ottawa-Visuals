@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BC 2026 preliminary — turnout and vote-splitting</title>
+<title>BC 2026 — turnout and vote-splitting</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -18,9 +18,9 @@
 </script>
 
 <!-- Official source workbook, validated and bundled by build_data.py. -->
-<script src="data.js"></script>
+<script src="data.js?v=final-20261223"></script>
 <script src="geo.js"></script>
-<script src="turnout.js"></script>
+<script src="turnout.js?v=final-20261223"></script>
 
 <style>
   :root{
@@ -300,18 +300,18 @@
 
   <header class="top ov-report-hero"><div class="ov-report-copy">
     <p class="eyebrow">British Columbia elections</p>
-    <h1>BC 2026 preliminary: how much could vote consolidation change?</h1>
-    <p class="sub">The October 24, 2026 election’s preliminary initial count, district by district: the leading parties, leads above 50% of counted votes,
+    <h1>BC 2026: how much could vote consolidation change?</h1>
+    <p class="sub">The October 24, 2026 election’s final count, district by district: the winning parties, wins above 50% of valid votes,
       and a model where NDP and Green votes are combined behind one candidate per riding. It is
       arithmetic about vote-splitting, not a forecast or a voting recommendation. Click a district for its own
-      numbers. This is a dated preliminary snapshot, subject to corrections and additional ballots at final count. Turnout since 1996 is below.</p>
+      numbers. This is a saved snapshot of the final count. Turnout since 1996 is below.</p>
     <p class="source mono" id="source"></p>
   </div><img class="ov-report-art" src="../assets/report-art/bc-elections.webp" alt="" width="1774" height="887" decoding="async"></header>
 
   <p class="source">Compare: <a href="../Federal_Elections/FedElections.html">Federal</a> · <a href="../Ontario_Elections/ONelections.html">Ontario</a> · <a href="../Alberta_Elections/ABelections.html">Alberta</a> · <b>BC</b></p>
   <p class="banner" id="dataError" hidden>Election data could not load. Reload this page to try again.</p>
-  <p class="banner"><b>PRELIMINARY · 2026 initial count.</b> Source as of October 26, 2026, 10:34 PST; downloaded November 1. Mail-in and absentee ballots are not yet included. Final count is scheduled for November 6–10. This page is a saved snapshot, not a live feed. <a href="https://results.elections.bc.ca/">Check Elections BC</a>.</p>
-  <p class="source">Election: <b>2026 preliminary</b> · <a href="BCelections-2024.html">2024 final</a></p>
+  <p class="banner"><b>2026 final count.</b> Source as of November 9, 2026; downloaded December 23. Mail-in and absentee ballots are included. Judicial recounts later <a href="https://elections.bc.ca/news/ladysmith-oceanside-and-kelowna-centre-judicial-recounts-complete/">confirmed the winners</a> in Kelowna Centre and Ladysmith-Oceanside; their small vote changes are not in these figures. <a href="https://results.elections.bc.ca/">Check Elections BC</a>.</p>
+  <p class="source">Election: <b>2026 final count</b> · <a href="BCelections-2024.html">2024 final</a></p>
   <p class="banner" id="scenarioSummary" aria-live="polite"></p>
   <section>
     <p class="sec-label">Results by district</p>
@@ -321,7 +321,7 @@
         <div class="mapcard-head">
           <h3>British Columbia</h3>
           <select id="mapMode" aria-label="Map results mode">
-            <option value="actual">Preliminary leaders</option>
+            <option value="actual">Actual results</option>
             <option value="majority">Majority results</option>
             <option value="model">Modelled results</option>
           </select>
@@ -377,13 +377,13 @@
         </div>
 
         <div class="panel-block">
-          <h4>Provincial turnout · 2026 preliminary</h4>
-          <svg class="linechart" id="turnoutRecent" viewBox="0 0 320 160" role="img" aria-label="Recent provincial turnout, 2026 preliminary; riding turnout unavailable"></svg>
+          <h4>Provincial turnout</h4>
+          <svg class="linechart" id="turnoutRecent" viewBox="0 0 320 160" role="img" aria-label="Recent provincial turnout; 2026 riding turnout unavailable"></svg>
           <div class="turn-stat" id="turnoutRecentStat"></div>
         </div>
 
         <div class="panel-block">
-          <h4 id="resultsLabel">Initial count · ridings leading</h4>
+          <h4 id="resultsLabel">Results · seats by party</h4>
           <div id="results"></div>
         </div>
 
@@ -403,22 +403,22 @@
     <p class="sec-label">Seats at a glance · 0–93</p>
     <div class="gauges">
       <div class="card gaugecard">
-        <h3>Initial-count leaders</h3>
-        <p class="gsub">Every riding, coloured by its leading party in the preliminary count</p>
+        <h3>Actual result</h3>
+        <p class="gsub">Every riding, coloured by the party that won it</p>
         <svg class="gauge" id="gaugeActual" viewBox="0 0 320 190" role="img" aria-label="Gauge of actual seats won by party"></svg>
         <p class="gauge-figure" id="gaugeActualFigure"></p>
         <div class="gauge-legend" id="gaugeActualLegend"></div>
       </div>
       <div class="card gaugecard">
-        <h3>Leaders above 50% of counted votes</h3>
-        <p class="gsub">Only ridings where the leader has more than 50% of counted valid votes; the rest are grey</p>
-        <svg class="gauge" id="gaugeMajority" viewBox="0 0 320 190" role="img" aria-label="Gauge of riding leaders above 50% of counted votes, by party"></svg>
+        <h3>Won with more than 50%</h3>
+        <p class="gsub">Only ridings where the winner has more than 50% of valid votes; the rest are grey</p>
+        <svg class="gauge" id="gaugeMajority" viewBox="0 0 320 190" role="img" aria-label="Gauge of ridings won with more than 50% of valid votes, by party"></svg>
         <p class="gauge-figure" id="gaugeMajorityFigure"></p>
         <div class="gauge-legend" id="gaugeMajorityLegend"></div>
       </div>
       <div class="card gaugecard">
         <h3>Modelled result</h3>
-        <p class="gsub">Coloured by whichever party would hold the seat under the vote-coordination slider above, using preliminary votes</p>
+        <p class="gsub">Coloured by whichever party would hold the seat under the vote-coordination slider above</p>
         <svg class="gauge" id="gaugeCoord" viewBox="0 0 320 190" role="img" aria-label="Gauge of hypothetical seats under vote coordination"></svg>
         <p class="gauge-figure" id="gaugeCoordFigure"></p>
         <div class="gauge-legend" id="gaugeCoordLegend"></div>
@@ -471,7 +471,7 @@
   </section>
 
   <section>
-    <p class="sec-label">Province-wide voter turnout, 1996–2026 · 2026 preliminary</p>
+    <p class="sec-label">Province-wide voter turnout, 1996–2026</p>
     <div class="card">
       <svg class="linechart" id="turnoutHistory" viewBox="0 0 1000 320" role="img" aria-label="British Columbia province-wide voter turnout from 1996 to 2026"></svg>
       <div class="turn-stat" id="turnoutHistoryStat"></div>
@@ -482,17 +482,17 @@
   <section>
     <p class="sec-label">Methodology</p>
     <div class="card methodology">
-      <h4>Preliminary source and scope</h4>
-      <p>The <a href="https://results.elections.bc.ca/">Elections BC party report</a> and <a href="https://results.elections.bc.ca/Results_11684_GE-2026-10-24_Candidate.html">candidate report</a> are saved together as of their October 26, 2026, 10:34 PST timestamp, downloaded November 1. Candidate sums reconcile to all 93 riding totals, provincial party totals and counts of ridings leading. These are leads, not certified seats. Final count is scheduled November 6–10 and will add mail-in and absentee ballots; corrections and recounts may change the totals.</p>
+      <h4>Source and scope</h4>
+      <p>The <a href="https://results.elections.bc.ca/">Elections BC party report</a> and <a href="https://results.elections.bc.ca/Results_11684_GE-2026-10-24_Candidate.html">candidate report</a> are saved together as of their November 9, 2026, 14:37 timestamp, downloaded December 23, when both said the final count was complete. Candidate sums reconcile to all 93 riding totals, provincial party totals and seat counts. Since the October 26 initial count, one riding changed hands: Burnaby South-Metrotown, from NDP to Conservative by 64 votes. Judicial recounts in Kelowna Centre and Ladysmith-Oceanside <a href="https://elections.bc.ca/news/ladysmith-oceanside-and-kelowna-centre-judicial-recounts-complete/">confirmed both winners</a>; the reports, and this page, still show the vote totals from before those recounts.</p>
       <p>Boundaries use the same 93-district 2023 set linked by Elections BC for 2024 and 2026. All riding names match. BC Albers / EPSG:3005, simplified by 60 metres; insets enlarge selected Metro Vancouver and Victoria-area districts. <a href="BCelections-2024.html">The separately retained 2024 final result</a> uses the published Statement of Votes.</p>
       <h4>Consolidation assumption</h4>
       <p>In each riding the leading NDP or Green candidate keeps their actual votes. The slider adds the selected share of the other party’s votes to that candidate. Conservatives, independents, unaffiliated candidates and all other parties retain their actual votes. No Liberal/BC United vote pool is created.</p>
-      <p>65% is an illustrative starting setting, with no BC-specific calibration. Untransferred votes remain unallocated; no new voters, candidate effects, campaign effects or turnout responses are estimated. Vote shares use counted valid votes, excluding rejected ballots. Turnout uses the published preliminary registration denominator. This is a consolidation scenario, not a forecast, ranked-ballot count or voting recommendation.</p>
+      <p>65% is an illustrative starting setting, with no BC-specific calibration. Untransferred votes remain unallocated; no new voters, candidate effects, campaign effects or turnout responses are estimated. Vote shares use counted valid votes, excluding rejected ballots. Turnout uses the published October 14 registration count. This is a consolidation scenario, not a forecast, ranked-ballot count or voting recommendation.</p>
       <h4>Winners, majorities and ties</h4>
-      <p>Initial-count leaders have the most counted candidate votes; they are not certified winners. A majority requires more than 50% of valid votes; rejected ballots are excluded. “Others” is a display total only: those candidates compete individually in the model. Modelled ties have no assigned winner and do not count as flips.</p>
+      <p>The winner is the candidate with the most votes. A majority requires more than 50% of valid votes; rejected ballots are excluded. “Others” is a display total only: those candidates compete individually in the model. Modelled ties have no assigned winner and do not count as flips.</p>
       <p>For Conservative-held ridings, the transfer boundary is (Conservative votes − leading selected candidate’s votes) ÷ the other selected party’s votes. The selected candidate must strictly exceed that boundary to win. Ranked cards show the smallest whole-percent slider setting that wins; a boundary at or above 100% is unreachable. Green-held seats keep their leading Green candidate under this scenario. Hypothetical totals can be fractional; the table rounds them for display and the scenario CSV retains unrounded values.</p>
       <h4>Turnout coverage</h4>
-      <p>1996–2024 are final general-election rates from <a href="https://elections.bc.ca/resources/results/voter-turnout/">Elections BC</a>. The 2026 endpoint is preliminary: 1,799,550 ballots considered ÷ 3,738,182 registered voters = 48.14%, using the published October 14 registration count. It is not directly comparable to completed counts until the outstanding ballots are added. Riding turnout is unavailable here because the preliminary reports do not supply riding-level registration denominators; none are estimated.</p>
+      <p>1996–2024 are final general-election rates from <a href="https://elections.bc.ca/resources/results/voter-turnout/">Elections BC</a>. The 2026 rate is 1,950,193 ballots considered ÷ 3,738,182 registered voters = 52.17%, using the published October 14 registration count; Elections BC still labels it preliminary, so it may be revised. Riding turnout is unavailable here because the reports do not supply riding-level registration denominators; none are estimated.</p>
       <h4>Downloads and reproducibility</h4>
       <p><a href="data/candidates.csv" download>Candidate results CSV</a> · <a href="data/results.json" download>Results JSON</a> · <a href="data/audit.json" download>Source audit</a> · <a href="data/statement-of-votes-2024.pdf">2024 final Statement of Votes</a> · <a href="README.md">Method and rebuild instructions</a>.</p>
       <p><button type="button" class="clearsel" id="downloadScenario">Download current scenario CSV</button></p>
@@ -889,7 +889,7 @@
 
   function statRow(el, points){
     if(TURNOUT.preliminary){
-      el.innerHTML = `<span class="s"><b>2026 initial count: 48.14%</b> · Outstanding ballots are not included. Compare with completed elections after final count.</span>`;
+      el.innerHTML = `<span class="s"><b>2026: 52.17%</b> · Elections BC still labels this rate preliminary; registration is as of October 14.</span>`;
       return;
     }
     const first=points[0], last=points[points.length-1];
@@ -911,9 +911,9 @@
       lineChart(document.getElementById("turnoutRecent"), recent.map(r=>({x:r.year,y:r.turnoutPct})));
       statRow(document.getElementById("turnoutRecentStat"), recent.map(r=>({x:r.year,y:r.turnoutPct})));
 
-      document.getElementById("resultsLabel").textContent = "Initial count · ridings leading";
+      document.getElementById("resultsLabel").textContent = "Results · seats by party";
       const rows = PARTY_ORDER.map(c=>`<tr><td><span class="nm ov-key"><span class="ov-swatch" aria-hidden="true" style="background:${P[c].color}"></span><span class="ov-key-label">${P[c].name}</span></span></td><td class="num">${tally[c]||0}</td></tr>`).join("");
-      document.getElementById("results").innerHTML = `<table class="seats"><thead><tr><th>Party</th><th>Ridings leading</th></tr></thead><tbody>${rows}</tbody></table>`;
+      document.getElementById("results").innerHTML = `<table class="seats"><thead><tr><th>Party</th><th>Seats</th></tr></thead><tbody>${rows}</tbody></table>`;
 
       document.getElementById("clearSel").disabled = true;
     } else {
@@ -933,7 +933,7 @@
         document.getElementById("turnoutRecentStat").innerHTML = `<span class="s">Riding turnout unavailable: no 2026 riding-level registration denominator is included in this source snapshot.</span>`;
       }
 
-      document.getElementById("resultsLabel").textContent = "Initial count · leading party";
+      document.getElementById("resultsLabel").textContent = "Results · winning party";
       document.getElementById("results").innerHTML = `<div class="winner-badge">
         <span class="dot" style="background:${P[w.party].color}"></span>
         <span><span class="wn">${P[w.party].name}</span><br><span class="wv">${w.votes.toLocaleString()} votes · ${(w.votes/w.total*100).toFixed(1)}%</span></span>
@@ -1022,9 +1022,9 @@
   gaugeLegend(document.getElementById("gaugeActualLegend"), actualSegments);
   const topParty = PARTY_ORDER.slice().sort((a,b)=>seatTally[b]-seatTally[a])[0];
   document.getElementById("gaugeActualFigure").innerHTML =
-    `${seatTally[topParty]} <small>${P[topParty].name} ridings leading of ${N}</small>`;
+    `${seatTally[topParty]} <small>${P[topParty].name} seats of ${N}</small>`;
 
-  // gauge 2: riding leaders above 50% of counted votes (>50%), grey + "no majority" for the rest
+  // gauge 2: seats won with a true majority (>50%), grey + "no majority" for the rest
   const majorityTally = {}; PARTY_CODES.forEach(c=>majorityTally[c]=0);
   let noMajorityCount=0;
   DATA.ridings.forEach(r=>{
@@ -1037,7 +1037,7 @@
   gaugeLegend(document.getElementById("gaugeMajorityLegend"), majoritySegments);
   const totalMajority = N-noMajorityCount;
   document.getElementById("gaugeMajorityFigure").innerHTML =
-    `${totalMajority} <small>of ${N} riding leaders above 50% of counted votes</small>`;
+    `${totalMajority} <small>of ${N} seats won with more than 50% of valid votes</small>`;
 
   // ---- top section: full province turnout history ----
   if(TURNOUT.provinceAll && TURNOUT.provinceAll.length){
@@ -1077,7 +1077,7 @@
     const computed = sortedRidings.map(r=>computeCoordRow(r,pct));
     const flipsNow = computed.filter(c=>c.flipped).length;
     const seatsNow = code=>computed.filter(c=>!c.tied && c.hypoCode===code).length;
-    document.getElementById("scenarioSummary").textContent = `PRELIMINARY scenario · At ${coordSlider.value}% transfer: ${flipsNow} ridings change leading party. NDP ${seatsNow(CODE_NDP)} · Conservative ${seatsNow(CODE_PC)} · Green ${seatsNow(CODE_GRN)}. Initial-count leaders: NDP 28 · Conservative 63 · Green 2. A majority is 47 of 93 seats.`;
+    document.getElementById("scenarioSummary").textContent = `At ${coordSlider.value}% transfer: ${flipsNow} seats change winner. NDP ${seatsNow(CODE_NDP)} · Conservative ${seatsNow(CODE_PC)} · Green ${seatsNow(CODE_GRN)}. Actual result: NDP ${seatTally[CODE_NDP]} · Conservative ${seatTally[CODE_PC]} · Green ${seatTally[CODE_GRN]}. A majority is 47 of 93 seats.`;
 
     if(mapModeSelect.value==="model") paintMap();
 
@@ -1158,15 +1158,15 @@
       + `"Survivor" is whichever of NDP/GP actually got the most votes in that riding — it varies riding to riding. `
       + `"Others" bundles every party outside CP/NDP/GP. "Flip threshold" is the minimum vote-transfer share needed for the `
       + `survivor to overtake CP's actual vote count in that riding, independent of the slider above — see Methodology. `
-      + `This uses preliminary votes in a simple reallocation, not a forecast; every other candidate stays fixed. Outstanding ballots can change both the baseline and scenario.`;
+      + `This is a simple reallocation, not a forecast; every other candidate stays fixed.`;
   }
   document.getElementById("downloadScenario").addEventListener("click", ()=>{
     const pct=+coordSlider.value/100;
     const rows=[["election_year","count_status","source_as_of","district","transfer_percent","cp_votes","ndp_votes","green_votes","other_votes_display_total","survivor","transferred_votes","coordinated_votes","winner","tie","flipped","transfer_boundary_strictly_greater_than"]];
-    sortedRidings.map(r=>computeCoordRow(r,pct)).forEach(c=>rows.push([2026,"preliminary",DATA.meta.source_as_of,c.r.name,pct*100,c.cp,c.ndp,c.grn,c.others,c.survivor,pct*c.droppedSum,c.coordinated,c.hypoLabel,c.tied,c.flipped,c.pctNeeded===null?"":Number.isFinite(c.pctNeeded)?c.pctNeeded:"not reachable"]));
+    sortedRidings.map(r=>computeCoordRow(r,pct)).forEach(c=>rows.push([2026,"final_count",DATA.meta.source_as_of,c.r.name,pct*100,c.cp,c.ndp,c.grn,c.others,c.survivor,pct*c.droppedSum,c.coordinated,c.hypoLabel,c.tied,c.flipped,c.pctNeeded===null?"":Number.isFinite(c.pctNeeded)?c.pctNeeded:"not reachable"]));
     const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
     const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
-    const a=document.createElement("a"); a.href=url; a.download=`bc-2026-preliminary-scenario-${coordSlider.value}pct.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+    const a=document.createElement("a"); a.href=url; a.download=`bc-2026-scenario-${coordSlider.value}pct.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
   // ---- table filter: name search + "flips only" (re-applied after every slider re-render) ----
   const tableSearch = document.getElementById("tableSearch");
