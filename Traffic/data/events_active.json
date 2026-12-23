@@ -552,29 +552,6 @@
 },
 "fp": "4df9d4a941e1"
 },
-"30641": {
-"event": {
-"cause": "a collision",
-"created": "2026-12-23 12:48:00",
-"cross_street_1": "Ridgewood",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30641",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Riverside northbound reduced to 1 lane at Ridgewood due to a collision.",
-"lanes": "reduced to 1 lane",
-"lat": 45.367562,
-"lon": -75.689572,
-"planned_end": null,
-"planned_start": null,
-"priority": "MEDIUM",
-"road": "Riverside",
-"source": "city",
-"updated": "2026-12-23 13:43:00"
-},
-"fp": "97399c7b43ad"
-},
 "30642": {
 "event": {
 "cause": "emergency repairs",
@@ -598,28 +575,51 @@
 },
 "fp": "09644fcf460b"
 },
-"30643": {
+"30644": {
 "event": {
-"cause": "a collision",
-"created": "2026-12-23 15:15:00",
-"cross_street_1": "Wellington",
+"cause": "a disabled vehicle",
+"created": "2026-12-23 15:58:00",
+"cross_street_1": "Terry Fox",
 "cross_street_2": null,
 "direction": null,
-"event_id": "30643",
+"event_id": "30644",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "Holland southbound reduced to 1 lane with alternating traffic at Wellington due to a collision. Duration is unknown.",
-"lanes": "reduced to 1 lane with alternating traffic",
-"lat": 45.400144,
-"lon": -75.732209,
+"headline": "Roland Michener southbound reduced to 1 left-turn lane at Terry Fox due to a disabled vehicle. Duration is unknown.",
+"lanes": "reduced to 1 left-turn lane",
+"lat": 45.308715,
+"lon": -75.915613,
 "planned_end": null,
 "planned_start": null,
 "priority": "HIGH",
-"road": "Holland",
+"road": "Roland Michener",
 "source": "city",
-"updated": "2026-12-23 15:15:00"
+"updated": "2026-12-23 15:58:00"
 },
-"fp": "828184156b05"
+"fp": "497498702f5e"
+},
+"30645": {
+"event": {
+"cause": "traffic signals not working",
+"created": "2026-12-23 16:00:00",
+"cross_street_1": "Orleans",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30645",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Jeanne d'Arc traffic disruptions at Orleans due to traffic signals not working. Duration is unknown.",
+"lanes": "traffic disruptions",
+"lat": 45.462018,
+"lon": -75.526313,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "Jeanne d'Arc",
+"source": "city",
+"updated": "2026-12-23 16:00:00"
+},
+"fp": "9f93d69ed9ae"
 }
 }
 }
