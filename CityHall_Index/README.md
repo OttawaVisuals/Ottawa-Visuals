@@ -105,6 +105,16 @@ while you're signed in). Check it with `Get-ScheduledTaskInfo "OttawaVisuals Cit
 - `data/indexer.lock` keeps two indexer runs off the same folder (exit code 3,
   logged as "skipped"). A lock older than 24 h counts as left over from a crash.
 
+**Blocked since 2026-12-22.** The calendar API and meeting pages now answer scripts with
+the same "Verifying your browser" check as the PDFs. The indexer stops with exit code 4,
+the log says `BLOCKED`, and no data changes. Don't work around it: ask the City Clerk for access.
+
+**Known gap.** Four runs (2026-10-11, 11-01, 11-15, 12-06) crashed while rewriting the CSVs
+and dropped 83 meetings that `state.json` still marked done; 36 of them had agenda text and 13
+had minutes, including Council on 2026-07-15. Fixed 2026-12-23: old rows are now removed only
+once the replacement page is in hand, and the next run that gets through indexes the lost
+meetings still on the calendar again.
+
 ## Options
 | Flag | Meaning |
 |------|---------|
@@ -133,8 +143,8 @@ while you're signed in). Check it with `Get-ScheduledTaskInfo "OttawaVisuals Cit
   Re-running the usual command over meetings indexed before it existed fetches each
   page once more and writes only `item_text` rows (logged as `(text backfill)`).
 - **PDF contents are not reachable by script.** Since Oct 2026 `filestream.ashx` PDF
-  links answer scripts with a "Verifying your browser" check (meeting pages and the
-  calendar API are unaffected). Don't try to get around it: download the PDFs you need
+  links answer scripts with a "Verifying your browser" check (since 2026-12-22, meeting
+  pages and the calendar API do too). Don't try to get around it: download the PDFs you need
   in a browser, or ask the City Clerk for bulk access.
 - **Agenda-only rows go stale.** A meeting indexed before its minutes were published
   keeps its Agenda-page items/motions (no dispositions or votes); state marks it done.
@@ -154,4 +164,4 @@ while you're signed in). Check it with `Get-ScheduledTaskInfo "OttawaVisuals Cit
 - **OC Transpo KPIs** → `attachments.csv` filtered to transit is the input to the Stage-2 KPI extractor in `../OC_Transpo/`.
 
 ## Mandate weighting
-`python mandates.py` joins `public/votes.json` (City Council, from 2022-12-01) to `Ottawa_Elections/ward_results.csv` and writes `public/mandates.json` for `council_mandates.html`: per motion, the ballots and registered electors behind each side. Run `export_public.py` first. The Ward 20 by-election figures are estimates (see the script).
+`python mandates.py` joins `public/votes.json` (City Council, 2022-12-01 to 2026-11-14; the next council needs 2026 ballots) to `Ottawa_Elections/ward_results.csv` and writes `public/mandates.json` for `council_mandates.html`: per motion, the ballots and registered electors behind each side. Run `export_public.py` first. The Ward 20 by-election figures are estimates (see the script).

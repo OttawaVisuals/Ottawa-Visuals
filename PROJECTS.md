@@ -452,6 +452,9 @@ the before/after comparison depends entirely on the TomTom MOVE backfill
   Scheduled on the desktop PC (Windows Task Scheduler, "OttawaVisuals CityHall weekly",
   Sundays 09:00, catches up at next start if missed; set up 2026-10-09). Not on the Pi: the
   index is gitignored, so it lives where search and the PDFs are. Log: `data/weekly_update.log`.
+- **⚠️ Blocked (checked 2026-12-23):** since 2026-12-22 eScribe answers the weekly task with a browser
+  check, so data stops at 2026-12-09. Earlier crashes also dropped 83 meetings (13 with minutes, incl.
+  Council 2026-07-15); the updater is fixed and re-adds them once it has access. **Next:** ask the City Clerk for access.
 - **Votes split (2026-10-19):** `split_votes.py` → `data/votes_by_member.csv` (6,188 member votes, one row each; names normalised to "initial. surname"; every tally's stated count matches the names parsed). Run by `weekly_update.py`.
 - **Votes view (2026-10-19):** "Recorded votes" tab on `cityhall.html` (`public/votes.json`, 349 motions with named votes; 189 at Council): per-member table with how often each was on the losing side, click to filter, closest votes first. Callout explains that names are recorded only for contested motions.
 - **Outcomes + movers tabs (2026-10-19):** `public/motions.json` (7.8k substantive motions tagged by topic via `topics.py`: title keywords, then the committee; ~1/3 of Council motions stay "Other"; 975 mover/seconder pairs parsed from `item_text`). Topics are keyword guesses and routine motions are excluded by title pattern.

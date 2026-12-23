@@ -32,6 +32,7 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
 LOG = DATA / "weekly_update.log"
 LOCKED = 3  # escribe_indexer.py exit code when another run holds its lock
+BLOCKED = 4  # ... and when eScribe shows its browser check instead of data
 
 
 def python_exe() -> str:
@@ -76,7 +77,8 @@ def main(argv=None):
             rc = run("votes by member", ["split_votes.py", "--data", str(out)], log)
         if rc == 0 and out == DATA:
             rc = run("public export", ["export_public.py"], log)
-        status = {0: "done", LOCKED: "skipped: another indexer run in progress"}.get(rc, "FAILED")
+        status = {0: "done", LOCKED: "skipped: another indexer run in progress",
+                  BLOCKED: "BLOCKED: eScribe refused scripts; nothing was updated"}.get(rc, "FAILED")
         log.write(f"{datetime.now():%Y-%m-%d %H:%M:%S}  {status}\n")
     return rc
 

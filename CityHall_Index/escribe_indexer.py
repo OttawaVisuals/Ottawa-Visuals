@@ -65,11 +65,15 @@ from bs4 import BeautifulSoup
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+# Whole-meeting texts run past the csv module's 131,072-character default.
+csv.field_size_limit(2**31 - 1)
+
 BASE_URL = "https://pub-ottawa.escribemeetings.com/"
 USER_AGENT = ("Mozilla/5.0 (X11; Linux aarch64; rv:124.0) "
               "Gecko/20100101 Firefox/124.0")
 DEFAULT_DELAY = 3.0
 LOCKED = 3                 # exit code when another run holds the lock
+BLOCKED = 4                # exit code when eScribe shows its browser check
 LOCK_STALE_S = 24 * 3600   # older lock = left over from a crash
 DEFAULT_TIMEOUT = 60
 # Pages to try per meeting, richest (has decisions+votes) first.
@@ -99,6 +103,16 @@ def make_session() -> requests.Session:
     s.mount("https://", adapter)
     s.mount("http://", adapter)
     return s
+
+
+class Blocked(RuntimeError):
+    """eScribe answered with its "Verifying your browser" page. Stop: recording
+    that page as an empty meeting would corrupt the index. Don't work around it."""
+
+
+def check_blocked(r: requests.Response) -> None:
+    if "Verifying your browser" in r.text[:5000]:
+        raise Blocked(f"browser check (HTTP {r.status_code}) at {r.url}")
 
 
 class Throttle:
@@ -159,6 +173,7 @@ def discover(session, throttle, years, committee_filter="") -> list[Meeting]:
     endpoint = urljoin(BASE_URL, "MeetingsCalendarView.aspx/GetCalendarMeetings")
     needle = committee_filter.lower()
     found: dict[str, Meeting] = {}
+    failed = 0
     for year in years:
         body = ("{'calendarStartDate':'%d-01-01','calendarEndDate':'%d-12-31'}"
                 % (year, year))
@@ -168,10 +183,14 @@ def discover(session, throttle, years, committee_filter="") -> list[Meeting]:
                              headers={"Content-Type": "application/json; charset=UTF-8",
                                       "X-Requested-With": "XMLHttpRequest",
                                       "Referer": f"{BASE_URL}?Year={year}"})
+            check_blocked(r)
             r.raise_for_status()
             meetings = r.json().get("d") or []
+        except Blocked:
+            raise
         except Exception as e:
             log.warning("discovery failed for %d: %s", year, e)
+            failed += 1
             continue
         hits = 0
         for m in meetings:
@@ -187,6 +206,8 @@ def discover(session, throttle, years, committee_filter="") -> list[Meeting]:
                                  meeting_type=str(m.get("MeetingType", "")))
             hits += 1
         log.info("%d: %d meeting(s) kept (of %d total)", year, hits, len(meetings))
+    if failed == len(years):
+        raise RuntimeError("the calendar answered for none of the requested years")
     return list(found.values())
 
 
@@ -213,6 +234,7 @@ def fetch_meeting_html(session, throttle, meeting: Meeting):
         except Exception as e:
             log.warning("  fetch %s failed: %s", page, e)
             continue
+        check_blocked(r)
         if r.status_code != 200:
             continue
         # eScribe redirects e.g. PostMinutes -> Agenda when minutes aren't
@@ -445,6 +467,14 @@ def stale_meetings(out_dir: Path, days: int) -> dict[str, dict]:
                 and (r["source_page"] != "PostMinutes" or r["n_items"] in ("", "0"))}
 
 
+def indexed_ids(out_dir: Path) -> set[str]:
+    path = out_dir / "meetings.csv"
+    if not path.exists():
+        return set()
+    with open(path, encoding="utf-8-sig", newline="") as fh:
+        return {r["meeting_id"] for r in csv.DictReader(fh)}
+
+
 def purge_meetings(out_dir: Path, mids: set[str]) -> int:
     """Remove every row of these meetings from all CSVs (rewritten in place)."""
     removed = 0
@@ -507,6 +537,9 @@ def main(argv=None):
     lock.write_text(f"pid {os.getpid()} since {time.strftime('%Y-%m-%d %H:%M:%S')}", "utf-8")
     try:
         return _run(args, out_dir)
+    except Blocked as e:
+        log.error("Stopped: eScribe is blocking scripts: %s", e)
+        return BLOCKED
     finally:
         lock.unlink(missing_ok=True)
 
@@ -528,30 +561,48 @@ def _run(args, out_dir: Path) -> int:
     if args.limit:
         meetings = meetings[:args.limit]
 
+    # Marked done but missing from the CSVs: a run that crashed while rewriting
+    # them lost these. Index them again.
+    lost = (state.done & on_calendar) - indexed_ids(out_dir)
+    redo, gone = set(lost), set()
+    if lost:
+        log.info("Repair: %d meeting(s) missing from the CSVs will be indexed again", len(lost))
     if args.refresh_days:
         stale = stale_meetings(out_dir, args.refresh_days)
-        # Still on the calendar: purge, then re-index below.
-        redo = set(stale) & on_calendar
+        redo |= set(stale) & on_calendar
         # Gone from the calendar (eScribe replaces placeholder meetings with new
         # IDs, and drops cancelled ones): purge only, within the years/committee
         # this run covers.
         gone = {mid for mid, r in stale.items() if mid not in on_calendar
                 and r["date"][:4] in answered
                 and args.committee.lower() in r["committee"].lower()}
-        if redo or gone:
-            n = purge_meetings(out_dir, redo | gone)
-            state.unmark(redo | gone)
-            text_state.unmark(redo | gone)
-            log.info("Refresh: re-indexing %d meeting(s) indexed before their minutes, "
-                     "dropping %d no longer on the calendar; removed %d row(s)",
-                     len(redo), len(gone), n)
     log.info("Indexing %d meeting(s) -> %s", len(meetings), out_dir)
 
     sink = CsvSet(out_dir)
     tot = {"items": 0, "motions": 0, "votes": 0, "attachments": 0, "item_text": 0}
+
+    def save(mtg, page, parsed):
+        items, motions, votes, attachments, texts = parsed
+        sink.write("meetings", {
+            "meeting_id": mtg.meeting_id, "date": mtg.date,
+            "committee": mtg.committee, "meeting_type": mtg.meeting_type,
+            "source_page": page, "n_items": len(items),
+            "url": mtg.url(page)})
+        for k, name, v in (("items", "agenda_items", items), ("motions", "motions", motions),
+                           ("votes", "votes", votes), ("attachments", "attachments", attachments),
+                           ("item_text", "item_text", texts)):
+            sink.write(name, v)
+            tot[k] += len(v)
+        state.mark(mtg.meeting_id)
+        text_state.mark(mtg.meeting_id)
+
+    # Replacements wait here until their new page is in hand; the old rows are
+    # only removed afterwards, so a crash or a block can't empty the index.
+    pending, blocked = [], None
     try:
         for i, mtg in enumerate(sorted(meetings, key=lambda m: m.date), 1):
-            text_only = state.is_done(mtg.meeting_id)
+            again = mtg.meeting_id in redo
+            text_only = state.is_done(mtg.meeting_id) and not again
             if text_only and text_state.is_done(mtg.meeting_id):
                 continue
             log.info("[%d/%d] %s  %s%s", i, len(meetings), mtg.date, mtg.committee,
@@ -571,6 +622,8 @@ def _run(args, out_dir: Path) -> int:
                 continue
             if soup is None:
                 log.warning("  no agenda/minutes page available")
+                if again:
+                    continue    # keep what is indexed; the next run tries again
                 sink.write("meetings", {
                     "meeting_id": mtg.meeting_id, "date": mtg.date,
                     "committee": mtg.committee, "meeting_type": mtg.meeting_type,
@@ -578,31 +631,36 @@ def _run(args, out_dir: Path) -> int:
                 state.mark(mtg.meeting_id)
                 text_state.mark(mtg.meeting_id)
                 continue
-            items, motions, votes, attachments, texts = parse_meeting(soup, mtg, page)
-            sink.write("meetings", {
-                "meeting_id": mtg.meeting_id, "date": mtg.date,
-                "committee": mtg.committee, "meeting_type": mtg.meeting_type,
-                "source_page": page, "n_items": len(items),
-                "url": mtg.url(page)})
-            sink.write("agenda_items", items)
-            sink.write("motions", motions)
-            sink.write("votes", votes)
-            sink.write("attachments", attachments)
-            sink.write("item_text", texts)
-            for k, v in (("items", items), ("motions", motions),
-                         ("votes", votes), ("attachments", attachments),
-                         ("item_text", texts)):
-                tot[k] += len(v)
+            parsed = parse_meeting(soup, mtg, page)
             log.info("  %s: %d items, %d motions, %d votes, %d attachments",
-                     page, len(items), len(motions), len(votes), len(attachments))
-            state.mark(mtg.meeting_id)
-            text_state.mark(mtg.meeting_id)
+                     page, *(len(x) for x in parsed[:4]))
+            if again:
+                pending.append((mtg, page, parsed))
+            else:
+                save(mtg, page, parsed)
+    except Blocked as e:
+        blocked = e
     finally:
         sink.close()
+
+    if pending or gone:
+        n = purge_meetings(out_dir, {p[0].meeting_id for p in pending} | gone)
+        state.unmark(gone)
+        text_state.unmark(gone)
+        sink = CsvSet(out_dir)
+        try:
+            for p in pending:
+                save(*p)
+        finally:
+            sink.close()
+        log.info("Refresh: replaced %d meeting(s), dropped %d no longer on the calendar; "
+                 "removed %d old row(s)", len(pending), len(gone), n)
 
     log.info("Done. Totals: %d items, %d motions, %d votes, %d attachments, "
              "%d item texts -> %s", tot["items"], tot["motions"], tot["votes"],
              tot["attachments"], tot["item_text"], out_dir)
+    if blocked:
+        raise blocked
     return 0
 
 

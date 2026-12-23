@@ -18,6 +18,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 WARDS = HERE.parent / "Ottawa_Elections" / "ward_results.csv"
 TERM_START = "2022-12-01"
+# The council elected in October 2026 took office on this date. Its votes need the
+# 2026 ballots, so they are left out here instead of being weighted by 2022 ones.
+TERM_END = "2026-11-15"
 MAYOR = "M. Sutcliffe"
 
 # Ward 20 by-election (June 2025) replaced G. Darouze. The City's per-ward
@@ -54,7 +57,7 @@ def main():
     votes = json.loads((HERE / "public" / "votes.json").read_text(encoding="utf-8"))["votes"]
     motions, missing = [], set()
     for date, cmte, title, report, result, text, yes, no, other, mid in votes:
-        if cmte != "City Council" or date < TERM_START:
+        if cmte != "City Council" or not TERM_START <= date < TERM_END:
             continue
         sides = {}
         for side, names in (("yes", yes), ("no", no)):
@@ -79,7 +82,7 @@ def main():
 
     members = defaultdict(lambda: {"yes": 0, "no": 0})
     for date, cmte, _t, _r, _res, _tx, yes, no, _o, _m in votes:
-        if cmte == "City Council" and date >= TERM_START:
+        if cmte == "City Council" and TERM_START <= date < TERM_END:
             for n in yes:
                 members[n]["yes"] += 1
             for n in no:
