@@ -620,14 +620,6 @@
     mask: radial-gradient(circle, transparent 23px, black 24px);
     -webkit-mask: radial-gradient(circle, transparent 23px, black 24px);
   }
-  .card .num {
-    position: absolute; top: 12px; right: 12px;
-    font-family: var(--font-mono); font-size: 11px;
-    letter-spacing: 0.08em; color: var(--ink-3);
-    background: var(--bg-2);
-    border: 1px solid var(--line);
-    padding: 3px 8px; border-radius: 999px;
-  }
   .card .topic { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);}
   .card h4 {
     font-family: var(--font-display); font-size: 22px;
@@ -640,7 +632,41 @@
   .card .tile-k { font-family: var(--font-display); font-weight: 300; font-size: 26px; color: var(--ink); white-space: nowrap; letter-spacing: -0.02em; }
   .card .tile-v { font-family: var(--font-body); font-size: 12.5px; color: var(--ink-2); line-height: 1.4; text-transform: none; letter-spacing: 0; }
   .card .meta { color: var(--ink-3); font-size: 12px; margin-top: 12px; display: flex; justify-content: space-between; gap: 10px; font-family: var(--font-mono); }
-  .card .meta .go { color: var(--accent); }
+  .card .meta .go { color: var(--accent); white-space: nowrap; }
+  .card .lede + .meta { margin-top: auto; }
+  .report-tools { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin-bottom: 20px; }
+  .report-tools input {
+    flex: 0 1 240px; min-width: 0; min-height: 40px; padding: 8px 14px;
+    font: 14px var(--font-body); color: var(--ink);
+    background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 999px;
+  }
+  .report-tools input::placeholder { color: var(--ink-2); opacity: 1; }
+  .report-groups { display: flex; flex-wrap: wrap; gap: 8px; }
+  .report-groups button {
+    min-height: 40px; padding: 8px 14px; cursor: pointer;
+    font: 13px var(--font-body); color: var(--ink-2);
+    background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 999px;
+  }
+  .report-groups button span { font-family: var(--font-mono); font-size: 11px; margin-left: 2px; }
+  .report-groups button:hover { border-color: var(--accent); color: var(--ink); }
+  .report-groups button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .report-tools input:focus-visible, .report-groups button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .no-reports { padding: 28px 0; color: var(--ink-2); }
+  .no-reports .btn { margin-top: 10px; cursor: pointer; }
+  /* Phones: short tiles, artwork on the left, so the list can be scanned. */
+  @media (max-width: 640px) {
+    .browse { padding-top: 36px; }
+    .browse-head { flex-wrap: wrap; gap: 4px 12px; margin-bottom: 14px; }
+    .report-tools input { flex: 1 1 100%; font-size: 16px; }
+    .cards { gap: 10px; }
+    a.card { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 14px; align-content: start; padding: 12px; }
+    .card .thumb { grid-row: 1 / 5; height: 72px; margin: 0; align-self: start; }
+    .card .topic, .card h4, .card .lede, .card .meta { grid-column: 2; }
+    .card h4 { font-size: 18px; margin: 2px 0 4px; }
+    .card .lede { font-size: 13px; line-height: 1.4; margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+    .card .tile-stat, .card .meta .read { display: none; }
+    .card .meta, .card .lede + .meta { margin-top: 6px; }
+  }
 
   /* ============== ABOUT BANNER ======================================== */
   .about {
@@ -965,9 +991,17 @@
   <div class="wrap">
     <div class="browse-head">
       <h3>Reports</h3>
-      <span class="sub" id="reports-count"></span>
+      <span class="sub" id="reports-count" role="status"></span>
+    </div>
+    <div class="report-tools">
+      <input type="search" id="report-search" placeholder="Search reports" aria-label="Search reports" autocomplete="off">
+      <div class="report-groups" id="report-groups" role="group" aria-label="Filter reports by topic"></div>
     </div>
     <div class="cards" id="cards"></div>
+    <div class="no-reports" id="no-reports" hidden>
+      <p>No reports match.</p>
+      <button type="button" class="btn" id="reports-reset">Show all reports</button>
+    </div>
   </div>
 </section>
 
@@ -1091,7 +1125,10 @@
        title     — main headline
        lede      — one-paragraph intro
        date      — displayed publication, review or listing date
-       publishedAt — optional ISO publication date used by the latest-report card
+       updatedAt — ISO date of the last real data or content change, or "daily";
+                   tiles are sorted by it, newest first
+       groups    — homepage filter(s), space-separated; see GROUPS below
+       publishedAt — ISO publication date; the newest one is the "Latest report" card
        readTime  — minutes label
        tag       — single hashtag shown in meta
        page      — the report's own page (each report is a standalone page;
@@ -1112,6 +1149,8 @@
       title: "Funding & class sizes",
       lede: "Ontario school spending and actual elementary class sizes, with Ottawa-area board comparisons and a searchable school history.",
       date: "Published Nov 3, 2026",
+      updatedAt: "2026-11-03",
+      groups: "health",
       publishedAt: "2026-11-03",
       readTime: "~ 5 min explore",
       tag: "#OntarioEducation",
@@ -1128,6 +1167,8 @@
       title: "Money, staff & room to care",
       lede: "Explore Ontario healthcare funding, hospital staffing and beds, Ottawa hospital finances and ER waits, and access to a regular healthcare provider.",
       date: "Published Nov 3, 2026",
+      updatedAt: "2026-11-03",
+      groups: "health",
       publishedAt: "2026-11-03",
       readTime: "~ 5 min explore",
       tag: "#OntarioHealthcare",
@@ -1144,6 +1185,8 @@
       title: "MP & MPP spending",
       lede: "Explore federal MPs’ and Ontario MPPs’ office spending by category, then compare reported travel costs with riding distance to Ottawa or Toronto.",
       date: "Sources checked Nov 1, 2026",
+      updatedAt: "2026-11-01",
+      groups: "money",
       readTime: "~ 5 min explore",
       tag: "#MemberSpending",
       page: "Member_Spending/spending.html",
@@ -1159,6 +1202,8 @@
       title: "Who owns Canada’s wealth?",
       lede: "Five equal groups of households, unequal shares of wealth. Explore Canada’s wealth distribution and historical sources from 1970 to 2025.",
       date: "Reviewed Oct 31, 2026",
+      updatedAt: "2026-10-31",
+      groups: "money",
       readTime: "~ 6 min read",
       tag: "#CanadaWealth",
       page: "Wealth/wealth.html",
@@ -1175,6 +1220,8 @@
       title: "Sutcliffe’s 2022 promises",
       lede: "Track original campaign commitments against published results: property taxes, transit fares, bus reliability, housing, Stage 2 LRT and ByWard Market safety, with historical trends and source notes.",
       date: "Reviewed Oct 24, 2026",
+      updatedAt: "2026-10-24",
+      groups: "city",
       readTime: "~ 10 min read",
       tag: "#OttPromises",
       page: "Promises/promises.html",
@@ -1191,6 +1238,8 @@
       title: "Where Ottawa’s budget goes",
       lede: "Compare 2023–2026 budgets and see which costs changed. Includes Lansdowne 2.0, paramedic response, transportation conditions and housing measures.",
       date: "Reviewed Oct 23, 2026",
+      updatedAt: "2026-10-23",
+      groups: "city money",
       readTime: "~ 5 min read",
       tag: "#OttBudget",
       page: "Budget/budget.html",
@@ -1207,6 +1256,8 @@
       title: "How Ottawa court cases end",
       lede: "Guilty pleas, withdrawals and stays, and completions following trial. Ottawa criminal cases and provincial/traffic charges, with offence filters and source limits.",
       date: "Reviewed Oct 23, 2026",
+      updatedAt: "2026-10-23",
+      groups: "roads",
       readTime: "~ 4 min read",
       tag: "#courts",
       page: "Ontario_Trials/courts.html",
@@ -1230,6 +1281,8 @@
       title: "Ottawa Police: complaints and discipline",
       lede: "Named OPS officers in published disciplinary decisions: findings, dismissals, penalties and original sources. A partial public record, with upcoming hearings shown separately.",
       date: "Reviewed Oct 23, 2026",
+      updatedAt: "2026-10-23",
+      groups: "roads",
       readTime: "~ 4 min read",
       tag: "#police",
       page: "OPS/ops.html",
@@ -1253,7 +1306,9 @@
       topic: "City Hall",
       title: "What did council decide?",
       lede: "Search Ottawa council and committee agenda items, decisions and recorded votes, then open the official record.",
-      date: "Listed Nov 3, 2026",
+      date: "Updated Dec 2026",
+      updatedAt: "2026-12-23",
+      groups: "city",
       readTime: "~ 4 min explore",
       tag: "#OttawaCouncil",
       page: "cityhall.html",
@@ -1269,6 +1324,8 @@
       title: "Federal consulting & procurement",
       lede: "Explore disclosed management-consulting contract values and competitive versus non-competitive award methods across seven office-related categories.",
       date: "Listed Nov 3, 2026",
+      updatedAt: "2026-11-03",
+      groups: "money",
       readTime: "~ 4 min explore",
       tag: "#FederalContracts",
       page: "govcontracts.html",
@@ -1326,7 +1383,9 @@
       topic: "Traffic & roads",
       title: "How Ottawa really moves",
       lede: "Collisions, intersection hot-spots, traffic stops and traffic-court outcomes.",
-      date: "Updated Oct 2026",
+      date: "Updated Dec 2026",
+      updatedAt: "2026-12-22",
+      groups: "roads",
       readTime: "~ 4 min read",
       tag: "#traffic",
       // Native charts/maps; reproducible weekly source checks
@@ -1352,7 +1411,9 @@
       topic: "Elections",
       title: "Ottawa historical elections",
       lede: "Ward-by-ward turnout and vote shares",
-      date: "Updated June 2026",
+      date: "Updated Oct 2026",
+      updatedAt: "2026-10-30",
+      groups: "elections",
       readTime: "~ 5 min read",
       tag: "#elections",
       page: "Ottawa_Elections/ottawa_ward_elections.html",
@@ -1376,6 +1437,8 @@
       title: "BC 2026: what could vote consolidation change?",
       lede: "The final count across all 93 ridings, with NDP/Green consolidation scenarios and the 2024 final result available separately.",
       date: "Updated Dec 2026",
+      updatedAt: "2026-12-23",
+      groups: "elections",
       publishedAt: "2026-11-01",
       readTime: "~ 5 min explore",
       tag: "#elections",
@@ -1394,6 +1457,8 @@
       title: "How much did vote-splitting shape Alberta's 2023 result?",
       lede: "All 87 ridings, Calgary and Edmonton maps, and a slider combining NDP, Liberal and Green votes behind one candidate per riding.",
       date: "Updated Nov 2026",
+      updatedAt: "2026-11-06",
+      groups: "elections",
       readTime: "~ 5 min read",
       tag: "#elections",
       page: "Alberta_Elections/ABelections.html",
@@ -1411,6 +1476,9 @@
       title: "How much did vote-splitting shape Canada's 2025 federal result?",
       lede: "All 343 ridings, city insets for Ottawa, Toronto, Montréal and Vancouver, and a slider combining Liberal + NDP (or other groupings) behind one candidate per riding.",
       date: "Published Nov 2026",
+      updatedAt: "2026-11-06",
+      groups: "elections",
+      publishedAt: "2026-11-06",
       readTime: "~ 5 min read",
       tag: "#elections",
       page: "Federal_Elections/FedElections.html",
@@ -1428,6 +1496,8 @@
       title: "How much did vote-splitting shape Ontario's 2025 result?",
       lede: "Province-wide voter turnout since 1981, and the February 2025 general election broken down district by district — with a what-if model that combines Liberal, NDP and Green votes in each riding.",
       date: "Updated Jun 2026",
+      updatedAt: "2026-06-22",
+      groups: "elections",
       readTime: "~ 5 min read",
       tag: "#elections",
       page: "Ontario_Elections/ONelections.html",
@@ -1450,7 +1520,9 @@
       topic: "Road safety",
       title: "Vehicle–pedestrian impact",
       lede: "An interactive calculator: pick a vehicle and impact speed to see a pedestrian's injury and fatality risk — alongside Ottawa's shift toward bigger, heavier vehicles and its pedestrian injury trend.",
-      date: "Updated Jul 2026",
+      date: "Updated Dec 2026",
+      updatedAt: "2026-12-21",
+      groups: "roads",
       readTime: "~ 3 min read",
       tag: "#safety",
       page: "Vehicles/road-safety.html",
@@ -1578,7 +1650,9 @@
       topic: "Housing",
       title: "Can we afford it?",
       lede: "A Canadian mortgage affordability calculator — enter income, down payment and rate to see your CMHC stress-tested maximum, monthly costs, and where it lands against Ottawa's benchmark prices.",
-      date: "Updated Jul 2026",
+      date: "Updated Dec 2026",
+      updatedAt: "2026-12-23",
+      groups: "money",
       readTime: "~ 4 min read",
       tag: "#housing",
       page: "Mortgage/mortgage.html",
@@ -1604,6 +1678,8 @@
       title: "PWHL dashboard",
       lede: "Standings, leaders, and a page for every team and player across every PWHL season — refreshed daily from the league's own stats feed.",
       date: "Updated daily",
+      updatedAt: "daily",
+      groups: "sky",
       readTime: "~ 3 min read",
       tag: "#hockey",
       page: "PWHL/pwhl.html",
@@ -1627,6 +1703,8 @@
       title: "Ottawa's Changing Climate",
       lede: "135 years of daily weather records — how Ottawa's climate has shifted, and how extreme weather has actually changed.",
       date: "Updated Jul 2026",
+      updatedAt: "2026-07-01",
+      groups: "sky",
       readTime: "~ 4 min read",
       tag: "#climate",
       page: "Weather/weather.html",
@@ -1675,23 +1753,63 @@
   const deep = ALL_REPORTS.find(r => "#report-" + r.id === location.hash);
   if (deep) location.replace(deep.page);
 
+  const GROUPS = [
+    ["all", "All"], ["city", "City Hall"], ["roads", "Roads & justice"], ["elections", "Elections"],
+    ["money", "Money & housing"], ["health", "Health & schools"], ["sky", "Climate & hockey"],
+  ];
+  const updated = r => r.updatedAt === "daily" ? "9999" : r.updatedAt || "";
+  const plain = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’‘]/g, "'").toLowerCase();
+
   const cards = document.getElementById("cards");
-  REPORTS.forEach((r, i) => {
+  const tiles = REPORTS.slice().sort((a, b) => updated(b).localeCompare(updated(a))).map(r => {
     const c = document.createElement("a");
     c.className = "card";
     c.href = r.page;
     const take = r.takeaways && r.takeaways[0];
     c.innerHTML = `
-      <div class="num">№ ${String(i+1).padStart(2,"0")}</div>
       <div class="thumb ${r.thumb}">${r.artwork ? `<img src="${r.artwork}" alt="" loading="lazy" decoding="async">` : ""}</div>
       <div class="topic">${r.topic}</div>
       <h4>${r.title}</h4>
       <p class="lede">${r.lede}</p>
       ${take ? `<div class="tile-stat"><span class="tile-k">${take[0]}</span><span class="tile-v">${take[1]}</span></div>` : ""}
-      <div class="meta"><span>${r.date} · ${r.readTime.replace("~ ","")}</span><span class="go">Open →</span></div>`;
+      <div class="meta"><span>${r.date}<span class="read"> · ${r.readTime.replace("~ ","")}</span></span><span class="go">Open →</span></div>`;
     cards.appendChild(c);
+    const groups = r.groups.split(" ");
+    return { el: c, groups, text: plain([r.title, r.topic, r.lede, r.tag].join(" ")) };
   });
-  document.getElementById("reports-count").textContent = `${REPORTS.length} reports · one page each`;
+
+  // ——— FILTER + SEARCH ———————————————————————————————————————————————
+  const search = document.getElementById("report-search");
+  const groupBar = document.getElementById("report-groups");
+  let group = "all";
+  function filterReports() {
+    const words = plain(search.value).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    tiles.forEach(t => {
+      const ok = (group === "all" || t.groups.includes(group)) && words.every(w => t.text.includes(w));
+      t.el.hidden = !ok;
+      if (ok) shown++;
+    });
+    groupBar.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.group === group)));
+    document.getElementById("no-reports").hidden = shown > 0;
+    document.getElementById("reports-count").textContent =
+      shown === tiles.length ? `${shown} reports · newest updates first` : `${shown} of ${tiles.length} reports`;
+  }
+  GROUPS.forEach(([id, label]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.group = id;
+    b.append(label + " ");
+    const n = document.createElement("span");
+    n.textContent = id === "all" ? tiles.length : tiles.filter(t => t.groups.includes(id)).length;
+    b.append(n);
+    b.addEventListener("click", () => { group = id; filterReports(); });
+    groupBar.append(b);
+  });
+  search.addEventListener("input", filterReports);
+  document.getElementById("reports-reset").addEventListener("click", () => {
+    group = "all"; search.value = ""; filterReports(); search.focus();
+  });
+  filterReports();
   document.querySelectorAll(".n-reports").forEach(el => el.textContent = REPORTS.length);
 
   // footer links point at the pages themselves
@@ -1725,8 +1843,7 @@
       .forEach(b => b.classList.toggle("cur", b.dataset.val === v));
   }
   function refreshFeatured() {
-    const when = r => { if (r.publishedAt) return Date.parse(r.publishedAt + "T12:00:00"); const m = /(\w{3})\w* (?:(\d{1,2}),? )?(\d{4})/.exec(r.date); return m ? new Date(`${m[1]} ${m[2] || 1}, ${m[3]}`).getTime() : 0; };
-    const r = REPORTS.reduce((a, b) => when(b) > when(a) ? b : a);
+    const r = REPORTS.filter(x => x.publishedAt).reduce((a, b) => b.publishedAt > a.publishedAt ? b : a);
     document.getElementById("featured-link").href = r.page;
     const art = document.getElementById("featured-art");
     art.hidden = !r.artwork;

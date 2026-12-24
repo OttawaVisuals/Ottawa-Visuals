@@ -55,7 +55,7 @@ for our own live collection, and `RTO4/` for everything published by others. See
 standalone root-level tools not (yet) tied to a specific data folder.
 
 ## Edit points
-- Home page tiles: `/index.html` (edit `ALL_REPORTS` near the bottom; `page` is the report's own page)
+- Home page tiles: `/index.html` (edit `ALL_REPORTS` near the bottom; `page` is the report's own page, `groups` sets its filters, and `updatedAt` sets its place, newest first, so change it with the data)
 - Report pages: each sub-project's own folder (e.g. `Mortgage/mortgage.html`,
   `Weather/weather.html`) plus root-level standalone pages (`rto.html`,
   `ghg_calculator.html`, `Comparator.html`, `dataset_prospector.html`)
