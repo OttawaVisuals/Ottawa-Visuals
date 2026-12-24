@@ -348,7 +348,7 @@ function renderGameLog(sid, games) {
     <tbody>${rows.map(g => `<tr>
       <td>${esc((g.date || '').replace(/^\w+,\s*/, '').replace(/\s+/g, ' '))}</td>
       <td>${g.home ? 'vs' : '@'} ${teamDot(g.opp)}${teamLink(g.opp)}</td>
-      <td><b style="color:${g.res === 'W' ? 'var(--green)' : g.res === 'O' ? 'var(--amber)' : 'var(--red)'}">${g.res === 'O' ? g.ot + ' L' : g.res}${g.res === 'W' && g.ot ? ' (' + g.ot + ')' : ''}</b></td>
+      <td><b style="color:${g.res === 'W' ? 'var(--green)' : g.res === 'O' ? 'var(--amber-text)' : 'var(--red)'}">${g.res === 'O' ? g.ot + ' L' : g.res}${g.res === 'W' && g.ot ? ' (' + g.ot + ')' : ''}</b></td>
       <td>${g.gf}-${g.ga}</td>
       <td style="text-align:right">${esc((g.venue || '').split('|')[0].trim())}${g.takeover ? ' <span class="txn-tag">takeover</span>' : ''}</td>
       <td>${g.attendance ? fmt(g.attendance) : 'N/A'}</td></tr>`).join('')}</tbody>`;

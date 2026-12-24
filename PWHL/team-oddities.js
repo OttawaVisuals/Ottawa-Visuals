@@ -67,6 +67,10 @@
     mount.append(grid);
 
     const wrap = el('div', 'fact-table-wrap');
+    // Focusable, so the keyboard can scroll it sideways on narrow screens.
+    wrap.tabIndex = 0;
+    wrap.setAttribute('role', 'region');
+    wrap.setAttribute('aria-label', 'Team oddities table');
     const table = el('table', 'fact-table');
     const head = el('tr');
     head.append(el('th', null, 'Team'));
