@@ -142,6 +142,20 @@ def fetch_json(url: str, retries: int = 2) -> dict:
     raise last
 
 
+# TomTom Routing rate-limits per second (HTTP 429 on 16-20% of commute rows in
+# Nov 2026 when the 10 route calls fired back to back), so space them out.
+ROUTE_GAP_S = 1.2
+_last_route_call = 0.0
+
+
+def _space_route_calls():
+    global _last_route_call
+    wait = ROUTE_GAP_S - (time.monotonic() - _last_route_call)
+    if wait > 0:
+        time.sleep(wait)
+    _last_route_call = time.monotonic()
+
+
 def poll_corridor(key, cid, origin, dest):
     """Return (to_downtown_row, from_downtown_row). travel_time_s null on error."""
     (olat, olon), (dlat, dlon) = origin, dest
@@ -156,6 +170,7 @@ def poll_corridor(key, cid, origin, dest):
         row = {"corridor_id": cid, "direction": direction,
                "travel_time_s": "", "traffic_delay_s": "", "distance_m": "", "error": ""}
         try:
+            _space_route_calls()
             data = fetch_json(url)
             s = data["routes"][0]["summary"]
             row["travel_time_s"] = s.get("travelTimeInSeconds", "")
