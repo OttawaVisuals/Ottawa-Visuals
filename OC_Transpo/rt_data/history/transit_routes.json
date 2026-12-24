@@ -1,8 +1,8 @@
 {
  "window": {
-  "start": "2026-11-26",
-  "end": "2026-12-23",
-  "otranspo_days": 21
+  "start": "2026-11-27",
+  "end": "2026-12-24",
+  "otranspo_days": 20
  },
  "routes": [
   {
@@ -209,9 +209,9 @@
    "within_5min_pct": 49.8,
    "mean_delay_min": 6.0,
    "cancelled": 1,
-   "cancel_notices": 7,
+   "cancel_notices": 5,
    "otranspo_within_5min_pct": 52.6,
-   "otranspo_observations": 6679
+   "otranspo_observations": 6230
   },
   {
    "route": "562",
@@ -264,18 +264,18 @@
   {
    "route": "7",
    "school": false,
-   "days": 27,
-   "observations": 19063,
-   "bus_minutes": 177605,
+   "days": 28,
+   "observations": 19073,
+   "bus_minutes": 177755,
    "ontime_pct": 49.3,
    "late_pct": 42.7,
    "early_pct": 8.0,
    "within_5min_pct": 56.6,
    "mean_delay_min": 6.1,
    "cancelled": 54,
-   "cancel_notices": 90,
-   "otranspo_within_5min_pct": 60.2,
-   "otranspo_observations": 168424
+   "cancel_notices": 88,
+   "otranspo_within_5min_pct": 59.5,
+   "otranspo_observations": 160144
   },
   {
    "route": "616",
@@ -354,8 +354,8 @@
    "mean_delay_min": 4.7,
    "cancelled": 0,
    "cancel_notices": 1,
-   "otranspo_within_5min_pct": 59.9,
-   "otranspo_observations": 8561
+   "otranspo_within_5min_pct": 59.5,
+   "otranspo_observations": 7985
   },
   {
    "route": "561",
@@ -440,18 +440,18 @@
   {
    "route": "12",
    "school": false,
-   "days": 27,
-   "observations": 18624,
-   "bus_minutes": 172575,
+   "days": 28,
+   "observations": 18633,
+   "bus_minutes": 172710,
    "ontime_pct": 52.3,
    "late_pct": 35.5,
    "early_pct": 12.2,
    "within_5min_pct": 62.9,
    "mean_delay_min": 4.6,
    "cancelled": 39,
-   "cancel_notices": 87,
-   "otranspo_within_5min_pct": 65.4,
-   "otranspo_observations": 161648
+   "cancel_notices": 84,
+   "otranspo_within_5min_pct": 65.2,
+   "otranspo_observations": 153365
   },
   {
    "route": "23",
@@ -466,24 +466,24 @@
    "mean_delay_min": 5.3,
    "cancelled": 0,
    "cancel_notices": 0,
-   "otranspo_within_5min_pct": 63.1,
-   "otranspo_observations": 5283
+   "otranspo_within_5min_pct": 62.6,
+   "otranspo_observations": 4930
   },
   {
    "route": "18",
    "school": false,
    "days": 27,
-   "observations": 8348,
-   "bus_minutes": 78220,
+   "observations": 8352,
+   "bus_minutes": 78280,
    "ontime_pct": 56.6,
    "late_pct": 35.0,
    "early_pct": 8.4,
    "within_5min_pct": 64.7,
    "mean_delay_min": 5.0,
    "cancelled": 5,
-   "cancel_notices": 40,
-   "otranspo_within_5min_pct": 70.0,
-   "otranspo_observations": 76012
+   "cancel_notices": 39,
+   "otranspo_within_5min_pct": 69.9,
+   "otranspo_observations": 72122
   },
   {
    "route": "624",
@@ -513,7 +513,7 @@
    "within_5min_pct": 54.6,
    "mean_delay_min": 2.5,
    "cancelled": 0,
-   "cancel_notices": 1,
+   "cancel_notices": 0,
    "otranspo_within_5min_pct": null,
    "otranspo_observations": 0
   },
@@ -536,18 +536,18 @@
   {
    "route": "11",
    "school": false,
-   "days": 27,
-   "observations": 19101,
-   "bus_minutes": 172945,
+   "days": 28,
+   "observations": 19109,
+   "bus_minutes": 173065,
    "ontime_pct": 51.1,
    "late_pct": 33.8,
    "early_pct": 15.1,
    "within_5min_pct": 64.9,
    "mean_delay_min": 4.7,
-   "cancelled": 25,
-   "cancel_notices": 66,
-   "otranspo_within_5min_pct": 68.0,
-   "otranspo_observations": 143241
+   "cancelled": 24,
+   "cancel_notices": 64,
+   "otranspo_within_5min_pct": 67.8,
+   "otranspo_observations": 135480
   },
   {
    "route": "613",
@@ -568,18 +568,18 @@
   {
    "route": "14",
    "school": false,
-   "days": 27,
-   "observations": 14974,
-   "bus_minutes": 130495,
+   "days": 28,
+   "observations": 14983,
+   "bus_minutes": 130630,
    "ontime_pct": 55.8,
    "late_pct": 33.0,
    "early_pct": 11.2,
    "within_5min_pct": 66.2,
    "mean_delay_min": 4.2,
    "cancelled": 32,
-   "cancel_notices": 69,
-   "otranspo_within_5min_pct": 70.0,
-   "otranspo_observations": 116927
+   "cancel_notices": 67,
+   "otranspo_within_5min_pct": 70.2,
+   "otranspo_observations": 110752
   },
   {
    "route": "648",
@@ -616,9 +616,9 @@
   {
    "route": "19",
    "school": false,
-   "days": 27,
-   "observations": 8552,
-   "bus_minutes": 78760,
+   "days": 28,
+   "observations": 8555,
+   "bus_minutes": 78805,
    "ontime_pct": 56.7,
    "late_pct": 31.0,
    "early_pct": 12.3,
@@ -626,63 +626,63 @@
    "mean_delay_min": 3.8,
    "cancelled": 7,
    "cancel_notices": 29,
-   "otranspo_within_5min_pct": 70.0,
-   "otranspo_observations": 61731
+   "otranspo_within_5min_pct": 69.7,
+   "otranspo_observations": 58686
   },
   {
    "route": "51",
    "school": false,
    "days": 27,
-   "observations": 7221,
-   "bus_minutes": 67045,
+   "observations": 7222,
+   "bus_minutes": 67060,
    "ontime_pct": 59.2,
    "late_pct": 31.0,
-   "early_pct": 9.9,
+   "early_pct": 9.8,
    "within_5min_pct": 68.7,
    "mean_delay_min": 4.4,
    "cancelled": 3,
-   "cancel_notices": 17,
-   "otranspo_within_5min_pct": 70.6,
-   "otranspo_observations": 75572
+   "cancel_notices": 16,
+   "otranspo_within_5min_pct": 70.4,
+   "otranspo_observations": 71809
   },
   {
    "route": "6",
    "school": false,
-   "days": 27,
-   "observations": 20338,
-   "bus_minutes": 184190,
+   "days": 28,
+   "observations": 20348,
+   "bus_minutes": 184340,
    "ontime_pct": 53.5,
    "late_pct": 30.9,
    "early_pct": 15.6,
    "within_5min_pct": 67.6,
    "mean_delay_min": 4.5,
    "cancelled": 35,
-   "cancel_notices": 59,
-   "otranspo_within_5min_pct": 72.8,
-   "otranspo_observations": 150751
+   "cancel_notices": 58,
+   "otranspo_within_5min_pct": 72.3,
+   "otranspo_observations": 143012
   },
   {
    "route": "53",
    "school": false,
-   "days": 27,
-   "observations": 11755,
-   "bus_minutes": 95845,
+   "days": 28,
+   "observations": 11758,
+   "bus_minutes": 95890,
    "ontime_pct": 60.1,
    "late_pct": 30.7,
    "early_pct": 9.2,
    "within_5min_pct": 69.0,
    "mean_delay_min": 4.3,
    "cancelled": 17,
-   "cancel_notices": 41,
-   "otranspo_within_5min_pct": 70.1,
-   "otranspo_observations": 104240
+   "cancel_notices": 39,
+   "otranspo_within_5min_pct": 69.7,
+   "otranspo_observations": 98950
   },
   {
    "route": "20",
    "school": false,
-   "days": 27,
-   "observations": 5933,
-   "bus_minutes": 57235,
+   "days": 28,
+   "observations": 5937,
+   "bus_minutes": 57295,
    "ontime_pct": 55.9,
    "late_pct": 30.3,
    "early_pct": 13.8,
@@ -690,8 +690,8 @@
    "mean_delay_min": 4.4,
    "cancelled": 13,
    "cancel_notices": 40,
-   "otranspo_within_5min_pct": 72.3,
-   "otranspo_observations": 70878
+   "otranspo_within_5min_pct": 72.2,
+   "otranspo_observations": 67308
   },
   {
    "route": "283",
@@ -704,8 +704,8 @@
    "early_pct": 15.4,
    "within_5min_pct": 69.3,
    "mean_delay_min": 4.8,
-   "cancelled": 1,
-   "cancel_notices": 1,
+   "cancelled": 0,
+   "cancel_notices": 0,
    "otranspo_within_5min_pct": null,
    "otranspo_observations": 0
   },
@@ -720,10 +720,10 @@
    "early_pct": 12.5,
    "within_5min_pct": 68.5,
    "mean_delay_min": 4.3,
-   "cancelled": 30,
-   "cancel_notices": 120,
-   "otranspo_within_5min_pct": 62.2,
-   "otranspo_observations": 15032
+   "cancelled": 28,
+   "cancel_notices": 118,
+   "otranspo_within_5min_pct": 62.8,
+   "otranspo_observations": 14080
   },
   {
    "route": "31",
@@ -736,10 +736,10 @@
    "early_pct": 11.0,
    "within_5min_pct": 70.1,
    "mean_delay_min": 3.9,
-   "cancelled": 5,
-   "cancel_notices": 15,
-   "otranspo_within_5min_pct": 70.5,
-   "otranspo_observations": 66972
+   "cancelled": 3,
+   "cancel_notices": 13,
+   "otranspo_within_5min_pct": 70.6,
+   "otranspo_observations": 63677
   },
   {
    "route": "15",
@@ -753,9 +753,9 @@
    "within_5min_pct": 68.5,
    "mean_delay_min": 3.5,
    "cancelled": 38,
-   "cancel_notices": 56,
-   "otranspo_within_5min_pct": 68.0,
-   "otranspo_observations": 24297
+   "cancel_notices": 53,
+   "otranspo_within_5min_pct": 67.7,
+   "otranspo_observations": 22695
   },
   {
    "route": "8",
@@ -770,8 +770,8 @@
    "mean_delay_min": 3.3,
    "cancelled": 3,
    "cancel_notices": 22,
-   "otranspo_within_5min_pct": 81.6,
-   "otranspo_observations": 25441
+   "otranspo_within_5min_pct": 82.0,
+   "otranspo_observations": 24196
   },
   {
    "route": "680",
@@ -816,10 +816,10 @@
    "early_pct": 18.1,
    "within_5min_pct": 73.0,
    "mean_delay_min": 3.0,
-   "cancelled": 3,
-   "cancel_notices": 5,
-   "otranspo_within_5min_pct": 78.6,
-   "otranspo_observations": 24050
+   "cancelled": 2,
+   "cancel_notices": 4,
+   "otranspo_within_5min_pct": 79.0,
+   "otranspo_observations": 22495
   },
   {
    "route": "563",
@@ -850,8 +850,8 @@
    "mean_delay_min": 4.1,
    "cancelled": 6,
    "cancel_notices": 10,
-   "otranspo_within_5min_pct": 81.8,
-   "otranspo_observations": 12939
+   "otranspo_within_5min_pct": 82.3,
+   "otranspo_observations": 12217
   },
   {
    "route": "198",
@@ -865,16 +865,16 @@
    "within_5min_pct": 72.4,
    "mean_delay_min": 3.4,
    "cancelled": 0,
-   "cancel_notices": 5,
-   "otranspo_within_5min_pct": 73.2,
-   "otranspo_observations": 5133
+   "cancel_notices": 4,
+   "otranspo_within_5min_pct": 72.3,
+   "otranspo_observations": 4782
   },
   {
    "route": "9",
    "school": false,
    "days": 27,
-   "observations": 3653,
-   "bus_minutes": 32305,
+   "observations": 3654,
+   "bus_minutes": 32320,
    "ontime_pct": 68.0,
    "late_pct": 25.2,
    "early_pct": 6.8,
@@ -883,39 +883,39 @@
    "cancelled": 7,
    "cancel_notices": 19,
    "otranspo_within_5min_pct": 76.5,
-   "otranspo_observations": 37988
+   "otranspo_observations": 36073
   },
   {
    "route": "24",
    "school": false,
    "days": 27,
-   "observations": 11184,
-   "bus_minutes": 92120,
+   "observations": 11186,
+   "bus_minutes": 92150,
    "ontime_pct": 55.0,
    "late_pct": 24.5,
    "early_pct": 20.5,
    "within_5min_pct": 72.6,
    "mean_delay_min": 3.0,
-   "cancelled": 11,
-   "cancel_notices": 35,
-   "otranspo_within_5min_pct": 73.9,
-   "otranspo_observations": 102730
+   "cancelled": 10,
+   "cancel_notices": 31,
+   "otranspo_within_5min_pct": 74.0,
+   "otranspo_observations": 97089
   },
   {
    "route": "62",
    "school": false,
-   "days": 27,
-   "observations": 12241,
-   "bus_minutes": 118185,
+   "days": 28,
+   "observations": 12250,
+   "bus_minutes": 118320,
    "ontime_pct": 57.8,
    "late_pct": 24.2,
    "early_pct": 18.0,
    "within_5min_pct": 74.0,
-   "mean_delay_min": 3.0,
-   "cancelled": 4,
-   "cancel_notices": 17,
-   "otranspo_within_5min_pct": 75.7,
-   "otranspo_observations": 68810
+   "mean_delay_min": 3.1,
+   "cancelled": 3,
+   "cancel_notices": 15,
+   "otranspo_within_5min_pct": 75.6,
+   "otranspo_observations": 65544
   },
   {
    "route": "56",
@@ -930,8 +930,8 @@
    "mean_delay_min": 3.4,
    "cancelled": 33,
    "cancel_notices": 102,
-   "otranspo_within_5min_pct": 71.9,
-   "otranspo_observations": 47065
+   "otranspo_within_5min_pct": 72.0,
+   "otranspo_observations": 44649
   },
   {
    "route": "265",
@@ -960,10 +960,10 @@
    "early_pct": 21.9,
    "within_5min_pct": 72.8,
    "mean_delay_min": 2.2,
-   "cancelled": 5,
-   "cancel_notices": 16,
-   "otranspo_within_5min_pct": 73.4,
-   "otranspo_observations": 94093
+   "cancelled": 4,
+   "cancel_notices": 15,
+   "otranspo_within_5min_pct": 73.1,
+   "otranspo_observations": 88162
   },
   {
    "route": "263",
@@ -1009,7 +1009,7 @@
    "within_5min_pct": 64.3,
    "mean_delay_min": 3.0,
    "cancelled": 0,
-   "cancel_notices": 1,
+   "cancel_notices": 0,
    "otranspo_within_5min_pct": null,
    "otranspo_observations": 0
   },
@@ -1017,33 +1017,33 @@
    "route": "70",
    "school": false,
    "days": 27,
-   "observations": 13648,
-   "bus_minutes": 109795,
+   "observations": 13652,
+   "bus_minutes": 109855,
    "ontime_pct": 60.5,
-   "late_pct": 22.9,
+   "late_pct": 23.0,
    "early_pct": 16.6,
-   "within_5min_pct": 76.6,
+   "within_5min_pct": 76.5,
    "mean_delay_min": 3.0,
-   "cancelled": 10,
-   "cancel_notices": 25,
-   "otranspo_within_5min_pct": 77.3,
-   "otranspo_observations": 119678
+   "cancelled": 9,
+   "cancel_notices": 22,
+   "otranspo_within_5min_pct": 77.6,
+   "otranspo_observations": 113358
   },
   {
    "route": "33",
    "school": false,
    "days": 27,
-   "observations": 5000,
-   "bus_minutes": 41310,
+   "observations": 5002,
+   "bus_minutes": 41340,
    "ontime_pct": 63.1,
    "late_pct": 22.5,
    "early_pct": 14.4,
-   "within_5min_pct": 76.8,
+   "within_5min_pct": 76.9,
    "mean_delay_min": 3.0,
    "cancelled": 1,
    "cancel_notices": 8,
-   "otranspo_within_5min_pct": 82.1,
-   "otranspo_observations": 57572
+   "otranspo_within_5min_pct": 82.0,
+   "otranspo_observations": 54618
   },
   {
    "route": "679",
@@ -1056,8 +1056,8 @@
    "early_pct": 18.5,
    "within_5min_pct": 76.6,
    "mean_delay_min": 2.8,
-   "cancelled": 1,
-   "cancel_notices": 3,
+   "cancelled": 0,
+   "cancel_notices": 2,
    "otranspo_within_5min_pct": null,
    "otranspo_observations": 0
   },
@@ -1106,40 +1106,40 @@
    "mean_delay_min": 3.4,
    "cancelled": 2,
    "cancel_notices": 12,
-   "otranspo_within_5min_pct": 78.2,
-   "otranspo_observations": 43824
+   "otranspo_within_5min_pct": 78.0,
+   "otranspo_observations": 41512
   },
   {
    "route": "81",
    "school": false,
-   "days": 27,
-   "observations": 9159,
-   "bus_minutes": 82295,
-   "ontime_pct": 62.0,
+   "days": 28,
+   "observations": 9164,
+   "bus_minutes": 82370,
+   "ontime_pct": 62.1,
    "late_pct": 21.3,
    "early_pct": 16.7,
-   "within_5min_pct": 78.0,
+   "within_5min_pct": 78.1,
    "mean_delay_min": 3.1,
    "cancelled": 6,
    "cancel_notices": 17,
-   "otranspo_within_5min_pct": 77.8,
-   "otranspo_observations": 116404
+   "otranspo_within_5min_pct": 77.7,
+   "otranspo_observations": 110449
   },
   {
    "route": "111",
    "school": false,
-   "days": 27,
-   "observations": 8378,
-   "bus_minutes": 73255,
+   "days": 28,
+   "observations": 8382,
+   "bus_minutes": 73315,
    "ontime_pct": 65.9,
    "late_pct": 21.1,
    "early_pct": 13.0,
-   "within_5min_pct": 78.0,
+   "within_5min_pct": 78.1,
    "mean_delay_min": 3.0,
-   "cancelled": 19,
-   "cancel_notices": 39,
-   "otranspo_within_5min_pct": 79.5,
-   "otranspo_observations": 92865
+   "cancelled": 16,
+   "cancel_notices": 35,
+   "otranspo_within_5min_pct": 79.4,
+   "otranspo_observations": 87788
   },
   {
    "route": "640",
@@ -1161,8 +1161,8 @@
    "route": "30",
    "school": false,
    "days": 27,
-   "observations": 5493,
-   "bus_minutes": 46065,
+   "observations": 5494,
+   "bus_minutes": 46080,
    "ontime_pct": 70.2,
    "late_pct": 20.9,
    "early_pct": 8.9,
@@ -1170,8 +1170,8 @@
    "mean_delay_min": 3.2,
    "cancelled": 3,
    "cancel_notices": 19,
-   "otranspo_within_5min_pct": 82.5,
-   "otranspo_observations": 51390
+   "otranspo_within_5min_pct": 82.2,
+   "otranspo_observations": 48729
   },
   {
    "route": "266",
@@ -1200,10 +1200,10 @@
    "early_pct": 17.1,
    "within_5min_pct": 77.6,
    "mean_delay_min": 2.8,
-   "cancelled": 2,
-   "cancel_notices": 11,
-   "otranspo_within_5min_pct": 85.0,
-   "otranspo_observations": 16834
+   "cancelled": 0,
+   "cancel_notices": 9,
+   "otranspo_within_5min_pct": 84.9,
+   "otranspo_observations": 15705
   },
   {
    "route": "630",
@@ -1224,34 +1224,34 @@
   {
    "route": "5",
    "school": false,
-   "days": 27,
-   "observations": 11304,
-   "bus_minutes": 94350,
+   "days": 28,
+   "observations": 11310,
+   "bus_minutes": 94440,
    "ontime_pct": 67.6,
    "late_pct": 20.3,
-   "early_pct": 12.2,
+   "early_pct": 12.1,
    "within_5min_pct": 78.2,
    "mean_delay_min": 3.1,
-   "cancelled": 30,
-   "cancel_notices": 55,
-   "otranspo_within_5min_pct": 80.7,
-   "otranspo_observations": 73374
+   "cancelled": 29,
+   "cancel_notices": 52,
+   "otranspo_within_5min_pct": 80.8,
+   "otranspo_observations": 69299
   },
   {
    "route": "80",
    "school": false,
-   "days": 27,
-   "observations": 16598,
-   "bus_minutes": 147000,
-   "ontime_pct": 58.3,
+   "days": 28,
+   "observations": 16611,
+   "bus_minutes": 147195,
+   "ontime_pct": 58.4,
    "late_pct": 20.2,
    "early_pct": 21.4,
    "within_5min_pct": 76.9,
    "mean_delay_min": 2.4,
-   "cancelled": 8,
-   "cancel_notices": 42,
-   "otranspo_within_5min_pct": 79.6,
-   "otranspo_observations": 147156
+   "cancelled": 7,
+   "cancel_notices": 40,
+   "otranspo_within_5min_pct": 79.5,
+   "otranspo_observations": 138854
   },
   {
    "route": "676",
@@ -1282,8 +1282,8 @@
    "mean_delay_min": 3.0,
    "cancelled": 6,
    "cancel_notices": 21,
-   "otranspo_within_5min_pct": 86.2,
-   "otranspo_observations": 32899
+   "otranspo_within_5min_pct": 85.9,
+   "otranspo_observations": 30676
   },
   {
    "route": "690",
@@ -1320,50 +1320,50 @@
   {
    "route": "10",
    "school": false,
-   "days": 27,
-   "observations": 13772,
-   "bus_minutes": 121765,
+   "days": 28,
+   "observations": 13780,
+   "bus_minutes": 121885,
    "ontime_pct": 61.3,
    "late_pct": 19.3,
    "early_pct": 19.4,
    "within_5min_pct": 78.3,
    "mean_delay_min": 2.4,
-   "cancelled": 32,
-   "cancel_notices": 68,
-   "otranspo_within_5min_pct": 77.4,
-   "otranspo_observations": 86872
+   "cancelled": 31,
+   "cancel_notices": 63,
+   "otranspo_within_5min_pct": 77.6,
+   "otranspo_observations": 82238
   },
   {
    "route": "25",
    "school": false,
-   "days": 27,
-   "observations": 13510,
-   "bus_minutes": 119970,
-   "ontime_pct": 69.2,
+   "days": 28,
+   "observations": 13518,
+   "bus_minutes": 120090,
+   "ontime_pct": 69.1,
    "late_pct": 19.3,
    "early_pct": 11.5,
    "within_5min_pct": 80.3,
    "mean_delay_min": 2.8,
-   "cancelled": 14,
-   "cancel_notices": 34,
-   "otranspo_within_5min_pct": 81.3,
-   "otranspo_observations": 118919
+   "cancelled": 13,
+   "cancel_notices": 30,
+   "otranspo_within_5min_pct": 81.2,
+   "otranspo_observations": 112237
   },
   {
    "route": "57",
    "school": false,
-   "days": 27,
-   "observations": 10467,
-   "bus_minutes": 90705,
+   "days": 28,
+   "observations": 10478,
+   "bus_minutes": 90870,
    "ontime_pct": 65.0,
    "late_pct": 19.0,
    "early_pct": 16.0,
    "within_5min_pct": 80.2,
    "mean_delay_min": 2.7,
-   "cancelled": 12,
-   "cancel_notices": 24,
-   "otranspo_within_5min_pct": 78.6,
-   "otranspo_observations": 81736
+   "cancelled": 10,
+   "cancel_notices": 20,
+   "otranspo_within_5min_pct": 79.1,
+   "otranspo_observations": 76933
   },
   {
    "route": "684",
@@ -1394,8 +1394,8 @@
    "mean_delay_min": 2.9,
    "cancelled": 1,
    "cancel_notices": 12,
-   "otranspo_within_5min_pct": 82.4,
-   "otranspo_observations": 14310
+   "otranspo_within_5min_pct": 83.1,
+   "otranspo_observations": 13560
   },
   {
    "route": "234",
@@ -1522,8 +1522,8 @@
    "mean_delay_min": 2.0,
    "cancelled": 2,
    "cancel_notices": 11,
-   "otranspo_within_5min_pct": 82.9,
-   "otranspo_observations": 52782
+   "otranspo_within_5min_pct": 83.4,
+   "otranspo_observations": 49955
   },
   {
    "route": "691",
@@ -1560,34 +1560,34 @@
   {
    "route": "48",
    "school": false,
-   "days": 27,
-   "observations": 10633,
-   "bus_minutes": 82305,
+   "days": 28,
+   "observations": 10636,
+   "bus_minutes": 82350,
    "ontime_pct": 61.6,
    "late_pct": 16.7,
    "early_pct": 21.7,
    "within_5min_pct": 81.5,
    "mean_delay_min": 1.8,
    "cancelled": 11,
-   "cancel_notices": 23,
-   "otranspo_within_5min_pct": 81.4,
-   "otranspo_observations": 93243
+   "cancel_notices": 22,
+   "otranspo_within_5min_pct": 81.7,
+   "otranspo_observations": 88676
   },
   {
    "route": "41",
    "school": false,
-   "days": 27,
-   "observations": 9791,
-   "bus_minutes": 86100,
-   "ontime_pct": 70.0,
+   "days": 28,
+   "observations": 9793,
+   "bus_minutes": 86130,
+   "ontime_pct": 70.1,
    "late_pct": 16.6,
    "early_pct": 13.3,
    "within_5min_pct": 82.9,
    "mean_delay_min": 2.3,
    "cancelled": 15,
    "cancel_notices": 44,
-   "otranspo_within_5min_pct": 82.3,
-   "otranspo_observations": 90541
+   "otranspo_within_5min_pct": 82.5,
+   "otranspo_observations": 85543
   },
   {
    "route": "673",
@@ -1618,8 +1618,8 @@
    "mean_delay_min": 2.4,
    "cancelled": 3,
    "cancel_notices": 14,
-   "otranspo_within_5min_pct": 80.0,
-   "otranspo_observations": 44962
+   "otranspo_within_5min_pct": 79.9,
+   "otranspo_observations": 42602
   },
   {
    "route": "237",
@@ -1633,7 +1633,7 @@
    "within_5min_pct": 82.4,
    "mean_delay_min": 1.7,
    "cancelled": 0,
-   "cancel_notices": 4,
+   "cancel_notices": 3,
    "otranspo_within_5min_pct": null,
    "otranspo_observations": 0
   },
@@ -1673,17 +1673,17 @@
    "route": "44",
    "school": false,
    "days": 27,
-   "observations": 8216,
-   "bus_minutes": 72595,
+   "observations": 8217,
+   "bus_minutes": 72610,
    "ontime_pct": 59.1,
    "late_pct": 15.7,
    "early_pct": 25.3,
    "within_5min_pct": 83.0,
    "mean_delay_min": 2.0,
-   "cancelled": 31,
-   "cancel_notices": 45,
-   "otranspo_within_5min_pct": 82.8,
-   "otranspo_observations": 97008
+   "cancelled": 29,
+   "cancel_notices": 42,
+   "otranspo_within_5min_pct": 83.2,
+   "otranspo_observations": 91616
   },
   {
    "route": "634",
@@ -1744,10 +1744,10 @@
    "early_pct": 23.1,
    "within_5min_pct": 84.4,
    "mean_delay_min": 2.5,
-   "cancelled": 1,
-   "cancel_notices": 2,
-   "otranspo_within_5min_pct": 81.8,
-   "otranspo_observations": 3404
+   "cancelled": 0,
+   "cancel_notices": 1,
+   "otranspo_within_5min_pct": 82.0,
+   "otranspo_observations": 3169
   },
   {
    "route": "637",
@@ -1769,33 +1769,33 @@
    "route": "68",
    "school": false,
    "days": 27,
-   "observations": 9598,
-   "bus_minutes": 90760,
+   "observations": 9602,
+   "bus_minutes": 90820,
    "ontime_pct": 57.2,
    "late_pct": 14.7,
    "early_pct": 28.1,
    "within_5min_pct": 83.8,
    "mean_delay_min": 1.5,
    "cancelled": 21,
-   "cancel_notices": 54,
-   "otranspo_within_5min_pct": 85.4,
-   "otranspo_observations": 125295
+   "cancel_notices": 53,
+   "otranspo_within_5min_pct": 85.2,
+   "otranspo_observations": 118743
   },
   {
    "route": "82",
    "school": false,
-   "days": 27,
-   "observations": 7247,
-   "bus_minutes": 65395,
-   "ontime_pct": 70.0,
+   "days": 28,
+   "observations": 7251,
+   "bus_minutes": 65455,
+   "ontime_pct": 69.9,
    "late_pct": 14.7,
    "early_pct": 15.3,
    "within_5min_pct": 83.8,
    "mean_delay_min": 2.1,
-   "cancelled": 7,
-   "cancel_notices": 27,
-   "otranspo_within_5min_pct": 86.3,
-   "otranspo_observations": 74979
+   "cancelled": 5,
+   "cancel_notices": 25,
+   "otranspo_within_5min_pct": 86.4,
+   "otranspo_observations": 71198
   },
   {
    "route": "117",
@@ -1810,40 +1810,40 @@
    "mean_delay_min": 2.1,
    "cancelled": 0,
    "cancel_notices": 1,
-   "otranspo_within_5min_pct": 83.9,
-   "otranspo_observations": 5607
+   "otranspo_within_5min_pct": 84.8,
+   "otranspo_observations": 5233
   },
   {
    "route": "60",
    "school": false,
    "days": 22,
-   "observations": 4190,
-   "bus_minutes": 30180,
+   "observations": 4191,
+   "bus_minutes": 30195,
    "ontime_pct": 57.9,
    "late_pct": 14.6,
-   "early_pct": 27.6,
+   "early_pct": 27.5,
    "within_5min_pct": 83.4,
    "mean_delay_min": 1.4,
-   "cancelled": 1,
-   "cancel_notices": 28,
-   "otranspo_within_5min_pct": 86.8,
-   "otranspo_observations": 26749
+   "cancelled": 0,
+   "cancel_notices": 25,
+   "otranspo_within_5min_pct": 86.6,
+   "otranspo_observations": 25014
   },
   {
    "route": "85",
    "school": false,
-   "days": 27,
-   "observations": 18975,
-   "bus_minutes": 169740,
+   "days": 28,
+   "observations": 18983,
+   "bus_minutes": 169860,
    "ontime_pct": 62.1,
    "late_pct": 14.5,
    "early_pct": 23.4,
    "within_5min_pct": 84.3,
    "mean_delay_min": 1.7,
-   "cancelled": 24,
-   "cancel_notices": 54,
-   "otranspo_within_5min_pct": 84.6,
-   "otranspo_observations": 167044
+   "cancelled": 23,
+   "cancel_notices": 47,
+   "otranspo_within_5min_pct": 84.5,
+   "otranspo_observations": 158804
   },
   {
    "route": "161",
@@ -1857,41 +1857,41 @@
    "within_5min_pct": 84.9,
    "mean_delay_min": 2.5,
    "cancelled": 6,
-   "cancel_notices": 14,
-   "otranspo_within_5min_pct": 83.6,
-   "otranspo_observations": 59884
+   "cancel_notices": 13,
+   "otranspo_within_5min_pct": 83.8,
+   "otranspo_observations": 56478
   },
   {
    "route": "168",
    "school": false,
-   "days": 27,
-   "observations": 7729,
-   "bus_minutes": 71215,
+   "days": 28,
+   "observations": 7734,
+   "bus_minutes": 71290,
    "ontime_pct": 73.7,
    "late_pct": 14.1,
    "early_pct": 12.2,
    "within_5min_pct": 85.4,
    "mean_delay_min": 2.1,
    "cancelled": 0,
-   "cancel_notices": 21,
-   "otranspo_within_5min_pct": 87.0,
-   "otranspo_observations": 86760
+   "cancel_notices": 20,
+   "otranspo_within_5min_pct": 86.9,
+   "otranspo_observations": 82788
   },
   {
    "route": "86",
    "school": false,
    "days": 27,
-   "observations": 6871,
-   "bus_minutes": 55995,
+   "observations": 6874,
+   "bus_minutes": 56040,
    "ontime_pct": 53.1,
    "late_pct": 14.0,
    "early_pct": 32.9,
    "within_5min_pct": 81.6,
    "mean_delay_min": 1.2,
-   "cancelled": 13,
-   "cancel_notices": 43,
-   "otranspo_within_5min_pct": 83.1,
-   "otranspo_observations": 62624
+   "cancelled": 11,
+   "cancel_notices": 40,
+   "otranspo_within_5min_pct": 83.3,
+   "otranspo_observations": 59419
   },
   {
    "route": "262",
@@ -1912,9 +1912,9 @@
   {
    "route": "61",
    "school": false,
-   "days": 27,
-   "observations": 13978,
-   "bus_minutes": 143060,
+   "days": 28,
+   "observations": 13989,
+   "bus_minutes": 143225,
    "ontime_pct": 56.0,
    "late_pct": 13.7,
    "early_pct": 30.3,
@@ -1923,7 +1923,7 @@
    "cancelled": 20,
    "cancel_notices": 41,
    "otranspo_within_5min_pct": 87.6,
-   "otranspo_observations": 102526
+   "otranspo_observations": 97238
   },
   {
    "route": "647",
@@ -1960,66 +1960,66 @@
   {
    "route": "88",
    "school": false,
-   "days": 27,
-   "observations": 19165,
-   "bus_minutes": 162055,
+   "days": 28,
+   "observations": 19174,
+   "bus_minutes": 162190,
    "ontime_pct": 68.8,
    "late_pct": 13.2,
    "early_pct": 18.0,
    "within_5min_pct": 86.3,
    "mean_delay_min": 1.7,
-   "cancelled": 37,
-   "cancel_notices": 75,
+   "cancelled": 35,
+   "cancel_notices": 70,
    "otranspo_within_5min_pct": 86.1,
-   "otranspo_observations": 128701
+   "otranspo_observations": 121661
   },
   {
    "route": "90",
    "school": false,
    "days": 27,
-   "observations": 10176,
-   "bus_minutes": 90120,
+   "observations": 10180,
+   "bus_minutes": 90180,
    "ontime_pct": 59.1,
    "late_pct": 13.2,
    "early_pct": 27.7,
-   "within_5min_pct": 85.1,
+   "within_5min_pct": 85.2,
    "mean_delay_min": 1.6,
-   "cancelled": 23,
-   "cancel_notices": 46,
-   "otranspo_within_5min_pct": 86.9,
-   "otranspo_observations": 112203
+   "cancelled": 21,
+   "cancel_notices": 41,
+   "otranspo_within_5min_pct": 86.5,
+   "otranspo_observations": 106239
   },
   {
    "route": "39",
    "school": false,
-   "days": 27,
-   "observations": 8594,
-   "bus_minutes": 89850,
+   "days": 28,
+   "observations": 8596,
+   "bus_minutes": 89880,
    "ontime_pct": 72.9,
    "late_pct": 13.1,
    "early_pct": 14.0,
    "within_5min_pct": 86.2,
    "mean_delay_min": 2.3,
-   "cancelled": 12,
-   "cancel_notices": 55,
-   "otranspo_within_5min_pct": 80.7,
-   "otranspo_observations": 67931
+   "cancelled": 11,
+   "cancel_notices": 51,
+   "otranspo_within_5min_pct": 81.4,
+   "otranspo_observations": 64463
   },
   {
    "route": "63",
    "school": false,
-   "days": 27,
-   "observations": 16264,
-   "bus_minutes": 134220,
+   "days": 28,
+   "observations": 16278,
+   "bus_minutes": 134430,
    "ontime_pct": 58.2,
    "late_pct": 13.1,
    "early_pct": 28.7,
    "within_5min_pct": 82.2,
    "mean_delay_min": 1.0,
-   "cancelled": 8,
-   "cancel_notices": 23,
+   "cancelled": 7,
+   "cancel_notices": 19,
    "otranspo_within_5min_pct": 86.3,
-   "otranspo_observations": 86077
+   "otranspo_observations": 81472
   },
   {
    "route": "622",
@@ -2041,17 +2041,17 @@
    "route": "35",
    "school": false,
    "days": 27,
-   "observations": 6027,
-   "bus_minutes": 50905,
+   "observations": 6028,
+   "bus_minutes": 50920,
    "ontime_pct": 62.3,
    "late_pct": 12.7,
    "early_pct": 25.0,
    "within_5min_pct": 85.1,
    "mean_delay_min": 1.4,
-   "cancelled": 2,
-   "cancel_notices": 20,
-   "otranspo_within_5min_pct": 86.7,
-   "otranspo_observations": 48795
+   "cancelled": 1,
+   "cancel_notices": 19,
+   "otranspo_within_5min_pct": 87.2,
+   "otranspo_observations": 46318
   },
   {
    "route": "698",
@@ -2080,10 +2080,10 @@
    "early_pct": 28.6,
    "within_5min_pct": 71.4,
    "mean_delay_min": -0.8,
-   "cancelled": 2,
-   "cancel_notices": 3,
-   "otranspo_within_5min_pct": 89.9,
-   "otranspo_observations": 17518
+   "cancelled": 1,
+   "cancel_notices": 1,
+   "otranspo_within_5min_pct": 89.5,
+   "otranspo_observations": 16687
   },
   {
    "route": "641",
@@ -2104,18 +2104,18 @@
   {
    "route": "98",
    "school": false,
-   "days": 27,
-   "observations": 9828,
-   "bus_minutes": 82310,
-   "ontime_pct": 66.3,
+   "days": 28,
+   "observations": 9832,
+   "bus_minutes": 82370,
+   "ontime_pct": 66.2,
    "late_pct": 12.4,
    "early_pct": 21.4,
    "within_5min_pct": 86.7,
    "mean_delay_min": 1.6,
-   "cancelled": 30,
-   "cancel_notices": 66,
-   "otranspo_within_5min_pct": 86.8,
-   "otranspo_observations": 85252
+   "cancelled": 29,
+   "cancel_notices": 64,
+   "otranspo_within_5min_pct": 86.6,
+   "otranspo_observations": 80676
   },
   {
    "route": "45",
@@ -2128,10 +2128,10 @@
    "early_pct": 13.1,
    "within_5min_pct": 87.6,
    "mean_delay_min": 1.9,
-   "cancelled": 18,
-   "cancel_notices": 31,
-   "otranspo_within_5min_pct": 93.0,
-   "otranspo_observations": 18718
+   "cancelled": 14,
+   "cancel_notices": 25,
+   "otranspo_within_5min_pct": 92.8,
+   "otranspo_observations": 17740
   },
   {
    "route": "26",
@@ -2147,23 +2147,23 @@
    "cancelled": 1,
    "cancel_notices": 20,
    "otranspo_within_5min_pct": 87.9,
-   "otranspo_observations": 6336
+   "otranspo_observations": 5908
   },
   {
    "route": "74",
    "school": false,
    "days": 27,
-   "observations": 14833,
-   "bus_minutes": 122485,
+   "observations": 14834,
+   "bus_minutes": 122500,
    "ontime_pct": 63.8,
    "late_pct": 11.5,
    "early_pct": 24.7,
    "within_5min_pct": 87.5,
    "mean_delay_min": 1.3,
-   "cancelled": 16,
-   "cancel_notices": 34,
-   "otranspo_within_5min_pct": 88.0,
-   "otranspo_observations": 67341
+   "cancelled": 15,
+   "cancel_notices": 30,
+   "otranspo_within_5min_pct": 88.2,
+   "otranspo_observations": 63552
   },
   {
    "route": "116",
@@ -2178,8 +2178,8 @@
    "mean_delay_min": 1.5,
    "cancelled": 1,
    "cancel_notices": 8,
-   "otranspo_within_5min_pct": 89.9,
-   "otranspo_observations": 19614
+   "otranspo_within_5min_pct": 90.0,
+   "otranspo_observations": 18716
   },
   {
    "route": "66",
@@ -2193,9 +2193,9 @@
    "within_5min_pct": 86.5,
    "mean_delay_min": 1.3,
    "cancelled": 1,
-   "cancel_notices": 6,
-   "otranspo_within_5min_pct": 85.8,
-   "otranspo_observations": 7164
+   "cancel_notices": 5,
+   "otranspo_within_5min_pct": 86.0,
+   "otranspo_observations": 6730
   },
   {
    "route": "670",
@@ -2216,18 +2216,18 @@
   {
    "route": "40",
    "school": false,
-   "days": 27,
-   "observations": 9016,
-   "bus_minutes": 80925,
+   "days": 28,
+   "observations": 9023,
+   "bus_minutes": 81030,
    "ontime_pct": 63.6,
    "late_pct": 10.3,
    "early_pct": 26.1,
    "within_5min_pct": 87.0,
    "mean_delay_min": 1.1,
-   "cancelled": 29,
-   "cancel_notices": 58,
-   "otranspo_within_5min_pct": 89.3,
-   "otranspo_observations": 85031
+   "cancelled": 28,
+   "cancel_notices": 56,
+   "otranspo_within_5min_pct": 89.2,
+   "otranspo_observations": 80775
   },
   {
    "route": "36",
@@ -2241,25 +2241,25 @@
    "within_5min_pct": 89.0,
    "mean_delay_min": 1.4,
    "cancelled": 4,
-   "cancel_notices": 12,
+   "cancel_notices": 11,
    "otranspo_within_5min_pct": 88.3,
-   "otranspo_observations": 45806
+   "otranspo_observations": 43474
   },
   {
    "route": "99",
    "school": false,
-   "days": 27,
-   "observations": 4419,
-   "bus_minutes": 42185,
+   "days": 28,
+   "observations": 4420,
+   "bus_minutes": 42200,
    "ontime_pct": 66.9,
    "late_pct": 10.1,
-   "early_pct": 22.9,
+   "early_pct": 23.0,
    "within_5min_pct": 88.6,
    "mean_delay_min": 1.4,
    "cancelled": 6,
    "cancel_notices": 17,
    "otranspo_within_5min_pct": 86.2,
-   "otranspo_observations": 32820
+   "otranspo_observations": 31152
   },
   {
    "route": "153",
@@ -2274,8 +2274,8 @@
    "mean_delay_min": 2.1,
    "cancelled": 0,
    "cancel_notices": 3,
-   "otranspo_within_5min_pct": 92.0,
-   "otranspo_observations": 5594
+   "otranspo_within_5min_pct": 91.7,
+   "otranspo_observations": 5280
   },
   {
    "route": "222",
@@ -2288,8 +2288,8 @@
    "early_pct": 40.8,
    "within_5min_pct": 87.0,
    "mean_delay_min": 0.3,
-   "cancelled": 1,
-   "cancel_notices": 1,
+   "cancelled": 0,
+   "cancel_notices": 0,
    "otranspo_within_5min_pct": null,
    "otranspo_observations": 0
   },
@@ -2304,8 +2304,8 @@
    "early_pct": 46.3,
    "within_5min_pct": 80.8,
    "mean_delay_min": -0.2,
-   "cancelled": 31,
-   "cancel_notices": 47,
+   "cancelled": 30,
+   "cancel_notices": 46,
    "otranspo_within_5min_pct": null,
    "otranspo_observations": 0
   },
@@ -2328,18 +2328,18 @@
   {
    "route": "105",
    "school": false,
-   "days": 27,
-   "observations": 6597,
-   "bus_minutes": 72740,
-   "ontime_pct": 60.5,
+   "days": 28,
+   "observations": 6604,
+   "bus_minutes": 72845,
+   "ontime_pct": 60.4,
    "late_pct": 9.0,
-   "early_pct": 30.5,
+   "early_pct": 30.6,
    "within_5min_pct": 89.1,
    "mean_delay_min": 0.9,
    "cancelled": 4,
-   "cancel_notices": 23,
-   "otranspo_within_5min_pct": 90.8,
-   "otranspo_observations": 51302
+   "cancel_notices": 20,
+   "otranspo_within_5min_pct": 90.9,
+   "otranspo_observations": 48787
   },
   {
    "route": "47",
@@ -2354,8 +2354,8 @@
    "mean_delay_min": 1.6,
    "cancelled": 0,
    "cancel_notices": 6,
-   "otranspo_within_5min_pct": 84.7,
-   "otranspo_observations": 9363
+   "otranspo_within_5min_pct": 84.2,
+   "otranspo_observations": 8723
   },
   {
    "route": "67",
@@ -2369,25 +2369,25 @@
    "within_5min_pct": 90.3,
    "mean_delay_min": 1.2,
    "cancelled": 0,
-   "cancel_notices": 9,
-   "otranspo_within_5min_pct": 93.0,
-   "otranspo_observations": 26592
+   "cancel_notices": 8,
+   "otranspo_within_5min_pct": 93.2,
+   "otranspo_observations": 25276
   },
   {
    "route": "75",
    "school": false,
-   "days": 27,
-   "observations": 22879,
-   "bus_minutes": 212365,
+   "days": 28,
+   "observations": 22884,
+   "bus_minutes": 212440,
    "ontime_pct": 68.6,
    "late_pct": 8.6,
    "early_pct": 22.8,
    "within_5min_pct": 90.5,
    "mean_delay_min": 1.0,
    "cancelled": 20,
-   "cancel_notices": 84,
-   "otranspo_within_5min_pct": 91.2,
-   "otranspo_observations": 117058
+   "cancel_notices": 80,
+   "otranspo_within_5min_pct": 91.1,
+   "otranspo_observations": 111101
   },
   {
    "route": "138",
@@ -2400,17 +2400,17 @@
    "early_pct": 14.6,
    "within_5min_pct": 90.5,
    "mean_delay_min": 1.4,
-   "cancelled": 1,
-   "cancel_notices": 19,
-   "otranspo_within_5min_pct": 88.4,
-   "otranspo_observations": 19847
+   "cancelled": 0,
+   "cancel_notices": 17,
+   "otranspo_within_5min_pct": 88.0,
+   "otranspo_observations": 18762
   },
   {
    "route": "38",
    "school": false,
    "days": 27,
-   "observations": 4593,
-   "bus_minutes": 43855,
+   "observations": 4594,
+   "bus_minutes": 43870,
    "ontime_pct": 66.7,
    "late_pct": 8.1,
    "early_pct": 25.2,
@@ -2418,24 +2418,24 @@
    "mean_delay_min": 0.8,
    "cancelled": 1,
    "cancel_notices": 16,
-   "otranspo_within_5min_pct": 91.4,
-   "otranspo_observations": 42483
+   "otranspo_within_5min_pct": 91.3,
+   "otranspo_observations": 40346
   },
   {
    "route": "112",
    "school": false,
    "days": 27,
-   "observations": 4489,
-   "bus_minutes": 40885,
+   "observations": 4490,
+   "bus_minutes": 40900,
    "ontime_pct": 66.8,
    "late_pct": 8.1,
-   "early_pct": 25.2,
+   "early_pct": 25.1,
    "within_5min_pct": 91.0,
    "mean_delay_min": 0.9,
    "cancelled": 7,
-   "cancel_notices": 23,
-   "otranspo_within_5min_pct": 91.7,
-   "otranspo_observations": 57787
+   "cancel_notices": 22,
+   "otranspo_within_5min_pct": 91.6,
+   "otranspo_observations": 54951
   },
   {
    "route": "173",
@@ -2448,10 +2448,10 @@
    "early_pct": 12.2,
    "within_5min_pct": 91.2,
    "mean_delay_min": 1.4,
-   "cancelled": 2,
-   "cancel_notices": 12,
-   "otranspo_within_5min_pct": 93.7,
-   "otranspo_observations": 38681
+   "cancelled": 1,
+   "cancel_notices": 10,
+   "otranspo_within_5min_pct": 93.8,
+   "otranspo_observations": 36730
   },
   {
    "route": "602",
@@ -2481,9 +2481,9 @@
    "within_5min_pct": 89.4,
    "mean_delay_min": 0.3,
    "cancelled": 16,
-   "cancel_notices": 34,
+   "cancel_notices": 33,
    "otranspo_within_5min_pct": 87.4,
-   "otranspo_observations": 33806
+   "otranspo_observations": 31848
   },
   {
    "route": "221",
@@ -2505,8 +2505,8 @@
    "route": "189",
    "school": false,
    "days": 27,
-   "observations": 3054,
-   "bus_minutes": 27050,
+   "observations": 3056,
+   "bus_minutes": 27080,
    "ontime_pct": 69.3,
    "late_pct": 7.0,
    "early_pct": 23.7,
@@ -2514,8 +2514,8 @@
    "mean_delay_min": 0.8,
    "cancelled": 1,
    "cancel_notices": 9,
-   "otranspo_within_5min_pct": 90.8,
-   "otranspo_observations": 45290
+   "otranspo_within_5min_pct": 91.0,
+   "otranspo_observations": 42629
   },
   {
    "route": "627",
@@ -2561,9 +2561,9 @@
    "within_5min_pct": 86.4,
    "mean_delay_min": -0.2,
    "cancelled": 5,
-   "cancel_notices": 16,
-   "otranspo_within_5min_pct": 90.9,
-   "otranspo_observations": 39107
+   "cancel_notices": 15,
+   "otranspo_within_5min_pct": 90.7,
+   "otranspo_observations": 37061
   },
   {
    "route": "649",
@@ -2658,8 +2658,8 @@
    "mean_delay_min": 0.1,
    "cancelled": 0,
    "cancel_notices": 0,
-   "otranspo_within_5min_pct": 94.1,
-   "otranspo_observations": 1976
+   "otranspo_within_5min_pct": 93.7,
+   "otranspo_observations": 1844
   },
   {
    "route": "526",
@@ -2681,17 +2681,17 @@
    "route": "93",
    "school": false,
    "days": 27,
-   "observations": 1648,
-   "bus_minutes": 17390,
+   "observations": 1649,
+   "bus_minutes": 17405,
    "ontime_pct": 68.0,
    "late_pct": 3.5,
    "early_pct": 28.5,
    "within_5min_pct": 96.1,
    "mean_delay_min": 0.3,
-   "cancelled": 7,
-   "cancel_notices": 27,
-   "otranspo_within_5min_pct": 95.8,
-   "otranspo_observations": 28467
+   "cancelled": 6,
+   "cancel_notices": 25,
+   "otranspo_within_5min_pct": 95.9,
+   "otranspo_observations": 27054
   },
   {
    "route": "197",
@@ -2706,8 +2706,8 @@
    "mean_delay_min": 0.1,
    "cancelled": 0,
    "cancel_notices": 8,
-   "otranspo_within_5min_pct": 93.6,
-   "otranspo_observations": 5604
+   "otranspo_within_5min_pct": 93.4,
+   "otranspo_observations": 5298
   },
   {
    "route": "633",
@@ -2756,22 +2756,6 @@
    "cancel_notices": 1,
    "otranspo_within_5min_pct": null,
    "otranspo_observations": 0
-  },
-  {
-   "route": "84",
-   "school": false,
-   "days": 0,
-   "observations": 0,
-   "bus_minutes": 0,
-   "ontime_pct": null,
-   "late_pct": null,
-   "early_pct": null,
-   "within_5min_pct": null,
-   "mean_delay_min": null,
-   "cancelled": 0,
-   "cancel_notices": 1,
-   "otranspo_within_5min_pct": 97.8,
-   "otranspo_observations": 2015
   }
  ]
 }
