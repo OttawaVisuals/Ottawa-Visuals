@@ -176,6 +176,28 @@ a.pl-link:hover{color:var(--accent);border-bottom-color:var(--accent);}
 .rink-wrap canvas{max-width:100%;height:auto;}
 .rink-legend{display:flex;align-items:center;gap:8px;margin-top:12px;font-family:var(--font-mono);font-size:10px;color:var(--ink-3);}
 .rink-legend .bar{height:8px;flex:1;max-width:200px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--accent));}
+/* ── HOME: STANDINGS AND GAMES ─────────────────────────────────── */
+.season-now{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:start;}
+.season-now-games{display:grid;gap:10px;min-width:0;}
+.season-now .table-scroll{overflow-x:auto;}
+.nm-code{display:none;}
+.season-game{display:grid;grid-template-columns:78px minmax(0,1fr);gap:4px 10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px;}
+.season-game:last-child{border-bottom:none;}
+.season-game .game-date{grid-row:auto;color:var(--ink-2);}
+.game-sides{display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;}
+.game-side{display:inline-flex;align-items:center;gap:5px;color:var(--ink);font-variant-numeric:tabular-nums;}
+.game-side:hover span{text-decoration:underline;}
+.game-side img{width:18px;height:18px;object-fit:contain;border-radius:3px;}
+.game-side b{font-weight:400;}
+.game-side.won,.game-side.won b{font-weight:700;}
+.game-at,.game-tag{color:var(--ink-2);font-size:11.5px;}
+.game-tag{font-family:var(--font-mono);font-size:10.5px;}
+@media (max-width:1000px){ .season-now{grid-template-columns:minmax(0,1fr);} .season-now-games{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;} }
+@media (max-width:640px){
+  .season-now-games{grid-template-columns:minmax(0,1fr);}
+  .season-now .nm-full{display:none;} .season-now .nm-code{display:inline;}
+  .season-now .tbl th,.season-now .tbl td{padding-left:4px;padding-right:4px;}
+}
 /* ── FORECAST ──────────────────────────────────────────────────── */
 .game-list{display:flex;flex-direction:column;}
 .game-row{display:grid;grid-template-columns:62px 1fr;gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px;align-items:center;}

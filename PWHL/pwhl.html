@@ -23,7 +23,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="pwhl-teams.js?v=usability-1"></script>
 <script src="pwhl-core.js?v=nav-20261027"></script>
-<script src="pwhl-sections.js?v=awards-extras-1"></script>
+<script src="pwhl-sections.js?v=season-first-1"></script>
 <script>
 // Apply theme before render to avoid a wrong-theme flash.
 (function(){
@@ -33,7 +33,7 @@
 })();
 </script>
 <link rel="stylesheet" href="pwhl-facts.css?v=facts-3">
-<link rel="stylesheet" href="pwhl.css?v=a11y-20261103">
+<link rel="stylesheet" href="pwhl.css?v=season-first-1">
 <!-- Shared Retrofit-style theme: re-points this page's tokens + top bar; adds light/dark/colour-blind switch -->
 <link rel="stylesheet" href="../assets/site-theme.css?v=a11y-20261103">
 <script src="../assets/site-theme.js?v=share-20261103"></script>
@@ -56,6 +56,54 @@
   <div id="load-error">Could not load this page. Check your connection and try again.</div>
 
   <div id="app" style="display:none;flex-direction:column;gap:30px;">
+    <div class="section" id="season-now">
+      <div class="section-head">
+        <div>
+          <h2 class="ov-section-marker" style="--ov-marker-art:url('../Wealth/assets/distribution.webp');">Standings and games</h2>
+          <p>RW = regulation wins; OTW/SOW = overtime/shootout wins; L = regulation losses. Points: 3 per RW, 2 per OTW/SOW, 1 per OTL/SOL. The season you pick follows you to every page.</p>
+        </div>
+        <div class="season-picker">
+          <select id="season-select" class="ov-select" aria-label="Season"></select>
+        </div>
+      </div>
+      <div class="season-now">
+        <div class="card">
+          <div class="card-title" id="standings-title">Standings</div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="League standings"><table class="tbl" id="standings-table"></table></div>
+        </div>
+        <div class="season-now-games">
+          <div class="card">
+            <h3 class="card-title">Latest results</h3>
+            <div class="game-list" id="latest-results"></div>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Next games</h3>
+            <div class="game-list" id="next-games"></div>
+          </div>
+        </div>
+      </div>
+      <p class="note" id="games-note"></p>
+      <div class="card">
+        <div class="card-title">Goals for vs. against</div>
+        <div class="cw"><canvas id="chart-goals"></canvas></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="ov-section-marker" style="--ov-marker-art:url('../Wealth/assets/distribution.webp');">Player leaders</h2>
+          <p>Top 15 by category, selected season, in team colours. Traded players' club totals are combined. Minimum 5 games played for
+             faceoff %. Click a bar for that player's page.</p>
+        </div>
+        <div class="tabs" id="leader-tabs"></div>
+      </div>
+      <div class="card">
+        <div class="card-title" id="leaders-chart-title">Points</div>
+        <div class="cw-lg"><canvas id="chart-leaders"></canvas></div>
+      </div>
+    </div>
+
     <div class="section" id="did-you-know">
       <div class="section-head"><div><h2 class="ov-section-marker" style="--ov-marker-art:url('../assets/report-art/hockey.webp');">Did you know?</h2>
         <p>Oddities pulled from the data: where players grew up, how far they travel, and who has played for the most clubs. Click one to dig in.</p></div></div>
@@ -73,45 +121,8 @@
       <p class="note">Cumulative totals across completed regular-season, preseason and playoff games. Attendance counts reported visits; player ice time sums individual players' logged time.</p>
       <div class="card season-summary-card">
         <div class="card-title">Season-by-season league summary</div>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="League standings"><table class="tbl" id="season-summary-table"></table></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Season-by-season summary"><table class="tbl" id="season-summary-table"></table></div>
         <p class="note">Season totals use completed games and player game logs. Player counts are unique players with logs in each season; attendance adds reported visits, and missing attendance is unavailable.</p>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-head">
-        <div>
-          <h2 class="ov-section-marker" style="--ov-marker-art:url('../Wealth/assets/distribution.webp');">Standings</h2>
-          <p>RW = regulation wins; OTW/SOW = overtime/shootout wins; L = regulation losses. Points: 3 per RW, 2 per OTW/SOW, 1 per OTL/SOL. The season you pick follows you to every page.</p>
-        </div>
-        <div class="season-picker">
-          <select id="season-select" class="ov-select" aria-label="Season"></select>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-title">Standings</div>
-          <div style="overflow-x:auto;"><table class="tbl" id="standings-table"></table></div>
-        </div>
-        <div class="card">
-          <div class="card-title">Goals for vs. against</div>
-          <div class="cw"><canvas id="chart-goals"></canvas></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-head">
-        <div>
-          <h2 class="ov-section-marker" style="--ov-marker-art:url('../Wealth/assets/distribution.webp');">Player leaders</h2>
-          <p>Top 15 by category, selected season, in team colours. Traded players' club totals are combined. Minimum 5 games played for
-             faceoff %. Click a bar for that player's page.</p>
-        </div>
-        <div class="tabs" id="leader-tabs"></div>
-      </div>
-      <div class="card">
-        <div class="card-title" id="leaders-chart-title">Points</div>
-        <div class="cw-lg"><canvas id="chart-leaders"></canvas></div>
       </div>
     </div>
 
@@ -160,7 +171,7 @@ function renderHomeSeason(sid) {
   renderGoalsChart(sid);
   renderLeaders(sid, currentLeaderStat);
 }
-PWHL.load(['meta', 'standings', 'leaders', 'games', 'bracket', 'awards', 'overview'], { overview:'season-summary-v1', awards:'awards-extras-1' }).then(() => {
+PWHL.load(['meta', 'standings', 'leaders', 'games', 'elo', 'bracket', 'awards', 'overview'], { overview:'season-summary-v1', awards:'awards-extras-1' }).then(() => {
   PWHL.fillHeader();
   document.getElementById('app').style.display = 'flex';
   window.homeFacts(document.getElementById('did-you-know-body'));
@@ -168,6 +179,7 @@ PWHL.load(['meta', 'standings', 'leaders', 'games', 'bracket', 'awards', 'overvi
   buildLeaderTabs();
   buildBracketTabs();
   PWHL.seasonSelect(document.getElementById('season-select'), PWHL.statSeasons(), renderHomeSeason);
+  renderSeasonGames();
   renderOverview();
   renderHomeSeason(currentSeasonId);
   renderBracket(currentBracketSeasonId);

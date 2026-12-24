@@ -44,6 +44,8 @@ function renderOverview() {
 function renderStandingsTable(seasonId) {
   const teams = STANDINGS[seasonId] || [];
   const table = document.getElementById('standings-table');
+  const title = document.getElementById('standings-title');
+  if (title) title.textContent = seasonName(seasonId);
   table.innerHTML = `
     <thead><tr>
       <th>#</th><th>Team</th><th>GP</th><th>RW</th><th>OTW</th><th>SOW</th><th>L</th><th>OTL</th><th>SOL</th><th>PTS</th><th>GF</th><th>GA</th>
@@ -52,12 +54,44 @@ function renderStandingsTable(seasonId) {
       ${teams.map(t => `
         <tr>
           <td class="rank-badge">${t.rank ?? '—'}</td>
-          <td class="team-stripe" style="--tc:${teamColor(t.code)}"><a href="${teamHref(t.code)}" class="team-cell">${PWHL.image(t.logo)}<span>${esc(t.name || t.code)}</span></a></td>
+          <td class="team-stripe" style="--tc:${teamColor(t.code)}"><a href="${teamHref(t.code)}" class="team-cell" aria-label="${esc(t.name || t.code)}">${PWHL.image(t.logo)}<span class="nm-full">${esc(t.name || t.code)}</span><span class="nm-code">${esc(t.code || t.name)}</span></a></td>
           <td>${fmt(t.gp)}</td><td>${fmt(t.w)}</td><td>${fmt(t.otw || 0)}</td><td>${fmt(t.sow || 0)}</td><td>${fmt(t.l)}</td>
           <td>${fmt((t.otl||0))}</td><td>${fmt((t.sol||0))}</td>
           <td class="pts-cell">${fmt(t.pts)}</td><td>${fmt(t.gf)}</td><td>${fmt(t.ga)}</td>
         </tr>`).join('')}
     </tbody>`;
+}
+
+// Latest results and next games for the home page. Always the newest games, whichever
+// season is picked. Results come from GAMES; the schedule comes from pwhl_elo.json.
+function renderSeasonGames(today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' })) {
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const iso = text => {  // "Tuesday, December 22, 2026" -> "2026-12-22"
+    const m = /(\w+)\s+(\d+),\s*(\d{4})/.exec(text || '');
+    return m ? `${m[3]}-${String(MONTHS.indexOf(m[1]) + 1).padStart(2, '0')}-${m[2].padStart(2, '0')}` : '';
+  };
+  const day = d => d === today ? 'Today'
+    : new Date(d + 'T12:00:00Z').toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const teams = {};
+  Object.values(META.teams_by_season || {}).forEach(list => list.forEach(t => { teams[t.code] = t; }));
+  const side = (code, score, won) => `<a href="${teamHref(code, META.current_season_id)}" class="game-side${won ? ' won' : ''}">${PWHL.image((teams[code] || {}).logo)}<span>${esc((teams[code] || {}).city || code)}</span>${score == null ? '' : `<b>${fmt(score)}</b>`}</a>`;
+  const row = (g, tag) => `<div class="season-game"><span class="game-date">${esc(day(g.date))}</span>
+    <span class="game-sides">${side(g.away, g.away_score, g.away_score > g.home_score)}<span class="game-at">at</span>${side(g.home, g.home_score, g.home_score > g.away_score)}${tag ? `<span class="game-tag">${esc(tag)}</span>` : ''}</span></div>`;
+
+  const played = Object.values(GAMES).flat()
+    .map(g => ({ id: String(g.game_id), date: iso(g.date), home: g.home_code, away: g.away_code, home_score: g.home_score, away_score: g.away_score, ot: g.ot }))
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const done = new Set(played.map(g => g.id));
+  const schedule = ((ELO && ELO.upcoming) || []).filter(g => !done.has(String(g.game_id)));
+  // Played since the last data refresh, so there is no score yet.
+  const waiting = schedule.filter(g => g.date < today).reverse();
+  document.getElementById('latest-results').innerHTML =
+    waiting.slice(0, 4).map(g => row(g, 'Score not in yet')).join('') + played.slice(0, 5).map(g => row(g, g.ot)).join('');
+  const next = schedule.filter(g => g.date >= today).slice(0, 5);
+  document.getElementById('next-games').innerHTML = next.length ? next.map(g => row(g)).join('')
+    : `<p class="note">${!ELO ? 'The schedule could not be loaded.' : waiting.length ? 'Waiting for the next schedule refresh.' : 'No games on the schedule right now.'}</p>`;
+  document.getElementById('games-note').textContent =
+    `Scores and schedule are refreshed once a day; last refresh ${day(META.generated_at.slice(0, 10))}. OT = overtime, SO = shootout.`;
 }
 
 function renderGoalsChart(seasonId) {
