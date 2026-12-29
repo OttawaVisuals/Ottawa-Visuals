@@ -6,7 +6,7 @@ Topics: municipal property-tax increases (2013–2026), adult transit fares (lat
 
 `data/property-tax.json` is the manually reviewed source of truth: annual increases, commitment type, source URLs, document locations and evidence limitations. `scripts/build_property_tax.py` generates the standalone `promises.html` and downloadable CSV using Python’s standard library. No browser fetch or chart dependency; content remains readable offline and without JavaScript.
 
-Rebuild: `python Promises/scripts/build_property_tax.py`. Validate: `python Promises/scripts/check_property_tax.py` and `node --check Promises/promises.js`.
+Rebuild: `python Promises/scripts/build_property_tax.py` (keeps the existing link-preview tags; run `python assets/build_previews.py` after changing the title or description). Validate: `python Promises/scripts/check_property_tax.py` and `node --check Promises/promises.js`.
 
 The chart uses vertical SVG bars (years on x, increases on y), horizontal 2% and 2.5% references within 2023–2026, and an optional CPI line on the same percentage axis. Controls switch between all years and Sutcliffe’s four budgets; `range=term` and `inflation=0` are shareable URL parameters. All years remain in the exact table/CSV. Native SVG titles give point values; the table provides touch/keyboard access. Narrow screens scroll horizontally.
 

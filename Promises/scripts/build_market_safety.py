@@ -52,7 +52,7 @@ def build():
         path=' '.join('M'+' L'.join(f'{20+(x-xmin)*scale:.2f},{190-(y-ymin)*scale:.2f}' for x,y in ring)+' Z' for ring in polygons)
         outline=f'<svg class="market-boundary" viewBox="0 0 300 220" role="img" aria-labelledby="market-boundary-title"><title id="market-boundary-title">OPS Byward Market neighbourhood boundary</title><path d="{path}"/><text x="20" y="20">North ↑ · neighbourhood outline</text></svg>'
     else:raise ValueError('Expected ArcGIS polygon rings')
-    return f'''<section id="market-safety" class="card" aria-labelledby="market-title"><p class="eyebrow">06 · ByWard Market</p><h2 id="market-title">Safety: what police recorded</h2>
+    return f'''<section id="market-safety" class="card" aria-labelledby="market-title"><p class="eyebrow">06 · ByWard Market</p><h2 id="market-title" class="ov-section-marker" style="--ov-marker-art:url('../assets/report-art/shield.svg');">Safety: what police recorded</h2>
 <div class="promise"><p><strong>The 2022 commitment</strong></p><p>Address ByWard Market safety, including a dedicated neighbourhood team and a storefront operations centre, working with police and community agencies.</p><p class="small">{link('campaign','October 3, 2022 platform coverage')} · No numerical crime-reduction target verified.</p></div>
 <p class="verdict"><strong>OPS reports the operations centre opened in June 2024.</strong> That confirms one promised action; it does not establish that the Market is safer. {link('core')}</p>
 <h3>Reported incidents · 2018–2025</h3><p>Four selected categories, using the same <strong>OPS Byward Market neighbourhood</strong> field for every year. Counts are by the year reported, not necessarily the year an event occurred.</p>

@@ -19,11 +19,11 @@ The manually curated [data/records.json](data/records.json) is the page's source
 Reviewed sources:
 
 1. [LECA legacy hearing directory](https://leca.ca/results-hearings/?wbdisable=true): 17 OPS rows, 16 named officers. LECA describes this as public-complaint hearings under the former Police Services Act, including pre-April 2024 incidents. Linked PDFs reviewed for findings and penalties; scanned operative sections visually checked.
-2. [OPAAC discipline](https://www.policearbitration.gov.on.ca/police-discipline-decisions-rights-2/): four Ottawa matters, 25-007 (Jay), 25-008 (Fortin), 26-013 (Rabiha-Stevens), 26-028 (Hart). Official decision summaries reviewed. Hart cross-checked with OPS's published settlement and consent order.
-3. [OPAAC PSA appeals](https://www.policearbitration.gov.on.ca/en/): Fournier (25-009) and Beric (26-019). Official summaries reviewed; motion and appeal consolidated by proceeding.
+2. [OPAAC discipline](https://opaac.ca/adjudication-decisions/): four Ottawa matters, 25-007 (Jay), 25-008 (Fortin), 26-013 (Rabiha-Stevens), 26-028 (Hart). Official decision summaries reviewed. Hart cross-checked with OPS's published settlement and consent order.
+3. [OPAAC PSA appeals](https://opaac.ca/transitional-police-services-act-appeal-decisions/): Fournier (25-009) and Beric (26-019). Official summaries reviewed; motion and appeal consolidated by proceeding.
 4. [OPS decisions and schedule](https://www.ottawapolice.ca/en/newsroom/disciplinary-hearings-and-decisions/): Hart (duplicate), Grus disposition, Reesor and Patterson scheduled matters. Upcoming dates are as listed on the review date; no unverified allegation details assigned to scheduled matters.
 
-OPAAC pages/PDFs were reviewed using web access. Direct Python requests to its directory returned HTTP 403 during this session. The source-discovery helper therefore may require manual browser follow-up. No access failure was interpreted as zero cases.
+OPAAC pages/PDFs were reviewed using web access. Direct Python requests to its directory returned HTTP 403 during this session. The source-discovery helper therefore may require manual browser follow-up. On December 24, 2026, after the move to opaac.ca, the helper read both OPAAC lists directly. No access failure was interpreted as zero cases.
 
 Names in comparator citations, witnesses, prosecutors and adjudicators are excluded. We do not expand cited historical cases into new entries without reviewing their actual source documents. No independent archive/news inventory is used as evidence for findings. Preserve redactions and omit complainant identities and unnecessary personal/medical details.
 

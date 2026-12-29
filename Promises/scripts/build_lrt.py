@@ -27,7 +27,7 @@ def build():
         writer.writeheader()
         writer.writerows(exports)
     sources = ''.join(f'<li>{link(k,s["title"])}<br><small>{e(s["type"])} · {e(s["locator"])}. {e(s["note"])}</small></li>' for k,s in d['sources'].items())
-    return f'''<section id="lrt-stage2" class="card" aria-labelledby="lrt-title"><p class="eyebrow">05 · Rail expansion</p><h2 id="lrt-title">Stage 2: what opened, what shifted</h2>
+    return f'''<section id="lrt-stage2" class="card" aria-labelledby="lrt-title"><p class="eyebrow">05 · Rail expansion</p><h2 id="lrt-title" class="ov-section-marker" style="--ov-marker-art:url('../Wealth/assets/trend.webp');">Stage 2: what opened, what shifted</h2>
 <div class="promise"><p><strong>The 2022 commitment</strong></p><p>Deliver Phase 2 of LRT.</p><p class="small">{link('campaign','September 22, 2022 platform coverage')} · No explicit delivery deadline in the campaign source reviewed.</p></div>
 <p class="verdict"><strong>South is open; east and west remain pending in the latest dated evidence.</strong></p>
 <p>These timelines separate the schedules inherited near the start of the term from later forecasts and completed milestones. Construction completion and testing do not mean passengers can ride.</p>

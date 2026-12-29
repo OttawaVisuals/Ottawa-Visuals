@@ -44,6 +44,6 @@ test('each curated entry has unique identity, valid dates, explicit outcome and 
   assert.ok(r.sources.length>0);assert.ok(r.officer&&r.appeal_status&&r.summary);
   if(r.outcome==='scheduled'){assert.equal(r.decision_date,'');assert.match(r.hearing_date,/^\d{4}-\d{2}-\d{2}$/);}
   else{assert.match(r.decision_date,/^\d{4}-\d{2}-\d{2}$/);assert.ok(r.decision_date<=data.checked_on);}
-  for(const s of r.sources){assert.ok(s.pages);assert.match(s.url,/^https:\/\/(leca\.ca|www\.policearbitration\.gov\.on\.ca|www\.ottawapolice\.ca)\//);}
+  for(const s of r.sources){assert.ok(s.pages);assert.match(s.url,/^https:\/\/(leca\.ca|opaac\.ca|www\.ottawapolice\.ca)\//);}
  }
 });

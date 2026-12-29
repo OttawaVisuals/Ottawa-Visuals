@@ -2,6 +2,7 @@
 import csv
 import json
 import math
+import re
 import statistics
 from html import escape as e
 from pathlib import Path
@@ -141,12 +142,14 @@ page = f'''<!doctype html>
 <title>Sutcliffe’s 2022 promises · Ottawa Visuals</title>
 <meta name="description" content="Sutcliffe’s 2022 commitments and results: property taxes, transit fares, bus reliability, housing, Stage 2 LRT and ByWard Market safety, with historical trends and source notes.">
 <link rel="icon" href="../assets/img/avatar.png"><script>try{{document.documentElement.dataset.theme=localStorage.getItem('ov-theme')||'light'}}catch(e){{document.documentElement.dataset.theme='light'}}</script>
-<link rel="stylesheet" href="promises.css"><link rel="stylesheet" href="../assets/site-theme.css"><script defer src="../assets/site-theme.js"></script><script defer src="promises.js"></script><script defer src="transit-fares.js"></script><script defer src="bus-reliability.js"></script><script defer src="housing.js"></script><script defer src="market-safety.js"></script>
-</head><body><a class="skip" href="#main">Skip to report</a>
+<link rel="stylesheet" href="promises.css"><link rel="stylesheet" href="../assets/site-theme.css?v=a11y-20261103"><script defer src="../assets/site-theme.js?v=share-20261103"></script>
+<script defer src="../assets/author-credit.js?v=audit-20261103"></script><script defer src="promises.js"></script><script defer src="transit-fares.js"></script><script defer src="bus-reliability.js"></script><script defer src="housing.js"></script><script defer src="market-safety.js"></script>
+<link rel="stylesheet" href="../assets/report-art.css">
+</head><body data-report-art="promises"><a class="skip" href="#main">Skip to report</a>
 <header class="topbar"><a class="brand" href="../index.html"><span>Ottawa Visuals <small>2022 commitments</small></span></a><a href="../index.html">All reports ↗</a></header>
-<main id="main"><header><p class="eyebrow">Mark Sutcliffe · First term, 2022–2026</p><h1>The promises.<br>The years since.</h1><p class="lede">Track the original 2022 campaign commitments against Ottawa’s published results, one topic at a time.</p><p class="small">Reviewed October 24, 2026 · Taxes, fares, bus reliability, housing, Stage 2 LRT &amp; Market safety</p></header>
+<main id="main"><header class="ov-report-hero"><div class="ov-report-copy"><p class="eyebrow">Mark Sutcliffe · First term, 2022–2026</p><h1>The promises.<br>The years since.</h1><p class="lede">Track the original 2022 campaign commitments against Ottawa’s published results, one topic at a time.</p><p class="small">Reviewed October 24, 2026 · Taxes, fares, bus reliability, housing, Stage 2 LRT &amp; Market safety</p></div><img class="ov-report-art" src="../assets/report-art/promises.webp" width="512" height="256" alt="" aria-hidden="true" decoding="async"></header>
 <nav aria-label="On this page"><a href="#property-tax">Property taxes</a><a href="#transit-fares">Transit fares</a><a href="#bus-reliability">Bus reliability</a><a href="#housing">Housing</a><a href="#lrt-stage2">Stage 2 LRT</a><a href="#market-safety">Market safety</a><a href="#method">Sources &amp; method</a><a href="../Budget/budget.html">Explore the budget ↗</a></nav>
-<section id="property-tax" class="card" aria-labelledby="tax-title"><p class="eyebrow">01 · Affordability</p><h2 id="tax-title">Property-tax increases</h2>
+<section id="property-tax" class="card" aria-labelledby="tax-title"><p class="eyebrow">01 · Affordability</p><h2 id="tax-title" class="ov-section-marker" style="--ov-marker-art:url('../Wealth/assets/trend.webp');">Property-tax increases</h2>
 <div class="promise"><p><strong>The 2022 commitment</strong></p><p>Limit increases to <strong>2–2.5% in 2023 and 2024</strong>; <strong>target the same range in 2025 and 2026</strong>.</p><p class="small">Paraphrase of the October 5, 2022 financial framework. {source_link('campaign', 'Read the campaign coverage ↗')}</p></div>
 <p class="verdict"><strong>The 2023–24 commitment was met.</strong> Both years came in at 2.5%. Increases of 3.9% in 2025 and 3.75% in 2026 exceeded the later-year target.</p>
 <p>These are the published <strong>overall municipal increases</strong> in Council-approved budgets. The comparison preserves the distinction between a firm commitment and a later target.</p>
@@ -175,5 +178,10 @@ page = f'''<!doctype html>
 <details><summary>Evidence limits and review process</summary><p>The campaign benchmark comes from reporting published during the 2022 campaign; an archived original platform has not yet been obtained. The campaign article’s opening paragraph contains a conflicting number, while its headline and detailed framework agree on 2–2.5% and distinguish the later target.</p><p>2013–2023 tax increases come from the City’s historical comparison table. The 2024 and 2025 adoption figures are supported by contemporary councillor accounts; 2026 uses the City’s adoption announcement. CPI is retrieved from Statistics Canada tables 18-10-0005-01 and 18-10-0004-01; inputs and response hashes are retained. These are reviewed snapshots, not an automatic feed or independently audited household tax bills. No 2026 reelection promises are included.</p></details>
 <details><summary>Documents and source locations</summary><ol class="source-list">{source_items}</ol><p><a href="README.md">Review and rebuild notes</a></p></details></section>
 </main><footer>Ottawa Visuals · Independent reporting · <a href="../index.html">All reports</a></footer></body></html>'''
-(ROOT / 'promises.html').write_text(page, encoding='utf-8')
+# Link-preview tags belong to assets/build_previews.py; carry them over unchanged.
+output = ROOT / 'promises.html'
+preview = re.search(r'<!-- link preview: .*?<!-- /link preview -->\n', output.read_text(encoding='utf-8'), re.S) if output.exists() else None
+if preview:
+    page = page.replace('<link rel="icon"', preview[0] + '<link rel="icon"', 1)
+output.write_text(page, encoding='utf-8')
 print('Built Promises/promises.html and tax, fare, bus KPI, housing, LRT, Market safety and retained dog-park/building/EV/savings research exports')

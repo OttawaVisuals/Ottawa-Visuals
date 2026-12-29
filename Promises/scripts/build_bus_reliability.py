@@ -106,7 +106,7 @@ def build():
         ('punctuality_less_frequent_routes','2023'):74.5, ('punctuality_less_frequent_routes','2024'):74, ('punctuality_less_frequent_routes','2025'):72,
         ('regularity_frequent_routes','2024'):82, ('regularity_frequent_routes','2025'):82
     }, 'Review the annual summary when observations change'
-    return f'''<section id="bus-reliability" class="card" aria-labelledby="bus-title"><p class="eyebrow">03 · Transit service</p><h2 id="bus-title">Bus reliability</h2>
+    return f'''<section id="bus-reliability" class="card" aria-labelledby="bus-title"><p class="eyebrow">03 · Transit service</p><h2 id="bus-title" class="ov-section-marker" style="--ov-marker-art:url('../Wealth/assets/trend.webp');">Bus reliability</h2>
 <div class="promise"><p><strong>The 2022 commitment</strong></p><p>Improve bus service reliability and modernize routing and schedules for post-pandemic travel.</p><p class="small">Paraphrase of the September 22, 2022 transportation platform coverage. <a href="{CAMPAIGN}">Read the source ↗</a></p></div>
 <p class="verdict"><strong>The available annual KPIs show no sustained improvement.</strong> Service delivered fell from 97.8% in 2023 to 97% in 2025; punctuality fell from 74.5% to 72%. Frequent-route regularity was 82% in both 2024 and 2025.</p>
 <p class="small">This is a performance comparison, not a pass/fail verdict on the whole transit promise. The 2022 commitment did not specify a numerical threshold. These KPIs do not establish the effect of the mayor’s decisions or assess the routing changes themselves.</p>
