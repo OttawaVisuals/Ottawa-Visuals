@@ -5,7 +5,7 @@
  },
  "weekday": {
   "days": 20,
-  "cancel_days": 18,
+  "cancel_days": 19,
   "hours": [
    {
     "hour": 0,
@@ -15,7 +15,7 @@
     "bus_early_pct": 22.6,
     "bus_within_5min_pct": 89.0,
     "punctuality_pct": 68.3,
-    "cancelled_per_day": 0.0
+    "cancelled_per_day": 0.1
    },
    {
     "hour": 1,
@@ -59,13 +59,13 @@
    },
    {
     "hour": 5,
-    "delays_observed": 4468,
-    "bus_ontime_pct": 75.2,
-    "bus_late_pct": 6.5,
-    "bus_early_pct": 18.4,
-    "bus_within_5min_pct": 92.7,
-    "punctuality_pct": 75.1,
-    "cancelled_per_day": 0.8
+    "delays_observed": 4507,
+    "bus_ontime_pct": 75.1,
+    "bus_late_pct": 6.7,
+    "bus_early_pct": 18.2,
+    "bus_within_5min_pct": 92.5,
+    "punctuality_pct": 75.0,
+    "cancelled_per_day": 0.7
    },
    {
     "hour": 6,
@@ -75,7 +75,7 @@
     "bus_early_pct": 18.6,
     "bus_within_5min_pct": 89.2,
     "punctuality_pct": 70.7,
-    "cancelled_per_day": 1.2
+    "cancelled_per_day": 1.1
    },
    {
     "hour": 7,
@@ -85,7 +85,7 @@
     "bus_early_pct": 19.0,
     "bus_within_5min_pct": 82.7,
     "punctuality_pct": 66.1,
-    "cancelled_per_day": 3.0
+    "cancelled_per_day": 2.8
    },
    {
     "hour": 8,
@@ -95,7 +95,7 @@
     "bus_early_pct": 21.1,
     "bus_within_5min_pct": 78.5,
     "punctuality_pct": 61.0,
-    "cancelled_per_day": 2.8
+    "cancelled_per_day": 2.6
    },
    {
     "hour": 9,
@@ -135,7 +135,7 @@
     "bus_early_pct": 19.8,
     "bus_within_5min_pct": 81.8,
     "punctuality_pct": 62.4,
-    "cancelled_per_day": 1.0
+    "cancelled_per_day": 0.9
    },
    {
     "hour": 13,
@@ -165,7 +165,7 @@
     "bus_early_pct": 21.1,
     "bus_within_5min_pct": 73.1,
     "punctuality_pct": 55.0,
-    "cancelled_per_day": 4.8
+    "cancelled_per_day": 4.6
    },
    {
     "hour": 16,
@@ -175,7 +175,7 @@
     "bus_early_pct": 21.1,
     "bus_within_5min_pct": 70.8,
     "punctuality_pct": 52.0,
-    "cancelled_per_day": 6.1
+    "cancelled_per_day": 5.9
    },
    {
     "hour": 17,
@@ -185,7 +185,7 @@
     "bus_early_pct": 19.9,
     "bus_within_5min_pct": 72.1,
     "punctuality_pct": 53.6,
-    "cancelled_per_day": 7.2
+    "cancelled_per_day": 6.9
    },
    {
     "hour": 18,
@@ -195,7 +195,7 @@
     "bus_early_pct": 20.6,
     "bus_within_5min_pct": 75.9,
     "punctuality_pct": 57.7,
-    "cancelled_per_day": 2.1
+    "cancelled_per_day": 2.0
    },
    {
     "hour": 19,
