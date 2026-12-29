@@ -621,28 +621,97 @@
 },
 "fp": "72d321393f3c"
 },
-"30663": {
+"30664": {
 "event": {
 "cause": "a collision",
-"created": "2026-12-29 07:04:00",
+"created": "2026-12-29 07:27:00",
 "cross_street_1": "Findlay Creek",
 "cross_street_2": "Del Zotto",
 "direction": null,
-"event_id": "30663",
+"event_id": "30664",
 "event_type": "INCIDENT",
 "full_closure": false,
 "headline": "Albion lane reductions in both directions between Findlay Creek and Del Zotto due to a collision.",
 "lanes": "lane reductions in both directions",
-"lat": 45.31326,
-"lon": -75.619598,
+"lat": 45.312014,
+"lon": -75.618877,
 "planned_end": null,
 "planned_start": null,
-"priority": "MEDIUM",
+"priority": "UNKNOWN",
 "road": "Albion",
 "source": "city",
-"updated": "2026-12-29 07:04:00"
+"updated": "2026-12-29 07:27:00"
 },
-"fp": "7272caff7c5d"
+"fp": "dcdd9343c9f7"
+},
+"30665": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-29 07:55:00",
+"cross_street_1": "Steeple Hill",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30665",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Fallowfield lane reduction in both directions at Steeple Hill due to a collision.",
+"lanes": "lane reduction in both directions",
+"lat": 45.264752,
+"lon": -75.815228,
+"planned_end": null,
+"planned_start": null,
+"priority": "LOW",
+"road": "Fallowfield",
+"source": "city",
+"updated": "2026-12-29 07:55:00"
+},
+"fp": "3f53d5e06a97"
+},
+"30666": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-29 08:00:00",
+"cross_street_1": "417",
+"cross_street_2": "Last Mile",
+"direction": null,
+"event_id": "30666",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Hunt Club westbound lane reduction between 417 and Last Mile due to a collision.",
+"lanes": "lane reduction",
+"lat": 45.382557,
+"lon": -75.585618,
+"planned_end": null,
+"planned_start": null,
+"priority": "LOW",
+"road": "Hunt Club",
+"source": "city",
+"updated": "2026-12-29 08:00:00"
+},
+"fp": "ce5438e543fa"
+},
+"30667": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-29 08:14:00",
+"cross_street_1": "Mitch Owens",
+"cross_street_2": "Rideau Rd",
+"direction": null,
+"event_id": "30667",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Albion southbound lane reduction between Mitch Owens and Rideau Rd due to a collision.",
+"lanes": "lane reduction",
+"lat": 45.27935,
+"lon": -75.599741,
+"planned_end": null,
+"planned_start": null,
+"priority": "LOW",
+"road": "Albion",
+"source": "city",
+"updated": "2026-12-29 08:15:00"
+},
+"fp": "387acdcdb743"
 }
 }
 }
