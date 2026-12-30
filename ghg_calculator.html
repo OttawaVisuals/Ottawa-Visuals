@@ -30,75 +30,59 @@
 })();
 </script>
 <style>
-  :root{
-    --font-body:"Inter",system-ui,sans-serif;
-    --font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
-    /* light theme (default) */
-    --bg:#F1F3F6; --bg-2:#FFFFFF; --bg-3:#F5F7FA;
-    --line:#DCE1E8; --line-2:#C3CAD4;
-    --ink:#1F2530; --ink-2:#4E586A; --ink-3:#7C8698;
-    --accent:#C9542F; --accent-2:#E06B45;
-    --accent-bg:rgba(201,84,47,0.08); --hl:rgba(201,84,47,0.14);
-    --green:#22885F; --amber:#C98A1F; --red:#D0483A; --blue:#2F6FB4; --purple:#6E62C8;
-  }
-  [data-theme="dark"]{
-    --bg:#0E1117; --bg-2:#161A23; --bg-3:#1D2230;
-    --line:#2A2F3D; --line-2:#383E4E;
-    --ink:#EEF1F7; --ink-2:#B6BDCC; --ink-3:#7A8094;
-    --accent:#E06B45; --accent-2:#F08A66;
-    --accent-bg:rgba(224,107,69,0.12); --hl:rgba(224,107,69,0.18);
-    --green:#2FB584; --amber:#E8A030; --red:#E85A44; --blue:#5B9BE0; --purple:#8F84E8;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:var(--font-body);background:transparent;color:var(--ink);}
-  /* When viewed standalone (not embedded) give the page its own background. */
-  html:not([data-embedded]) body{background:var(--bg);}
+:root{
+  --font-body:"Inter",system-ui,sans-serif;
+  /* colours and display type come from assets/site-theme.css */
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-body);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
 
-  /* Topbar (site-wide chrome) — hidden when embedded in an iframe */
-  .topbar{position:sticky;top:0;z-index:50;background:var(--bg-2);border-bottom:1px solid var(--line);height:48px;display:flex;align-items:center;padding:0 20px;gap:20px;}
-  html[data-embedded] .topbar{display:none;}
-  .brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14.5px;letter-spacing:-0.01em;color:var(--ink);text-decoration:none;}
-  .brand-logo{width:26px;height:26px;border-radius:999px;background:#1F2530;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line-2);}
-  .brand-logo img{width:110%;height:110%;object-fit:cover;filter:invert(1);}
-  [data-theme="dark"] .brand-logo img{filter:none;}
-  .brand small{font-family:var(--font-mono);font-size:9.5px;font-weight:400;color:var(--ink-3);letter-spacing:0.07em;text-transform:uppercase;}
-  .topbar nav{display:flex;gap:2px;}
-  .topbar nav a{padding:5px 9px;color:var(--ink-2);font-size:12.5px;border-radius:6px;text-decoration:none;transition:color .15s,background .15s;}
-  .topbar nav a:hover{color:var(--ink);background:var(--bg-3);}
-  .topbar nav a.active{color:var(--accent);font-weight:600;}
-  .topbar .spacer{flex:1;}
-  .icon-btn{width:30px;height:30px;border-radius:999px;border:1px solid var(--line);background:var(--bg-2);display:grid;place-items:center;color:var(--ink-2);cursor:pointer;transition:border-color .15s,color .15s;}
-  .icon-btn:hover{color:var(--ink);border-color:var(--ink-2);}
-  @media (max-width:720px){ .topbar nav{display:none;} .topbar{padding:0 12px;gap:10px;} }
+/* top bar layout (site-theme.css sets its colours) */
+.topbar{position:sticky;top:0;z-index:60;height:48px;display:flex;align-items:center;padding:0 20px;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-logo{width:28px;height:28px;border-radius:999px;display:grid;place-items:center;overflow:hidden;border:1px solid}
+.brand-logo img{width:110%;height:110%;object-fit:cover}
+.topbar nav{display:flex;gap:2px}
+.topbar nav a{padding:6px 10px;font-size:13px;border-radius:6px;text-decoration:none}
+.spacer{flex:1}
+@media(max-width:720px){.topbar nav{display:none}.topbar{padding:0 12px;gap:10px}}
+.rcard{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.rcard h2{font-size:19px;line-height:1.3;color:var(--ink)}
+.rcard h3{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.eyebrow{font-size:11px;font-weight:600;text-transform:uppercase}
+html[data-embedded] .topbar{display:none}
+html[data-embedded] body{background:transparent}
 
-  .wrap{max-width:860px;margin:0 auto;padding:1.5rem 1rem}
-  h1{font-size:20px;font-weight:700;margin-bottom:4px;color:var(--ink)}
-  .subtitle{font-size:13px;color:var(--ink-3);margin-bottom:1.75rem}
-  .input-row{display:flex;align-items:center;gap:12px;margin-bottom:1.75rem;flex-wrap:wrap}
-  .input-row label{font-size:13px;color:var(--ink-2);white-space:nowrap}
-  .input-row input{width:200px;font-size:18px;font-weight:500;padding:9px 14px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg-3);color:var(--ink);outline:none;font-family:var(--font-mono);transition:border-color .15s,box-shadow .15s}
-  .input-row input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
-  .unit{font-size:14px;color:var(--ink-3);font-family:var(--font-mono)}
-  .section-label{font-size:11px;font-weight:600;letter-spacing:.07em;color:var(--ink-2);text-transform:uppercase;margin-bottom:10px;margin-top:1.75rem}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:10px}
-  .card{background:var(--bg-2);border-radius:8px;padding:16px;border:1px solid var(--line)}
-  .card svg{width:40px;height:40px;display:block;margin-bottom:10px}
-  /* SVG icons carry hardcoded fills; override to tokens so they follow the theme */
-  .card svg path[fill="#1a1a1a"]{fill:var(--ink)}
-  .card svg path[fill="#2563eb"]{fill:var(--blue)}
-  .card svg path[fill="#16a34a"]{fill:var(--green)}
-  .card-label{font-size:12.5px;color:var(--ink-2);margin-bottom:6px;line-height:1.4}
-  .card-value{font-size:22px;font-weight:600;color:var(--ink);line-height:1.2;font-variant-numeric:tabular-nums}
-  .card-sub{font-size:11px;color:var(--ink-3);margin-top:3px;font-family:var(--font-mono)}
-  .card-km{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
-  .card-km .card-value{font-size:16px;color:var(--ink-2)}
-  hr{border:none;border-top:1px solid var(--line);margin:1.75rem 0}
-  .note{font-size:11px;color:var(--ink-3);margin-top:1.5rem;line-height:1.6;font-family:var(--font-mono)}
+.wrap{max-width:1040px;margin:0 auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.input-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.input-row label{font-size:14px;color:var(--ink)}
+.input-row input{width:190px;max-width:100%;font:500 18px var(--font-body);padding:8px 12px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg-3);color:var(--ink)}
+.input-row input::placeholder{color:var(--ink-3)}
+.unit{font-size:14px;color:var(--ink-2)}
+.section-sub{font-size:12px;color:var(--ink-3);margin:2px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.met{background:var(--bg-3);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.met svg{width:40px;height:40px;display:block;margin-bottom:8px}
+/* SVG icons carry hardcoded fills; override to tokens so they follow the theme */
+.met svg path[fill="#1a1a1a"]{fill:var(--ink)}
+.met svg path[fill="#2563eb"]{fill:var(--blue)}
+.met svg path[fill="#16a34a"]{fill:var(--green)}
+.card-label{font-size:13px;color:var(--ink-2);line-height:1.4;margin-bottom:4px}
+.card-value{font-family:var(--font-serif);font-weight:300;font-size:25px;line-height:1.25;letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}
+.card-sub{font-size:12px;color:var(--ink-3)}
+.card-km{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.card-km .card-value{font-size:19px}
+.factors{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:8px;font-size:13px}
+.factors li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);color:var(--ink-2)}
+.factors b{font-weight:600;color:var(--ink);text-align:right}
+@media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.input-row label{flex-basis:100%}.input-row input{width:150px}.factors{grid-template-columns:minmax(0,1fr)}.rcard{padding:14px}.met{padding:12px}}
 </style>
 <!-- Shared Retrofit-style theme: re-points this page's tokens + top bar; adds light/dark/colour-blind switch -->
 <link rel="stylesheet" href="assets/site-theme.css?v=a11y-20261103">
 <script src="assets/site-theme.js?v=share-20261103"></script>
 <script defer src="assets/author-credit.js?v=audit-20261103"></script>
+<link rel="stylesheet" href="assets/report-art.css?v=20261104">
 </head>
 <body>
 
@@ -118,17 +102,24 @@
   <button class="icon-btn" id="theme-toggle" title="Toggle theme" aria-label="Toggle theme"></button>
 </header>
 
-<div class="wrap">
-<div class="input-row">
-    <label for="tco2">GHG emissions</label>
-    <input type="number" id="tco2" min="0" step="any" placeholder="e.g. 100" onkeyup="calc()" onchange="calc()"/>
-    <span class="unit">tCO₂e</span>
-  </div>
+<main class="wrap">
+  <header class="ov-report-hero ov-report-banner"><div class="ov-report-copy">
+    <h1>What do tonnes of emissions look like?</h1>
+    <p>Turn greenhouse gas emissions into car trips, flights, barrels of oil and more.</p>
+  </div><img class="ov-report-art" src="assets/report-art/weather.webp" alt="" width="640" height="320" decoding="async"></header>
 
-  <div class="section-label">Vehicles — round trip St. John's to Vancouver (14,198 km)</div>
+  <section class="rcard input-row" aria-label="Your number">
+    <label for="tco2">GHG emissions</label>
+    <input type="number" id="tco2" min="0" step="any" placeholder="e.g. 100"/>
+    <span class="unit">tonnes (tCO₂e)</span>
+  </section>
+
+  <section class="rcard">
+  <h2>Vehicles</h2>
+  <p class="section-sub">Round trip St. John's to Vancouver (14,198 km)</p>
   <div class="grid">
 
-    <div class="card">
+    <div class="met">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="-5.0 -10.0 110.0 110.0">
         <path fill="#2563eb" d="m25.914 52.742c-4.582 0-8.3125 3.7305-8.3125 8.3125 0 4.5859 3.7305 8.3125 8.3125 8.3125 4.5859 0 8.3125-3.7305 8.3125-8.3125 0-4.582-3.7305-8.3125-8.3125-8.3125zm0 13.09c-2.6328 0-4.7773-2.1445-4.7773-4.7773 0-2.6328 2.1445-4.7773 4.7773-4.7773 2.6328 0 4.7773 2.1445 4.7773 4.7773 0 2.6367-2.1445 4.7773-4.7773 4.7773z"/>
         <path fill="#2563eb" d="m78.363 52.742c-4.582 0-8.3125 3.7305-8.3125 8.3125 0 4.5859 3.7305 8.3125 8.3125 8.3125 4.5859 0 8.3125-3.7305 8.3125-8.3125 0-4.582-3.7266-8.3125-8.3125-8.3125zm0 13.09c-2.6328 0-4.7773-2.1445-4.7773-4.7773 0-2.6328 2.1445-4.7773 4.7773-4.7773 2.6328 0 4.7773 2.1445 4.7773 4.7773 0 2.6367-2.1406 4.7773-4.7773 4.7773z"/>
@@ -143,7 +134,7 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="met">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
         <g transform="translate(-252 -94)">
           <path fill="#2563eb" d="M284 156C284 160.418 280.418 164 276 164 271.582 164 268 160.418 268 156 268 151.582 271.582 148 276 148 280.418 148 284 151.582 284 156Z"/>
@@ -160,7 +151,7 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="met">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
         <g transform="translate(-120 -94)">
           <path fill="#16a34a" d="M161 160C161 163.59 158.09 166.5 154.5 166.5 150.91 166.5 148 163.59 148 160 148 156.41 150.91 153.5 154.5 153.5 158.09 153.5 161 156.41 161 160Z"/>
@@ -177,7 +168,7 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="met">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
         <g transform="translate(-120 -94)">
           <path fill="#16a34a" d="M161 160C161 163.59 158.09 166.5 154.5 166.5 150.91 166.5 148 163.59 148 160 148 156.41 150.91 153.5 154.5 153.5 158.09 153.5 161 156.41 161 160Z"/>
@@ -196,11 +187,14 @@
 
   </div>
 
-  <hr/>
-  <div class="section-label">Other equivalencies</div>
+  </section>
+
+  <section class="rcard">
+  <h2>Other equivalents</h2>
+  <p class="section-sub">Flights are for the whole aircraft, not one passenger</p>
   <div class="grid">
 
-    <div class="card">
+    <div class="met">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
         <g transform="translate(-584 -85)">
           <path fill="#1a1a1a" d="M590 157 674 157 674 161 590 161Z"/>
@@ -212,7 +206,7 @@
       <div class="card-sub">flights</div>
     </div>
 
-    <div class="card">
+    <div class="met">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
         <g transform="translate(-418 -109)">
           <path fill="#1a1a1a" d="M442 149 442 167C440.343 167 439 168.343 439 170 439 171.657 440.343 173 442 173L489 173C490.657 173 492 171.657 492 170 492 168.343 490.657 167 489 167L489 149Z"/>
@@ -225,7 +219,7 @@
       <div class="card-sub">barrels</div>
     </div>
 
-    <div class="card">
+    <div class="met">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
         <g transform="translate(-774 -122)">
           <path fill="#16a34a" d="M851.94 196.61 851.94 188.61 863.69 189.61 855.85 177.55 860.65 178.84 855 170.22 858.49 170.66 850.19 158.59 845.93 164.81 837.45 151.81 842.87 152.49 830 133.48 817.13 152.48 822.55 151.8 813.74 165.32 821.19 163.32 809 182.26 827 178.87 827 191.18C821.08 191.31 815.56 192.6 811.25 195.36 815.25 197.44 819.48 201.01 823.34 207L866 207C862.78 202.91 857.77 199.33 851.94 196.61ZM845.68 165.17 842.76 169.44 838.76 163.29ZM842.46 180.74 836.69 189.61 848 188.61 848 195C842.86 193.057 837.475 191.836 832 191.37L832 178.87Z"/>
@@ -237,7 +231,7 @@
       <div class="card-sub">Central Parks</div>
     </div>
 
-    <div class="card">
+    <div class="met">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
         <path fill="#1a1a1a" d="M20,70C20,75.551,26.036,80.394,35,82.988L35,90L65,90L65,82.988C73.964,80.394,80,75.551,80,70L80,55L20,55L20,70Z"/>
         <path fill="#1a1a1a" d="M80,40C80,34.449,73.964,29.606,65,27.012L65,15C66.381,15,67.5,13.881,67.5,12.5C67.5,11.119,66.381,10,65,10L35,10C33.619,10,32.5,11.119,32.5,12.5C32.5,13.881,33.619,15,35,15L35,27.012C26.036,29.606,20,34.449,20,40L20,50L80,50L80,40ZM60,25.857C57.623,25.437,55.109,25.164,52.5,25.056L52.5,20L55,20L56.667,15L60,15L60,25.857ZM40,15L43.333,15L45,20L47.5,20L47.5,25.056C44.891,25.164,42.377,25.437,40,25.857L40,15Z"/>
@@ -249,8 +243,23 @@
 
   </div>
 
-  <p class="note">Emission factors: Ford F-150 256.6 gCO₂e/km · Honda Civic 149.6 gCO₂e/km · Hyundai Ioniq AB 139.8 gCO₂e/km · Hyundai Ioniq ON 6.2 gCO₂e/km · Flight St. John's–Vancouver 75.72 tCO₂e/flight · Oil 2.3 tCO₂e/barrel · Forest 1,686 tCO₂e/Central Park/year · Propane cylinder 0.0244 tCO₂e/cylinder</p>
-</div>
+  </section>
+
+  <section class="rcard">
+  <h2>Emission factors</h2>
+  <ul class="factors">
+    <li>Ford F-150 <b>256.6 gCO₂e/km</b></li>
+    <li>Honda Civic <b>149.6 gCO₂e/km</b></li>
+    <li>Hyundai Ioniq (Alberta) <b>139.8 gCO₂e/km</b></li>
+    <li>Hyundai Ioniq (Ontario) <b>6.2 gCO₂e/km</b></li>
+    <li>Flight St. John's–Vancouver <b>75.72 tCO₂e/flight</b></li>
+    <li>Oil <b>0.43 tCO₂/barrel</b></li>
+    <li>Forest, per Central Park <b>1,686 tCO₂e/year</b></li>
+    <li>Propane cylinder <b>0.0244 tCO₂e/cylinder</b></li>
+  </ul>
+  <p class="section-sub" style="margin:10px 0 0">Oil factor: <a href="https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references">US EPA</a>, checked December 30, 2026.</p>
+  </section>
+</main>
 
 <script>
 var TRIP_KM = 14198;
@@ -286,7 +295,7 @@ function calc() {
   }
 
   set("o0-val", fmt(tco2 > 0 ? tco2 / 75.72266667 : 0));
-  set("o1-val", fmt(tco2 > 0 ? tco2 / 2.3 : 0));
+  set("o1-val", fmt(tco2 > 0 ? tco2 / 0.43 : 0));
   set("o2-val", fmt(tco2 > 0 ? tco2 / 1686 : 0));
   set("o3-val", fmt(tco2 > 0 ? tco2 / 0.024390244 : 0));
 }
@@ -294,20 +303,7 @@ function calc() {
 document.getElementById("tco2").addEventListener("input", calc);
 
 // ── THEME (shared ov-theme key across the site) ──────────────────────────────
-(function(){
-  var root = document.documentElement;
-  var MOON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-  var SUN  = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
-  var btn = document.getElementById('theme-toggle');
-  function setIcon(m){ if(btn) btn.innerHTML = m==='dark'?MOON:SUN; }
-  function setTheme(m){ root.setAttribute('data-theme', m); try{ localStorage.setItem('ov-theme', m); }catch(e){} setIcon(m); }
-  var saved = null;
-  try { saved = localStorage.getItem('ov-theme'); } catch(e){}
-  if (!saved) saved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  root.setAttribute('data-theme', saved);
-  setIcon(saved);
-  if (btn) btn.addEventListener('click', function(){ setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); });
-})();
+window.setTheme = function(m){ document.documentElement.setAttribute('data-theme', m); };
 </script>
 </body>
 </html>

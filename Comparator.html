@@ -30,196 +30,112 @@
 })();
 </script>
 <style>
-:root {
+:root{
   --font-body:"Inter",system-ui,sans-serif;
-  --font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
-  /* light theme (default) */
-  --bg:#F1F3F6; --bg-2:#FFFFFF; --bg-3:#F5F7FA;
-  --line:#DCE1E8; --line-2:#C3CAD4;
-  --ink:#1F2530; --ink-2:#4E586A; --ink-3:#7C8698;
-  --accent:#C9542F; --accent-2:#E06B45;
-  --accent-bg:rgba(201,84,47,0.08); --hl:rgba(201,84,47,0.14);
-  --green:#22885F; --amber:#C98A1F; --red:#D0483A; --blue:#2F6FB4; --purple:#6E62C8;
-  /* fixed dark sidebar — brand chrome, identical in both themes */
-  --side-bg:#12141A; --side-ink:#F1F3F6;
-  /* legacy aliases used throughout this page */
-  --red-light:var(--accent-2); --cream:var(--bg); --ink-mid:var(--ink-2); --ink-light:var(--ink-3);
-  --border:var(--line); --highlight:var(--hl); --white:var(--bg-2);
-  --sidebar-w:260px;
+  /* colours and display type come from assets/site-theme.css */
 }
-[data-theme="dark"] {
-  --bg:#0E1117; --bg-2:#161A23; --bg-3:#1D2230;
-  --line:#2A2F3D; --line-2:#383E4E;
-  --ink:#EEF1F7; --ink-2:#B6BDCC; --ink-3:#7A8094;
-  --accent:#E06B45; --accent-2:#F08A66;
-  --accent-bg:rgba(224,107,69,0.12); --hl:rgba(224,107,69,0.18);
-  --green:#2FB584; --amber:#E8A030; --red:#E85A44; --blue:#5B9BE0; --purple:#8F84E8;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-body{font-family:var(--font-body);background:var(--cream);color:var(--ink);min-height:100vh;font-size:13px;line-height:1.5;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-body);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
 
-/* TOPBAR (site-wide chrome) */
-.topbar{position:sticky;top:0;z-index:60;background:var(--bg-2);border-bottom:1px solid var(--line);height:48px;display:flex;align-items:center;padding:0 20px;gap:20px;}
-.topbar .brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14.5px;letter-spacing:-0.01em;color:var(--ink);text-decoration:none;}
-.brand-logo{width:26px;height:26px;border-radius:999px;background:#1F2530;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line-2);}
-.brand-logo img{width:110%;height:110%;object-fit:cover;filter:invert(1);}
-[data-theme="dark"] .brand-logo img{filter:none;}
-.topbar .brand small{font-family:var(--font-mono);font-size:9.5px;font-weight:400;color:var(--ink-3);letter-spacing:0.07em;text-transform:uppercase;}
-.topbar nav{display:flex;gap:2px;}
-.topbar nav a{padding:5px 9px;color:var(--ink-2);font-size:12.5px;border-radius:6px;text-decoration:none;transition:color .15s,background .15s;}
-.topbar nav a:hover{color:var(--ink);background:var(--bg-3);}
-.topbar nav a.active{color:var(--accent);font-weight:600;}
-.topbar .spacer{flex:1;}
-.icon-btn{width:30px;height:30px;border-radius:999px;border:1px solid var(--line);background:var(--bg-2);display:grid;place-items:center;color:var(--ink-2);cursor:pointer;transition:border-color .15s,color .15s;}
-.icon-btn:hover{color:var(--ink);border-color:var(--ink-2);}
-@media (max-width:720px){ .topbar nav{display:none;} .topbar{padding:0 12px;gap:10px;} }
+/* top bar layout (site-theme.css sets its colours) */
+.topbar{position:sticky;top:0;z-index:60;height:48px;display:flex;align-items:center;padding:0 20px;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-logo{width:28px;height:28px;border-radius:999px;display:grid;place-items:center;overflow:hidden;border:1px solid}
+.brand-logo img{width:110%;height:110%;object-fit:cover}
+.topbar nav{display:flex;gap:2px}
+.topbar nav a{padding:6px 10px;font-size:13px;border-radius:6px;text-decoration:none}
+.spacer{flex:1}
+@media(max-width:720px){.topbar nav{display:none}.topbar{padding:0 12px;gap:10px}}
+.rcard{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.rcard h2{font-size:19px;line-height:1.3;color:var(--ink)}
+.rcard h3{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px}
+.eyebrow{font-size:11px;font-weight:600;text-transform:uppercase}
 
-.app{display:flex;min-height:calc(100vh - 48px);}
+/* inputs */
+.page{display:grid;grid-template-columns:280px minmax(0,1fr)}
+.input-col{position:sticky;top:48px;height:calc(100vh - 48px);overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--bg-2);border-right:1px solid var(--line)}
+.ibox{background:var(--bg-3);border:1px solid var(--line);border-radius:8px;padding:12px}
+.ibox-head{font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.ibox-head::before{content:"";width:5px;height:5px;border-radius:999px;background:var(--accent)}
+.field+.field{margin-top:12px}
+.field label{display:block;font-size:12px;color:var(--ink-2);margin-bottom:4px}
+.field-input{width:100%;background:var(--bg-2);border:1px solid var(--line-2);border-radius:6px;padding:7px 9px;font:14px var(--font-body);color:var(--ink)}
+.field-input::placeholder{color:var(--ink-3)}
+.field-input.invalid{border-color:var(--red)}
+.field-input.valid{border-color:var(--green)}
+.field-hint,.input-note{font-size:11px;color:var(--ink-3);margin-top:4px}
+.input-note{padding:0 4px;line-height:1.6}
+.calc-btn{width:100%;padding:10px;background:var(--ink);color:var(--bg);border:0;border-radius:7px;font:600 14px var(--font-body);cursor:pointer}
+.calc-btn:hover:not(:disabled){background:var(--accent);color:var(--on-accent)}
+.calc-btn:disabled{opacity:.55;cursor:not-allowed}
+.data-status{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-2);padding:0 4px}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--line-2);flex:none}
+.status-dot.loading{background:var(--amber)}
+.status-dot.ready{background:var(--green)}
+.status-dot.error{background:var(--red)}
 
-/* SIDEBAR */
-.sidebar{width:var(--sidebar-w);min-width:var(--sidebar-w);background:var(--side-bg);color:var(--side-ink);display:flex;flex-direction:column;position:sticky;top:48px;height:calc(100vh - 48px);overflow-y:auto;}
-.sidebar-header{padding:20px 20px 14px;border-bottom:1px solid rgba(255,255,255,0.08);}
-.sidebar-logo{font-family:var(--font-body);font-weight:700;font-size:18px;line-height:1.2;color:var(--side-ink);margin-bottom:4px;}
-.sidebar-logo span{color:var(--red-light);}
-.sidebar-tagline{font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:.08em;text-transform:uppercase;font-family:var(--font-mono);}
-.data-status{padding:8px 20px;font-size:10px;font-family:var(--font-mono);color:rgba(255,255,255,0.3);display:flex;align-items:center;gap:6px;border-bottom:1px solid rgba(255,255,255,0.05);}
-.status-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.2);flex-shrink:0;transition:background .3s;}
-.status-dot.loading{background:#f39c12;animation:pulse 1s infinite;}
-.status-dot.ready{background:#27ae60;}
-.status-dot.error{background:var(--red-light);}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.sidebar-form{padding:14px 20px;flex:1;}
-.field-group{margin-bottom:13px;}
-.field-label{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,0.4);font-family:var(--font-mono);margin-bottom:5px;}
-.field-input{width:100%;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);color:var(--side-ink);font-family:var(--font-mono);font-size:13px;padding:8px 10px;border-radius:4px;outline:none;transition:border-color .2s,background .2s;}
-.field-input:focus{border-color:var(--red-light);background:rgba(255,255,255,0.11);}
-.field-input::placeholder{color:rgba(255,255,255,0.2);}
-.field-input.invalid{border-color:var(--red-light);}
-.field-input.valid{border-color:#27ae60;}
-.field-hint{font-size:10px;color:rgba(255,255,255,0.25);margin-top:3px;font-family:var(--font-mono);}
-.btn-calculate{width:100%;background:var(--red);color:white;border:none;padding:10px;font-family:var(--font-body);font-size:13px;font-weight:500;letter-spacing:.04em;border-radius:4px;cursor:pointer;transition:background .2s;margin-top:2px;}
-.btn-calculate:hover{background:var(--red-light);}
-.btn-calculate:disabled{background:rgba(255,255,255,0.12);cursor:not-allowed;}
-.sidebar-footer{padding:12px 20px;border-top:1px solid rgba(255,255,255,0.08);font-size:10px;color:rgba(255,255,255,0.22);line-height:1.8;font-family:var(--font-mono);}
-.sidebar-footer a{color:rgba(255,255,255,0.38);text-decoration:none;}
-.sidebar-footer a:hover{color:var(--red-light);}
+/* results */
+.results-col{padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.state-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:240px;text-align:center;gap:6px}
+.state-title{font-family:var(--font-serif);font-size:21px;color:var(--ink)}
+.state-sub{color:var(--ink-2);max-width:380px;font-size:13px}
+.results{display:none;scroll-margin-top:58px}
+.results.visible{display:flex;flex-direction:column;gap:10px}
+.results-header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:6px 4px 0}
+.results-fsa{font-family:var(--font-serif);font-weight:300;font-size:32px;line-height:1.1}
+.results-meta{font-size:13px;color:var(--ink-2)}
+.section-sub{font-size:12px;color:var(--ink-3);margin:2px 0 12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.met{background:var(--bg-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.met-label{font-size:12px;color:var(--ink-2)}
+.met-sub{font-size:11px;color:var(--ink-3)}
+.met-value{font-family:var(--font-serif);font-weight:300;font-size:24px;line-height:1.25;letter-spacing:-.02em;overflow-wrap:anywhere}
+.met.you{background:var(--accent-bg);border-color:var(--accent)}
+.met.you .met-value{color:var(--accent)}
+.pct{margin-top:14px}
+.pct-label{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--ink-2);margin-bottom:7px}
+.pct-label span:last-child{font-weight:600;color:var(--ink)}
+.pct-bar{position:relative;height:8px;background:var(--line);border-radius:4px}
+.pct-fill{height:100%;border-radius:4px;background:var(--accent-2);transition:width .6s}
+.pct-marker{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--bg-2);box-shadow:0 0 0 1px var(--accent);transition:left .6s}
+.callout{background:var(--accent-bg);border-left:3px solid var(--amber);padding:9px 13px;border-radius:0 8px 8px 0;font-size:13px;color:var(--ink-2);margin-top:14px}
+.callout strong{color:var(--ink)}
+.callout .in-band{color:var(--green)}
+.not-found{border:1px solid var(--red);border-radius:10px;padding:11px 14px;font-size:13px;color:var(--red-text);background:var(--bg-2)}
+.chart-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:20px}
+.chart-row>.wide{grid-column:1/-1}
+.chart-row.donuts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chart-row>div{min-width:0}
+.cw{position:relative;height:210px}
+.wide .cw{height:250px}
+.table-wrap{overflow-x:auto}
+.pp-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.pp-table th{text-align:left;padding:6px 8px;font-size:12px;font-weight:500;color:var(--ink-2);border-bottom:1px solid var(--line)}
+.pp-table td{padding:7px 8px;border-bottom:1px solid var(--line)}
+.pp-table tr:last-child td{border-bottom:0}
+.pp-table tr.current-year td{background:var(--bg-3);font-weight:600}
+.kv-row{background:var(--bg-3);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0}
+.kv-label{font-size:13px;color:var(--ink)}
+.kv-sublabel{font-size:11px;color:var(--ink-3)}
+.kv-value{font-size:14px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.sources ul{margin:8px 0 0 18px;font-size:12px;color:var(--ink-2);line-height:1.8}
+.sources a{color:var(--blue-text)}
 
-/* MAIN */
-.main{flex:1;padding:24px 32px 40px;overflow-x:hidden;max-width:calc(100% - var(--sidebar-w));}
-
-/* STATE */
-.state-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;text-align:center;gap:12px;}
-.state-icon{font-size:40px;opacity:.3;}
-.state-title{font-family:var(--font-body);font-size:24px;color:var(--ink-mid);}
-.state-sub{color:var(--ink-light);max-width:340px;font-size:12px;}
-
-/* RESULTS */
-.results{display:none;}
-.results.visible{display:block;}
-
-.results-header{margin-bottom:16px;padding-bottom:14px;border-bottom:2px solid var(--border);display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
-.results-fsa{font-family:var(--font-body);font-size:36px;color:var(--ink);line-height:1;}
-.results-meta{font-family:var(--font-mono);font-size:11px;color:var(--ink-light);}
-.results-meta strong{color:var(--ink-mid);}
-
-/* SECTION */
-.section{margin-bottom:28px;}
-.section-title{font-family:var(--font-body);font-size:17px;color:var(--ink);margin-bottom:2px;display:flex;align-items:center;gap:10px;}
-.section-title::after{content:'';flex:1;height:1px;background:var(--border);}
-.section-sub{font-size:11px;color:var(--ink-light);margin-bottom:12px;font-family:var(--font-mono);}
-
-/* STAT CARDS */
-.stat-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
-.stat-card{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:12px 14px;}
-.stat-card-label{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-light);font-family:var(--font-mono);margin-bottom:4px;}
-.stat-card-value{font-family:var(--font-body);font-size:22px;color:var(--ink);line-height:1.1;}
-.stat-card-sub{font-size:10px;color:var(--ink-light);margin-top:3px;font-family:var(--font-mono);}
-.stat-card.highlight{border-color:var(--red);background:var(--accent-bg);}
-.stat-card.highlight .stat-card-value{color:var(--red);}
-
-/* PERCENTILE BARS */
-.percentile-bar-wrap{margin:10px 0 8px;}
-.percentile-bar-label{display:flex;justify-content:space-between;font-size:10px;font-family:var(--font-mono);color:var(--ink-light);margin-bottom:5px;}
-.percentile-bar{position:relative;height:7px;background:var(--border);border-radius:4px;overflow:visible;}
-.percentile-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--bg-3),var(--red));transition:width .8s cubic-bezier(.4,0,.2,1);}
-.percentile-marker{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid var(--bg-2);box-shadow:0 0 0 1px var(--red);transition:left .8s cubic-bezier(.4,0,.2,1);z-index:2;}
-.percentile-tooltip{position:absolute;top:-24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-family:var(--font-mono);font-size:9px;padding:2px 5px;border-radius:3px;white-space:nowrap;}
-
-/* BAND */
-.band-info{background:var(--highlight);border-left:3px solid var(--amber);padding:9px 13px;border-radius:0 4px 4px 0;font-size:11px;color:var(--ink-mid);margin-top:10px;font-family:var(--font-mono);}
-.band-info strong{color:var(--ink);}
-
-/* CHARTS */
-.chart-wrap{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:14px 14px 10px;}
-.chart-wrap canvas{max-height:200px;}
-.chart-title{font-size:10px;font-family:var(--font-mono);color:var(--ink-light);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;}
-
-/* INCOME CHART ROW: FSA big, prov+can small */
-.income-chart-row{display:grid;grid-template-columns:1.8fr 1fr 1fr;gap:10px;margin-top:14px;}
-
-/* PURCHASING POWER TABLE */
-.pp-table{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:11px;}
-.pp-table th{text-align:left;padding:5px 8px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-light);border-bottom:1px solid var(--border);}
-.pp-table td{padding:6px 8px;border-bottom:1px solid var(--highlight);}
-.pp-table tr:last-child td{border-bottom:none;}
-.pp-table td:first-child{color:var(--ink-mid);}
-.pp-table td:last-child{font-weight:500;color:var(--red);}
-.pp-table tr.current-year td{background:var(--highlight);font-weight:500;}
-
-/* LEGEND */
-.legend{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;}
-.legend-item{display:flex;align-items:center;gap:5px;font-size:10px;font-family:var(--font-mono);color:var(--ink-mid);}
-.legend-swatch{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
-
-/* DONUT GRID */
-.donut-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
-.donut-card{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:12px;display:flex;flex-direction:column;align-items:center;}
-.donut-card canvas{max-height:140px;max-width:140px;}
-
-/* KV GRID */
-.kv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
-.kv-row{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:11px 13px;display:flex;justify-content:space-between;align-items:center;}
-.kv-label{font-size:11px;color:var(--ink-mid);}
-.kv-sublabel{font-size:10px;color:var(--ink-light);font-family:var(--font-mono);margin-top:2px;}
-.kv-value{font-family:var(--font-mono);font-size:13px;font-weight:500;color:var(--ink);text-align:right;}
-
-/* NOT FOUND */
-.not-found{background:var(--accent-bg);border:1px solid #f5c6c6;border-radius:5px;padding:12px 16px;font-family:var(--font-mono);font-size:11px;color:var(--red);margin-bottom:16px;}
-
-/* SOURCES */
-.sources{margin-top:28px;padding-top:14px;border-top:1px solid var(--border);}
-.sources-title{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);font-family:var(--font-mono);margin-bottom:8px;}
-.sources-list{font-size:10px;color:var(--ink-light);font-family:var(--font-mono);line-height:2;}
-.sources-list a{color:var(--red);text-decoration:none;}
-.sources-list a:hover{text-decoration:underline;}
-
-/* MOBILE */
+@media(max-width:1000px){.chart-row.donuts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:768px){
-  .app{flex-direction:column;}
-  .sidebar{width:100%;min-width:unset;height:auto;position:static;}
-  .main{max-width:100%;padding:16px 16px 32px;}
-  .stat-cards{grid-template-columns:repeat(2,1fr);}
-  .income-chart-row{grid-template-columns:1fr;}
-  .donut-grid{grid-template-columns:1fr;}
-  .kv-grid{grid-template-columns:repeat(2,1fr);}
+  .page{grid-template-columns:minmax(0,1fr)}
+  .input-col{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .field-input{font-size:16px}
+  .chart-row,.chart-row.donuts{grid-template-columns:minmax(0,1fr)}
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:480px){
-  .stat-cards{grid-template-columns:1fr;}
-  .kv-grid{grid-template-columns:1fr;}
-}
+@media(max-width:480px){.grid-3{grid-template-columns:minmax(0,1fr)}.rcard{padding:14px}}
 </style>
 <!-- Shared Retrofit-style theme: re-points this page's tokens + top bar; adds light/dark/colour-blind switch -->
 <link rel="stylesheet" href="assets/site-theme.css?v=a11y-20261103">
 <script src="assets/site-theme.js?v=share-20261103"></script>
 <script defer src="assets/author-credit.js?v=audit-20261103"></script>
-<style>
-.sidebar{--red-light:#96c8f5}
-.sidebar-tagline,.data-status,.field-label,.field-hint,.sidebar-footer,.sidebar-footer a{color:#b9c7d8}
-.sidebar .field-input::placeholder{color:#aebed0}
-.sidebar .btn-calculate{background:#8c321b;color:#fff}
-.sidebar .field-label span{opacity:1!important;color:#b9c7d8!important}
-.sidebar :focus-visible{outline-color:#f1bf67}
-</style>
+<link rel="stylesheet" href="assets/report-art.css?v=20261104">
 </head>
 <body>
 
@@ -240,57 +156,52 @@ body{font-family:var(--font-body);background:var(--cream);color:var(--ink);min-h
   <button class="icon-btn" id="theme-toggle" title="Toggle theme" aria-label="Toggle theme"></button>
 </header>
 
-<div class="app">
+<div class="page">
 
-<aside class="sidebar">
-  <div class="sidebar-header">
-    <div class="sidebar-logo">Where Do<br>You <span>Stand?</span></div>
-    <div class="sidebar-tagline">Canada FSA Comparator</div>
-  </div>
-  <div class="data-status" id="dataStatus">
-    <div class="status-dot loading" id="statusDot"></div>
-    <span id="statusText">Loading data…</span>
-  </div>
-  <div class="sidebar-form">
-    <div class="field-group">
-      <label class="field-label" for="inputFSA">FSA (Postal Code Prefix)</label>
-      <input class="field-input" id="inputFSA" type="text" maxlength="3" placeholder="e.g. K2A" autocomplete="off" spellcheck="false">
-      <div class="field-hint">First 3 characters of your postal code</div>
+<aside class="input-col" aria-label="Your details">
+  <div class="ibox">
+    <div class="ibox-head">You</div>
+    <div class="field">
+      <label for="inputFSA">Postal area (FSA)</label>
+      <input class="field-input" id="inputFSA" type="text" maxlength="3" placeholder="e.g. K2A" autocomplete="off" spellcheck="false" aria-describedby="hintFSA">
+      <div class="field-hint" id="hintFSA">First 3 characters of your postal code</div>
     </div>
-    <div class="field-group">
-      <label class="field-label" for="inputAge">Your Age</label>
+    <div class="field">
+      <label for="inputAge">Your age</label>
       <input class="field-input" id="inputAge" type="number" min="15" max="100" placeholder="e.g. 38">
     </div>
-    <div class="field-group">
-      <label class="field-label" for="inputIncome">Total Annual Income ($)</label>
-      <input class="field-input" id="inputIncome" type="number" min="0" placeholder="e.g. 85000">
-      <div class="field-hint">All sources, before tax</div>
-    </div>
-    <div class="field-group">
-      <label class="field-label" for="inputNetWorth">Net Worth ($) <span style="opacity:.5">optional</span></label>
-      <input class="field-input" id="inputNetWorth" type="number" placeholder="Assets minus debts">
-    </div>
-    <button class="btn-calculate" id="btnCalculate" disabled onclick="calculate()">Calculate</button>
   </div>
-  <div class="sidebar-footer">
-    CRA FSA Tax Stats 2021 &amp; 2019<br>
-    Statistics Canada Census 2021<br>
-    Survey of Financial Security 2023<br><br>
-    <a href="https://github.com/OttawaVisuals/Ottawa-Visuals" target="_blank">OttawaVisuals</a> ·
-    <a href="https://www.statcan.gc.ca/" target="_blank">statcan.gc.ca</a>
+  <div class="ibox">
+    <div class="ibox-head">Money</div>
+    <div class="field">
+      <label for="inputIncome">Total annual income ($)</label>
+      <input class="field-input" id="inputIncome" type="number" min="0" placeholder="e.g. 85000" aria-describedby="hintIncome">
+      <div class="field-hint" id="hintIncome">All sources, before tax</div>
+    </div>
+    <div class="field">
+      <label for="inputNetWorth">Net worth ($), optional</label>
+      <input class="field-input" id="inputNetWorth" type="number" placeholder="Assets minus debts" aria-describedby="hintNW">
+      <div class="field-hint" id="hintNW">For your whole household</div>
+    </div>
   </div>
+  <button class="calc-btn" id="btnCalculate" disabled onclick="calculate()">Calculate</button>
+  <div class="data-status" id="dataStatus" role="status"><span class="status-dot loading" id="statusDot"></span><span id="statusText">Loading data…</span></div>
+  <p class="input-note">Your entries stay in your browser.</p>
 </aside>
 
-<main class="main" id="mainContent">
+<main class="results-col" id="mainContent">
 
-  <div class="state-screen" id="stateIdle">
-    <div class="state-icon">🇨🇦</div>
+  <header class="ov-report-hero ov-report-banner"><div class="ov-report-copy">
+    <h1>Where do you stand?</h1>
+    <p>Compare your income, age and net worth with your postal area, your province and all of Canada.</p>
+  </div><img class="ov-report-art" src="Wealth/assets/households-assets.webp" alt="" width="1120" height="400" decoding="async"></header>
+
+  <div class="rcard state-screen" id="stateIdle">
     <div class="state-title">Enter your details to begin</div>
-    <div class="state-sub">Compare your income, age, education and more against your FSA, province and all of Canada.</div>
+    <div class="state-sub">Only the postal area is required. Add your income to see where it ranks.</div>
   </div>
 
-  <div class="state-screen" id="stateLoading" style="display:none">
-    <div class="state-icon" style="animation:pulse 1s infinite">⏳</div>
+  <div class="rcard state-screen" id="stateLoading" style="display:none">
     <div class="state-title">Crunching the numbers…</div>
   </div>
 
@@ -305,135 +216,66 @@ body{font-family:var(--font-body);background:var(--cream);color:var(--ink);min-h
       <div class="results-meta" id="rMeta"></div>
     </div>
 
-    <!-- INCOME -->
-    <div class="section">
-      <div class="section-title">Total Income</div>
-      <div class="section-sub">CRA total income (all sources, pre-tax) · 2021 tax year</div>
-
-      <div class="stat-cards">
-        <div class="stat-card highlight">
-          <div class="stat-card-label">Your Income</div>
-          <div class="stat-card-value" id="rYourIncome">—</div>
-          <div class="stat-card-sub">annual, pre-tax</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-card-label">FSA Median</div>
-          <div class="stat-card-value" id="rFSAMedian">—</div>
-          <div class="stat-card-sub">2021 tax year</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-card-label">Canada Median</div>
-          <div class="stat-card-value" id="rCanadaMedian">—</div>
-          <div class="stat-card-sub">2021 tax year</div>
-        </div>
+    <section class="rcard">
+      <h2>Total income</h2>
+      <p class="section-sub">CRA total income (all sources, pre-tax) · 2021 tax year</p>
+      <div class="grid-3">
+        <div class="met you"><div class="met-label">Your income</div><div class="met-value" id="rYourIncome">—</div><div class="met-sub">annual, pre-tax</div></div>
+        <div class="met"><div class="met-label">FSA median</div><div class="met-value" id="rFSAMedian">—</div><div class="met-sub">2021 tax year</div></div>
+        <div class="met"><div class="met-label">Canada median</div><div class="met-value" id="rCanadaMedian">—</div><div class="met-sub">2021 tax year</div></div>
       </div>
-
-      <div id="percentilesWrap">
-        <div class="percentile-bar-wrap">
-          <div class="percentile-bar-label"><span>Your FSA</span><span id="rPctFSA">—</span></div>
-          <div class="percentile-bar"><div class="percentile-bar-fill" id="fillFSA" style="width:0%"></div><div class="percentile-marker" id="markerFSA" style="left:0%"><div class="percentile-tooltip" id="tooltipFSA"></div></div></div>
-        </div>
-        <div class="percentile-bar-wrap">
-          <div class="percentile-bar-label"><span>Province</span><span id="rPctProv">—</span></div>
-          <div class="percentile-bar"><div class="percentile-bar-fill" id="fillProv" style="width:0%"></div><div class="percentile-marker" id="markerProv" style="left:0%"><div class="percentile-tooltip" id="tooltipProv"></div></div></div>
-        </div>
-        <div class="percentile-bar-wrap">
-          <div class="percentile-bar-label"><span>Canada</span><span id="rPctCan">—</span></div>
-          <div class="percentile-bar"><div class="percentile-bar-fill" id="fillCan" style="width:0%"></div><div class="percentile-marker" id="markerCan" style="left:0%"><div class="percentile-tooltip" id="tooltipCan"></div></div></div>
-        </div>
+      <div class="pct"><div class="pct-label"><span>Your FSA</span><span id="rPctFSA">—</span></div><div class="pct-bar"><div class="pct-fill" id="fillFSA" style="width:0%"></div><div class="pct-marker" id="markerFSA" style="left:0%"></div></div></div>
+      <div class="pct"><div class="pct-label"><span>Province</span><span id="rPctProv">—</span></div><div class="pct-bar"><div class="pct-fill" id="fillProv" style="width:0%"></div><div class="pct-marker" id="markerProv" style="left:0%"></div></div></div>
+      <div class="pct"><div class="pct-label"><span>Canada</span><span id="rPctCan">—</span></div><div class="pct-bar"><div class="pct-fill" id="fillCan" style="width:0%"></div><div class="pct-marker" id="markerCan" style="left:0%"></div></div></div>
+      <div class="callout" id="bandInfo"></div>
+      <div class="chart-row">
+        <div class="wide"><h3>Income distribution in your FSA (2021)</h3><div class="cw"><canvas id="chartIncomeFSA" aria-label="Income distribution in your FSA (2021)" data-share-title="Income distribution in your FSA (2021)" data-share-source="Source: Canada Revenue Agency, individual tax statistics by FSA, 2021 tax year"></canvas></div></div>
+        <div><h3>Income distribution in your province (2021)</h3><div class="cw"><canvas id="chartIncomeProv" aria-label="Income distribution in your province (2021)" data-share-title="Income distribution in your province (2021)" data-share-source="Source: Canada Revenue Agency, individual tax statistics by FSA, 2021 tax year"></canvas></div></div>
+        <div><h3>Income distribution in Canada (2021)</h3><div class="cw"><canvas id="chartIncomeCan" aria-label="Income distribution in Canada (2021)" data-share-title="Income distribution in Canada (2021)" data-share-source="Source: Canada Revenue Agency, individual tax statistics by FSA, 2021 tax year"></canvas></div></div>
       </div>
+    </section>
 
-      <div class="band-info" id="bandInfo"></div>
+    <section class="rcard" id="ppWrap" style="display:none">
+      <h2>What your income was worth in earlier years</h2>
+      <p class="section-sub">Inflation-adjusted, CPI</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Income in earlier years"><table class="pp-table" id="ppTable">
+        <thead><tr><th>Year</th><th>CPI factor</th><th>Equivalent in that year's $</th><th>Change vs 2021</th></tr></thead>
+        <tbody id="ppBody"></tbody>
+      </table></div>
+    </section>
 
-      <!-- Income charts + purchasing power side by side -->
-      <div class="income-chart-row">
-        <div>
-          <div class="chart-wrap">
-            <div class="chart-title">Income distribution — FSA (2021)</div>
-            <canvas id="chartIncomeFSA"></canvas>
-            <div class="legend">
-              <div class="legend-item"><div class="legend-swatch" style="background:#C0392B"></div>FSA 2021</div>
-              <div class="legend-item"><div class="legend-swatch" style="background:#2C3E50;width:3px;border-radius:1px"></div>Your income</div>
-            </div>
-          </div>
-        </div>
-        <div class="chart-wrap">
-          <div class="chart-title">Province distribution</div>
-          <canvas id="chartIncomeProv"></canvas>
-        </div>
-        <div class="chart-wrap">
-          <div class="chart-title">Canada distribution</div>
-          <canvas id="chartIncomeCan"></canvas>
-        </div>
+    <section class="rcard" id="sectionNetWorth" style="display:none">
+      <h2>Net worth</h2>
+      <p class="section-sub">These figures are per household (a family, or a person living without family). They are not published by FSA, or for the territories.</p>
+      <div class="grid-3">
+        <div class="met you"><div class="met-label">Your net worth</div><div class="met-value" id="rYourNW">—</div></div>
+        <div class="met"><div class="met-label">Province median</div><div class="met-value" id="rProvNW">—</div><div class="met-sub">SFS 2023</div></div>
+        <div class="met"><div class="met-label">Canada median</div><div class="met-value">$519,700</div><div class="met-sub">SFS 2023</div></div>
       </div>
+      <div class="pct"><div class="pct-label"><span>Canada net worth percentile (est.)</span><span id="rPctNW">—</span></div><div class="pct-bar"><div class="pct-fill" id="fillNW" style="width:0%"></div><div class="pct-marker" id="markerNW" style="left:0%"></div></div></div>
+      <div class="callout" id="nwInfo"></div>
+    </section>
 
-      <!-- Purchasing power over time -->
-      <div class="chart-wrap" id="ppWrap" style="margin-top:10px;display:none">
-        <div class="chart-title">What your income was worth in previous years (inflation-adjusted, CPI)</div>
-        <table class="pp-table" id="ppTable">
-          <thead><tr><th>Year</th><th>CPI Factor</th><th>Equivalent in that year's $</th><th>Change vs 2021</th></tr></thead>
-          <tbody id="ppBody"></tbody>
-        </table>
+    <section class="rcard">
+      <h2>FSA profile</h2>
+      <p class="section-sub" id="fsaProfileSub"></p>
+      <div class="grid-3" id="kvGrid"></div>
+      <div class="chart-row donuts">
+        <div><h3>Age</h3><div class="cw"><canvas id="chartAge" aria-label="Age" data-share-title="Age" data-share-source="Source: Statistics Canada, 2021 Census Profile"></canvas></div></div>
+        <div><h3>Education (15+)</h3><div class="cw"><canvas id="chartEdu" aria-label="Education (15+)" data-share-title="Education (15+)" data-share-source="Source: Statistics Canada, 2021 Census Profile"></canvas></div></div>
+        <div><h3>Housing tenure</h3><div class="cw"><canvas id="chartHousing" aria-label="Housing tenure" data-share-title="Housing tenure" data-share-source="Source: Statistics Canada, 2021 Census Profile"></canvas></div></div>
       </div>
-    </div>
+    </section>
 
-    <!-- NET WORTH -->
-    <div class="section" id="sectionNetWorth" style="display:none">
-      <div class="section-title">Net Worth</div>
-      <div class="section-sub">Province and Canada level only — FSA net worth data not publicly available</div>
-      <div class="stat-cards">
-        <div class="stat-card highlight">
-          <div class="stat-card-label">Your Net Worth</div>
-          <div class="stat-card-value" id="rYourNW">—</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-card-label">Province Median</div>
-          <div class="stat-card-value" id="rProvNW">—</div>
-          <div class="stat-card-sub">SFS 2023</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-card-label">Canada Median</div>
-          <div class="stat-card-value">$519,700</div>
-          <div class="stat-card-sub">SFS 2023</div>
-        </div>
-      </div>
-      <div class="percentile-bar-wrap">
-        <div class="percentile-bar-label"><span>Canada Net Worth Percentile (est.)</span><span id="rPctNW">—</span></div>
-        <div class="percentile-bar"><div class="percentile-bar-fill" id="fillNW" style="width:0%"></div><div class="percentile-marker" id="markerNW" style="left:0%"><div class="percentile-tooltip" id="tooltipNW"></div></div></div>
-      </div>
-      <div class="band-info" id="nwInfo" style="border-color:#27ae60;margin-top:8px"></div>
-    </div>
-
-    <!-- FSA PROFILE -->
-    <div class="section">
-      <div class="section-title">FSA Profile</div>
-      <div class="section-sub" id="fsaProfileSub"></div>
-      <div class="kv-grid" id="kvGrid"></div>
-      <div class="donut-grid">
-        <div class="donut-card">
-          <div class="chart-title">Age Distribution</div>
-          <canvas id="chartAge"></canvas>
-        </div>
-        <div class="donut-card">
-          <div class="chart-title">Education (15+)</div>
-          <canvas id="chartEdu"></canvas>
-        </div>
-        <div class="donut-card">
-          <div class="chart-title">Housing Tenure</div>
-          <canvas id="chartHousing"></canvas>
-        </div>
-      </div>
-    </div>
-
-    <div class="sources">
-      <div class="sources-title">Data Sources &amp; Methodology</div>
-      <div class="sources-list">
-        · <a href="https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/income-statistics-gst-hst-statistics/individual-tax-statistics-fsa/individual-tax-statistics-fsa-2023-edition-2021-tax-year.html" target="_blank">CRA FSA Tax Statistics — 2023 Edition (2021 tax year)</a><br>
-        · <a href="https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/index.cfm" target="_blank">Statistics Canada — 2021 Census Profile (FSA)</a><br>
-        · <a href="https://www150.statcan.gc.ca/n1/pub/71-607-x/2018013/sfs-esf-eng.htm" target="_blank">Statistics Canada — Survey of Financial Security 2023</a><br>
-        · CPI factors: Statistics Canada Table 18-10-0004-01. Income percentiles via linear interpolation across brackets. Net worth percentiles via quintile interpolation.
-      </div>
-    </div>
+    <section class="rcard sources">
+      <h2>Data sources &amp; methodology</h2>
+      <ul>
+        <li><a href="https://www.canada.ca/en/revenue-agency/programs/about-canada-revenue-agency-cra/income-statistics-gst-hst-statistics/individual-tax-statistics-fsa/individual-tax-statistics-fsa-2023-edition-2021-tax-year.html" target="_blank" rel="noopener">CRA FSA Tax Statistics — 2023 Edition (2021 tax year)</a></li>
+        <li><a href="https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/index.cfm" target="_blank" rel="noopener">Statistics Canada — 2021 Census Profile (FSA)</a></li>
+        <li><a href="https://www150.statcan.gc.ca/n1/pub/71-607-x/2018013/sfs-esf-eng.htm" target="_blank" rel="noopener">Statistics Canada — Survey of Financial Security 2023</a></li>
+        <li>Inflation: Statistics Canada table 18-10-0005-01, annual averages. Income medians and percentiles are estimates from the number of filers in each income bracket. Net worth: tables 11-10-0016-01 and 11-10-0049-01; percentiles are estimated between the medians of the five net worth groups.</li>
+      </ul>
+    </section>
 
   </div><!-- resultsArea -->
 </main>
@@ -447,27 +289,21 @@ const FILES = {
   census:     BASE + 'fsa_census_2021_filtered.csv',
 };
 
-// CPI factors relative to 2021 (Stats Canada CPI all-items annual avg)
-// factor = CPI_year / CPI_2021  → what $1 in 2021 was worth in that year
-const CPI_FACTORS = {
-  2021: 1.000,
-  2019: 0.937,  // 2019/2021
-  2015: 0.863,
-  2010: 0.789,
-  2005: 0.718,
-  2000: 0.651,
-};
+// CPI all-items, Canada, annual average (2002=100), Statistics Canada table 18-10-0005-01
+const CPI = { 2000:95.4, 2005:107.0, 2010:116.5, 2015:126.6, 2019:136.0, 2021:141.6 };
 
+// Median net worth 2023, economic families and persons not in an economic family,
+// Statistics Canada table 11-10-0016-01. The survey does not cover the territories.
 const PROV_NW = {
-  NL:219000,PE:219400,NS:242600,NB:206200,
-  QC:321500,ON:551100,MB:293300,SK:372200,
-  AB:408800,BC:773500,YT:400000,NT:350000,NU:200000
+  NL:333500,PE:399800,NS:354600,NB:286200,
+  QC:371000,ON:665600,MB:386300,SK:394600,
+  AB:457100,BC:773500
 };
 
+// Median of each net worth quintile, 2023, table 11-10-0049-01. The median of the
+// lowest fifth is the 10th percentile, of the second fifth the 30th, and so on.
 const CANADA_NW_PCT = [
-  {p:10,v:4000},{p:20,v:22000},{p:30,v:75000},{p:40,v:168000},
-  {p:50,v:519700},{p:60,v:760000},{p:70,v:1050000},{p:80,v:1450000},
-  {p:90,v:2200000},{p:95,v:3160700}
+  {p:10,v:12800},{p:30,v:174300},{p:50,v:519700},{p:70,v:1078600},{p:90,v:2488700}
 ];
 
 const INCOME_BRACKETS = [
@@ -476,9 +312,10 @@ const INCOME_BRACKETS = [
   '$60–70k','$70–80k','$80–90k','$90–100k','$100–150k','$150–250k','$250k+'
 ];
 
-const BRACKET_MIDPOINTS = [
-  2500,7500,12500,17500,22500,27500,32500,37500,42500,47500,
-  52500,57500,65000,75000,85000,95000,125000,200000,300000
+// Lower limit of each bracket; the last one ($250k+) has no upper limit
+const BRACKET_FROM = [
+  0,5000,10000,15000,20000,25000,30000,35000,40000,45000,
+  50000,55000,60000,70000,80000,90000,100000,150000,250000
 ];
 
 const FSA_PROVINCE = {
@@ -578,7 +415,7 @@ function setStatus(text,state){
 }
 
 // ── HELPERS ───────────────────────────────────
-function fmt$(n){ return n==null||isNaN(n)?'N/A':'$'+Math.round(n).toLocaleString('en-CA'); }
+function fmt$(n){ return n==null||isNaN(n)?'N/A':(n<0?'−':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-CA'); }
 function ordinal(n){ const s=['th','st','nd','rd'],v=n%100; return n+(s[(v-20)%10]||s[v]||s[0]); }
 
 function aggregateBrackets(fsas, dataset) {
@@ -592,74 +429,61 @@ function getFSAsForProvince(provCode) {
   return Object.keys(DATA.income2021).filter(fsa=>letters.includes(fsa[0]));
 }
 
-function estimateMedian(brackets) {
-  const total = brackets.reduce((a,b)=>a+b,0);
+// Income below which a share q of filers fall, assuming filers are spread evenly
+// inside each bracket. Rounded to $100 because it is an estimate.
+function estimateQuantile(brackets, q) {
+  const total=brackets.reduce((a,b)=>a+b,0);
   if(!total) return null;
-  let cumul=0; const half=total/2;
-  for(let i=0;i<brackets.length;i++){
-    cumul+=brackets[i];
-    if(cumul>=half){
-      const prev=cumul-brackets[i];
-      const frac=(half-prev)/brackets[i];
-      const lo=i===0?0:BRACKET_MIDPOINTS[i-1];
-      return lo+frac*(BRACKET_MIDPOINTS[i]-lo);
+  let cumul=0; const target=q*total;
+  for(let i=0;i<18;i++){
+    if(brackets[i]&&cumul+brackets[i]>=target){
+      const lo=BRACKET_FROM[i], hi=BRACKET_FROM[i+1];
+      return Math.round((lo+(target-cumul)/brackets[i]*(hi-lo))/100)*100;
     }
+    cumul+=brackets[i];
   }
-  return BRACKET_MIDPOINTS[18];
+  return BRACKET_FROM[18];
+}
+const estimateMedian = brackets => estimateQuantile(brackets, 0.5);
+const getMiddleClassBand = brackets => ({lo:estimateQuantile(brackets,0.4),hi:estimateQuantile(brackets,0.8)});
+
+function bracketOf(value) {
+  let i=18;
+  while(i>0&&value<BRACKET_FROM[i]) i--;
+  return i;
 }
 
+// {p, note}: note marks results the data can only place above or below a point
 function estimatePercentile(value, brackets) {
   const total=brackets.reduce((a,b)=>a+b,0);
   if(!total) return null;
-  let cumul=0;
-  for(let i=0;i<brackets.length;i++){
-    const lo=i===0?0:BRACKET_MIDPOINTS[i-1];
-    const hi=i<brackets.length-1?BRACKET_MIDPOINTS[i]:500000;
-    if(value<=hi){
-      const frac=hi>lo?(value-lo)/(hi-lo):0;
-      return Math.round(((cumul+brackets[i]*Math.max(0,Math.min(1,frac)))/total)*100);
-    }
-    cumul+=brackets[i];
-  }
-  return 99;
-}
-
-function getMiddleClassBand(brackets) {
-  const total=brackets.reduce((a,b)=>a+b,0);
-  if(!total) return null;
-  let lo=null,hi=null,cumul=0;
-  for(let i=0;i<brackets.length;i++){
-    const pct=(cumul+brackets[i])/total;
-    if(lo===null&&pct>=0.40) lo=BRACKET_MIDPOINTS[Math.max(0,i-1)];
-    if(hi===null&&pct>=0.80){ hi=BRACKET_MIDPOINTS[i]; break; }
-    cumul+=brackets[i];
-  }
-  return {lo:lo||0,hi:hi||BRACKET_MIDPOINTS[17]};
+  const i=bracketOf(value);
+  const below=brackets.slice(0,i).reduce((a,b)=>a+b,0);
+  if(i===18) return {p:Math.floor(below/total*100),note:'Above'};
+  const lo=BRACKET_FROM[i], hi=BRACKET_FROM[i+1];
+  return {p:Math.round((below+brackets[i]*Math.max(0,value-lo)/(hi-lo))/total*100)};
 }
 
 function estimateNWPercentile(value) {
-  if(value<=0) return 5;
-  const pts=CANADA_NW_PCT;
-  if(value<=pts[0].v) return Math.round(value/pts[0].v*pts[0].p);
+  const pts=CANADA_NW_PCT, last=pts[pts.length-1];
+  if(value<pts[0].v) return {p:pts[0].p,note:'Below'};
+  if(value>last.v) return {p:last.p,note:'Above'};
   for(let i=1;i<pts.length;i++){
     if(value<=pts[i].v){
       const frac=(value-pts[i-1].v)/(pts[i].v-pts[i-1].v);
-      return Math.round(pts[i-1].p+frac*(pts[i].p-pts[i-1].p));
+      return {p:Math.round(pts[i-1].p+frac*(pts[i].p-pts[i-1].p))};
     }
   }
-  return 98;
 }
 
-function setBar(id, pct) {
-  const p=Math.max(0,Math.min(99,pct||0));
+function setBar(id, est) {
+  const p=Math.max(0,Math.min(99,est?est.p:0));
   const fill=document.getElementById('fill'+id);
   const marker=document.getElementById('marker'+id);
-  const tooltip=document.getElementById('tooltip'+id);
   const label=document.getElementById('rPct'+id);
   if(fill) fill.style.width=p+'%';
   if(marker) marker.style.left=p+'%';
-  if(tooltip) tooltip.textContent=ordinal(p);
-  if(label) label.textContent=ordinal(p)+' percentile';
+  if(label) label.textContent=!est?'—':est.note?`${est.note} the ${ordinal(p)} percentile`:ordinal(p)+' percentile';
 }
 
 // ── CHARTS ────────────────────────────────────
@@ -668,33 +492,35 @@ function destroyChart(id){ if(charts[id]){charts[id].destroy();delete charts[id]
 function makeBarChart(id, labels, datasets, incomeMark) {
   destroyChart(id);
   const ctx=document.getElementById(id).getContext('2d');
-  let userBracket=-1;
-  if(incomeMark!=null){
-    for(let i=0;i<BRACKET_MIDPOINTS.length;i++){
-      if(incomeMark<=BRACKET_MIDPOINTS[i]){userBracket=i;break;}
-    }
-    if(userBracket<0) userBracket=18;
-  }
+  const userBracket=incomeMark!=null?bracketOf(incomeMark):-1;
   charts[id]=new Chart(ctx,{
     type:'bar',
     data:{labels,datasets},
     options:{
-      responsive:true,maintainAspectRatio:true,
+      responsive:true,maintainAspectRatio:false,
       plugins:{
         legend:{display:false},
         annotation: userBracket>=0 ? {
           annotations:{userLine:{
-            type:'line',xMin:userBracket-0.4,xMax:userBracket+0.4,
-            borderColor:'#2C3E50',borderWidth:2,borderDash:[4,2]
+            type:'line',xMin:userBracket,xMax:userBracket,
+            borderColor:cssVar('--accent'),borderWidth:2,borderDash:[4,2],
+            label:{display:true,content:'You',position:'end',backgroundColor:cssVar('--accent'),color:cssVar('--on-accent'),font:{family:'Inter',size:11},padding:4}
           }}
         } : {}
       },
       scales:{
-        x:{ticks:{font:{family:'JetBrains Mono',size:8},maxRotation:45,color:cssVar('--ink-3')},grid:{display:false}},
-        y:{ticks:{font:{family:'JetBrains Mono',size:8},callback:v=>v+'%',color:cssVar('--ink-3')},grid:{color:cssVar('--line')}}
+        x:{ticks:{font:{family:'Inter',size:11},maxRotation:45,autoSkipPadding:8,color:cssVar('--ink-3')},grid:{display:false}},
+        y:{ticks:{font:{family:'Inter',size:11},callback:v=>v+'%',color:cssVar('--ink-3')},grid:{color:cssVar('--line')}}
       }
     }
   });
+}
+
+// Five steps, light to dark (dark to light on the dark theme), for ordered groups.
+function ramp(...steps) {
+  const dark=document.documentElement.getAttribute('data-theme')==='dark';
+  const blues=dark?['#2B4B6C','#3B6C99','#4F8CC4','#86B8E6','#C6DFF6']:['#B5D0EC','#85B2DF','#4F8CCB','#2B66A6','#17406E'];
+  return steps.map(i=>blues[i]);
 }
 
 function makeDonut(id, labels, data, colors) {
@@ -704,8 +530,10 @@ function makeDonut(id, labels, data, colors) {
     type:'doughnut',
     data:{labels,datasets:[{data,backgroundColor:colors,borderWidth:2,borderColor:cssVar('--bg-2')}]},
     options:{
-      responsive:true,maintainAspectRatio:true,cutout:'58%',
-      plugins:{legend:{position:'bottom',labels:{font:{family:'JetBrains Mono',size:8},padding:6,boxWidth:8}}}
+      responsive:true,maintainAspectRatio:false,cutout:'58%',
+      plugins:{legend:{position:'bottom',labels:{color:cssVar('--ink-2'),font:{family:'Inter',size:11},padding:8,boxWidth:10,
+        generateLabels:ch=>Chart.overrides.doughnut.plugins.legend.labels.generateLabels(ch)
+          .map(l=>({...l,text:`${l.text} ${Math.round(ch.data.datasets[0].data[l.index])}%`}))}}}
     }
   });
 }
@@ -723,7 +551,12 @@ function calculate() {
   document.getElementById('stateIdle').style.display='none';
   document.getElementById('stateLoading').style.display='flex';
   document.getElementById('resultsArea').classList.remove('visible');
-  setTimeout(()=>render(fsa,age,income,netWorth),50);
+  setTimeout(()=>{
+    render(fsa,age,income,netWorth);
+    const phone=window.matchMedia('(max-width:768px)').matches;
+    if(phone) document.getElementById('resultsArea').scrollIntoView({behavior:'smooth'});
+    else window.scrollTo({top:0,behavior:'smooth'});
+  },50);
 }
 
 let _lastRender = null;
@@ -764,7 +597,7 @@ function render(fsa, age, income, netWorth) {
       const inBand=band&&income>=band.lo&&income<=band.hi;
       document.getElementById('bandInfo').innerHTML=
         `<strong>Canadian middle class band (40th–80th pct):</strong> ${fmt$(band?.lo)} – ${fmt$(band?.hi)} `+
-        (inBand?'· <strong style="color:#27ae60">✓ Your income is within this range</strong>':
+        (inBand?'· <strong class="in-band">✓ Your income is within this range</strong>':
          income<(band?.lo||0)?'· Your income is below this range':'· Your income is above this range');
     } else {
       document.getElementById('bandInfo').textContent='Enter your income to see percentile comparisons.';
@@ -773,20 +606,20 @@ function render(fsa, age, income, netWorth) {
     // Income distribution charts (% of filers per bracket)
     function toPercent(arr){ const t=arr.reduce((a,b)=>a+b,0)||1; return arr.map(v=>+((v/t)*100).toFixed(2)); }
     makeBarChart('chartIncomeFSA', INCOME_BRACKETS,
-      [{label:'FSA 2021',data:toPercent(fsaData21||new Array(19).fill(0)),backgroundColor:'rgba(192,57,43,0.72)',borderRadius:2}],
+      [{label:'FSA 2021',data:toPercent(fsaData21||new Array(19).fill(0)),backgroundColor:cssVar('--blue'),borderRadius:2}],
       income);
     makeBarChart('chartIncomeProv', INCOME_BRACKETS,
-      [{label:provName,data:toPercent(provBrackets),backgroundColor:'rgba(44,62,80,0.55)',borderRadius:2}],
+      [{label:provName,data:toPercent(provBrackets),backgroundColor:cssVar('--purple'),borderRadius:2}],
       income);
     makeBarChart('chartIncomeCan', INCOME_BRACKETS,
-      [{label:'Canada',data:toPercent(canBrackets),backgroundColor:'rgba(44,62,80,0.32)',borderRadius:2}],
+      [{label:'Canada',data:toPercent(canBrackets),backgroundColor:cssVar('--ink-3'),borderRadius:2}],
       income);
 
     // Purchasing power table
     if(income!=null){
       document.getElementById('ppWrap').style.display='block';
       const rows=[2019,2015,2010,2005,2000].map(yr=>{
-        const factor=CPI_FACTORS[yr];
+        const factor=CPI[yr]/CPI[2021];
         const equiv=Math.round(income*factor);
         const pct=((factor-1)*100).toFixed(1);
         const sign=factor<1?'':'+';
@@ -794,7 +627,7 @@ function render(fsa, age, income, netWorth) {
           <td>${yr}</td>
           <td>${factor.toFixed(3)}</td>
           <td>${fmt$(equiv)}</td>
-          <td style="color:${factor<1?'#C0392B':'#27ae60'}">${sign}${pct}%</td>
+          <td>${sign}${pct}%</td>
         </tr>`;
       });
       // Add 2021 as current
@@ -855,7 +688,7 @@ function render(fsa, age, income, netWorth) {
     const ageTotal=(pop014+pop1564+pop65p)||1;
     makeDonut('chartAge',['0–14','15–64','65+'],
       [+(pop014/ageTotal*100).toFixed(1),+(pop1564/ageTotal*100).toFixed(1),+(pop65p/ageTotal*100).toFixed(1)],
-      ['#E8D5B7','#C0392B','#2C3E50']);
+      ramp(0,2,4));
 
     const eduBase=c[1998]?.count||1;
     makeDonut('chartEdu',['No cert.','High school','Coll./trades','Bachelor','Grad+'],
@@ -864,16 +697,15 @@ function render(fsa, age, income, netWorth) {
         +((c[2000]?.count||0)/eduBase*100).toFixed(1),
         +((c[2002]?.count||0)/eduBase*100).toFixed(1),
         +((c[2009]?.count||0)/eduBase*100).toFixed(1),
-        +(((c[2012]?.count||0)+(c[2013]?.count||0))/eduBase*100).toFixed(1),
-      ],['#E8D5B7','#D4A5A5','#C0392B','#922B21','#2C3E50']);
+        +(Math.max(0,(c[2008]?.count||0)-(c[2009]?.count||0))/eduBase*100).toFixed(1),
+      ],ramp(0,1,2,3,4));
 
     makeDonut('chartHousing',['Owner','Renter'],
-      [ownPct||0,rentPct||0],['#C0392B','#E8D5B7']);
+      [ownPct||0,rentPct||0],ramp(3,0));
 
     // Show results
     document.getElementById('stateLoading').style.display='none';
     document.getElementById('resultsArea').classList.add('visible');
-    window.scrollTo({top:0,behavior:'smooth'});
 
   } catch(err) {
     console.error('Render error:',err);
@@ -901,26 +733,11 @@ loadCensusCSV(FILES.census, DATA.census);
 
 // ── THEME (shared ov-theme key across the site) ──────────────────────────────
 function cssVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
-(function(){
-  const root = document.documentElement;
-  const MOON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-  const SUN  = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
-  const btn = document.getElementById('theme-toggle');
-  function setIcon(m){ if(btn) btn.innerHTML = m==='dark'?MOON:SUN; }
-  function setTheme(m){
-    root.setAttribute('data-theme', m);
-    try { localStorage.setItem('ov-theme', m); } catch(e){}
-    setIcon(m);
-    // Rebuild charts so their axis/border colors follow the theme.
-    if (_lastRender) { try { render.apply(null, _lastRender); } catch(e){} }
-  }
-  let saved = null;
-  try { saved = localStorage.getItem('ov-theme'); } catch(e){}
-  if (!saved) saved = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  root.setAttribute('data-theme', saved);
-  setIcon(saved);
-  if (btn) btn.addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
-})();
+window.setTheme = function(m){
+  document.documentElement.setAttribute('data-theme', m);
+  // Rebuild charts so their colours follow the theme.
+  if (_lastRender) render.apply(null, _lastRender);
+};
 </script>
 </body>
 </html>
