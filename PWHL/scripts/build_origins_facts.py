@@ -1,11 +1,12 @@
 """Build the odd-facts JSON behind origins.html (story cards).
 
 Inputs (all committed): pwhl_players_info.csv, geonames_hometowns.json (from
-build_geonames_lookup.py), region_populations.csv, team/venue/game CSVs.
+build_geonames_lookup.py), region_populations.csv, team/venue/game/roster CSVs.
 Output: PWHL/data/json/pwhl_origins_facts.json
 
 Scope: every player in the stats feed, all seasons. A player's place is their
-birthplace, or hometown when the birthplace is 'NA'.
+birthplace, or hometown when the birthplace is 'NA'. Their club comes from the
+latest roster, because the club saved in pwhl_players_info.csv goes out of date.
 """
 
 import csv
@@ -16,6 +17,7 @@ from pathlib import Path
 
 from origins_places import parse_place
 from pwhl_geography import great_circle_km, home_venue_points
+from pwhl_stats import latest_clubs
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 OUT = DATA / "json" / "pwhl_origins_facts.json"
@@ -51,10 +53,13 @@ def main():
     for (sid, code), v in sorted(home.items(), key=lambda kv: int(kv[0][0]) if kv[0][0].isdigit() else -1):
         latest_home[code] = v
 
+    clubs = latest_clubs(rows("pwhl_seasons.csv"), teams, rows("pwhl_team_rosters.csv"),
+                         rows("pwhl_player_game_logs.csv"))
+
     people = []
     for p in players:
         place = parse_place(p["birthplace"], p["hometown"], p["nationality"])
-        person = {"id": p["player_id"], "name": p["player_name"], "team": p["most_recent_team_code"],
+        person = {"id": p["player_id"], "name": p["player_name"], "team": clubs.get(p["player_id"], p["most_recent_team_code"]),
                   "dob": parse_dob(p["date_of_birth"]), "place": place}
         if place:
             key = "|".join((place["city"], place["region"], place["country"]))

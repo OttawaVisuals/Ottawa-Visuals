@@ -32,6 +32,61 @@ def is_goalie(row):
     return row.get("shots_against") not in (None, "", "NA")
 
 
+def latest_clubs(seasons, teams, rosters, logs):
+    """Return {player_id: team_code} for each player's current or last club.
+
+    Use this instead of most_recent_team_code in pwhl_players_info.csv: profiles
+    are fetched once per player and never refreshed, so that code goes stale when
+    a player moves. The newest season's roster decides; if it lists two clubs, the
+    player's newest game that season does. Players on no roster use their last game.
+    """
+    start = {s["season_id"]: s["start_date"] for s in seasons}
+    code = {(t["season_id"], t["team_id"]): t["team_code"] for t in teams}
+
+    games = defaultdict(list)
+    for g in logs:
+        club = code.get((g["season_id"], g["player_team"]))
+        if club:
+            games[g["player_id"]].append((g["date_played"], int(g["game_id"]), club, g["season_id"]))
+    listed = defaultdict(lambda: defaultdict(set))
+    for r in rosters:
+        club = code.get((r["season_id"], r["team_id"]))
+        if club:
+            listed[r["player_id"]][r["season_id"]].add(club)
+
+    result = {}
+    for pid in set(games) | set(listed):
+        played = sorted(games[pid]) if pid in games else []
+        if pid not in listed:
+            result[pid] = played[-1][2]
+            continue
+        season = max(listed[pid], key=lambda sid: start.get(sid, ""))
+        clubs = listed[pid][season]
+        in_season = [g[2] for g in played if g[3] == season and g[2] in clubs]
+        result[pid] = in_season[-1] if len(clubs) > 1 and in_season else sorted(clubs)[0]
+    return result
+
+
+def latest_numbers(seasons, teams, rosters, clubs):
+    """Return {player_id: jersey_number} from each player's newest roster.
+
+    clubs is latest_clubs(); it settles which number applies when the newest
+    season lists a player on two rosters.
+    """
+    start = {s["season_id"]: s["start_date"] for s in seasons}
+    code = {(t["season_id"], t["team_id"]): t["team_code"] for t in teams}
+    best = {}
+    for r in rosters:
+        pid, number = r["player_id"], r.get("tp_jersey_number")
+        if number in (None, "", "NA"):
+            continue
+        rank = (start.get(r["season_id"], ""),
+                code.get((r["season_id"], r["team_id"])) == clubs.get(pid))
+        if pid not in best or rank > best[pid][0]:
+            best[pid] = (rank, number)
+    return {pid: number for pid, (_, number) in best.items()}
+
+
 def deduplicate_season_stats(rows):
     """Drop career totals and duplicate aliases, preserving distinct club splits.
 

@@ -60,7 +60,7 @@ def main():
     for p in rows("pwhl_players_info.csv"):
         place = parse_place(p["birthplace"], p["hometown"], p["nationality"])
         key = "|".join((place["city"], place["region"], place["country"])) if place else None
-        info[p["player_id"]] = {"place": place, "geo": geo.get(key), "jersey": p["jersey_number"]}
+        info[p["player_id"]] = {"place": place, "geo": geo.get(key)}
 
     roster = {(r["season_id"], r["player_id"]): r for r in rows("pwhl_team_rosters.csv")}
     played = defaultdict(set)
@@ -83,7 +83,7 @@ def main():
                 continue
             code = code_by_id[(sid, team_id)]
             ppl = []
-            for pid in pids:
+            for pid in sorted(pids, key=int):  # fixed order, so ties resolve the same way every run
                 r = roster.get((sid, pid))
                 if not r:
                     continue

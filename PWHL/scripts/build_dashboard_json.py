@@ -17,7 +17,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from pwhl_geography import birthplace_points, great_circle_km, home_venue_points
-from pwhl_stats import build_leaders, build_team_players, deduplicate_season_stats, unique_shots
+from pwhl_stats import build_leaders, build_team_players, deduplicate_season_stats, latest_clubs, latest_numbers, unique_shots
 
 DATA_DIR = os.path.join("PWHL", "data")
 OUT_DIR = os.path.join(DATA_DIR, "json")
@@ -867,6 +867,14 @@ def write_player_pages(players_info, season_stats, game_logs, pbp, game_summarie
         except (ValueError, KeyError, OSError):
             pass
         os.remove(old)
+    seasons, teams = read_csv("pwhl_seasons.csv"), read_csv("pwhl_teams.csv")
+    rosters = read_csv("pwhl_team_rosters.csv")
+    clubs = latest_clubs(seasons, teams, rosters, game_logs)
+    numbers = latest_numbers(seasons, teams, rosters, clubs)
+    start = {s["season_id"]: s["start_date"] for s in seasons}
+    club_names = {t["team_code"]: t["team_name"]
+                  for t in sorted(teams, key=lambda t: start.get(t["season_id"], ""))}
+
     index = []
     for pid in sorted(set(lines) | set(games), key=int):
         info = players_info.get(pid, {})
@@ -874,10 +882,12 @@ def write_player_pages(players_info, season_stats, game_logs, pbp, game_summarie
         goalie = pid in is_goalie or clean("position") == "G"
         name = (f'{info.get("first_name", "")} {info.get("last_name", "")}').strip() or f"Player {pid}"
         pos = "G" if goalie else (clean("position") or "")
-        team = clean("most_recent_team_code") or ""
+        # The profile's own club and number are from the day it was first fetched,
+        # so they are only fallbacks.
+        team = clubs.get(pid) or clean("most_recent_team_code") or ""
         obj = {
             "player_id": pid, "name": name, "pos": pos, "team": team,
-            "team_name": clean("most_recent_team"), "number": clean("jersey_number"),
+            "team_name": club_names.get(team) or clean("most_recent_team"), "number": numbers.get(pid) or clean("jersey_number"),
             "shoots": clean("catches") if goalie else clean("shoots"),
             "height": clean("height"), "dob": clean("date_of_birth"),
             "hometown": clean("hometown") or clean("birthplace"),

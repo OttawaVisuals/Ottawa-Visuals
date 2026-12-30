@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "PWHL/scripts"))
-from pwhl_stats import build_leaders, build_team_players, deduplicate_season_stats, unique_shots
+from pwhl_stats import build_leaders, build_team_players, deduplicate_season_stats, latest_clubs, latest_numbers, unique_shots
 
 
 def stat(code, **values):
@@ -31,6 +31,38 @@ class CountingRules(unittest.TestCase):
                                          stat("OTT", season_name="Total")])
         self.assertEqual([r["team_code"] for r in rows], ["OTT", "VAN"])
         self.assertEqual(build_leaders(rows, {})["8"]["points"][0]["points"], 6)
+
+    def test_latest_club_follows_roster_then_newest_game(self):
+        seasons = [{"season_id": "1", "start_date": "2024-01-01"},
+                   {"season_id": "2", "start_date": "2023-11-01"},  # preseason has the higher id
+                   {"season_id": "8", "start_date": "2025-11-21"}]
+        teams = [{"season_id": s, "team_id": t, "team_code": c}
+                 for s in ("1", "2", "8") for t, c in (("1", "BOS"), ("5", "OTT"))]
+        roster = lambda pid, sid, tid: {"player_id": pid, "season_id": sid, "team_id": tid}
+        game = lambda pid, sid, tid, day, gid: {"player_id": pid, "season_id": sid, "player_team": tid,
+                                                "date_played": day, "game_id": gid}
+        clubs = latest_clubs(
+            seasons, teams,
+            [roster("moved", "2", "1"), roster("moved", "1", "5"),
+             roster("traded", "8", "1"), roster("traded", "8", "5")],
+            [game("moved", "2", "1", "2023-12-05", "78"),
+             game("traded", "8", "5", "2025-12-01", "9"), game("traded", "8", "1", "2026-02-01", "10"),
+             game("unlisted", "8", "5", "2025-12-01", "9")])
+        self.assertEqual(clubs, {"moved": "OTT", "traded": "BOS", "unlisted": "OTT"})
+
+    def test_latest_number_follows_newest_roster_and_club(self):
+        seasons = [{"season_id": "1", "start_date": "2024-01-01"},
+                   {"season_id": "2", "start_date": "2023-11-01"}]
+        teams = [{"season_id": s, "team_id": t, "team_code": c}
+                 for s in ("1", "2") for t, c in (("1", "BOS"), ("5", "OTT"))]
+        row = lambda pid, sid, tid, number: {"player_id": pid, "season_id": sid, "team_id": tid,
+                                             "tp_jersey_number": number}
+        rosters = [row("moved", "1", "5", "24"), row("moved", "2", "1", "9"),
+                   row("traded", "1", "1", "25"), row("traded", "1", "5", "24"),
+                   row("blank", "1", "5", ""), row("blank", "2", "5", "7")]
+        clubs = {"moved": "OTT", "traded": "BOS", "blank": "OTT"}
+        self.assertEqual(latest_numbers(seasons, teams, rosters, clubs),
+                         {"moved": "24", "traded": "25", "blank": "7"})
 
     def test_faceoff_percentage_uses_attempts_not_average_percentages(self):
         rows = [stat("OTT", faceoff_wins="1", faceoff_attempts="2"),
