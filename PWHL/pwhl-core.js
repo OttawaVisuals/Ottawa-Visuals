@@ -95,6 +95,12 @@ PWHL.PAGES = [
 // strip acts as a quick filter; other pages keep the team-page destination.
 PWHL.TEAM_FILTER_PAGES = new Set(['players.html', 'movement.html', 'travel.html']);
 
+// On phones the page and team rows scroll sideways; bring the active item into view.
+PWHL.revealActive = function (row) {
+  const item = row && row.querySelector('a.active');
+  if (item) row.scrollLeft += item.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth - item.offsetWidth) / 2;
+};
+
 // Writes the site top bar, the PWHL section nav, an (initially empty) team
 // logo strip and the "data through" bar into #pwhl-header. Call it from an
 // inline script right after the placeholder so the theme switch (which looks
@@ -121,6 +127,9 @@ PWHL.header = function (active) {
     </nav>
     <div class="logo-strip" id="logo-strip" aria-label="Teams"></div>
     <div class="data-context" id="data-context" aria-label="Data coverage"></div>`;
+  const nav = el.querySelector('.pwhl-nav');
+  PWHL.revealActive(nav);
+  window.addEventListener('load', () => PWHL.revealActive(nav));
   // Inside the homepage iframe the site bar is redundant.
   if (window.self !== window.top) el.querySelector('.topbar').style.display = 'none';
   const t = document.getElementById('theme-toggle');
@@ -147,6 +156,7 @@ PWHL.fillHeader = function (activeCode) {
     <a href="${filterPage ? filterHref(t.code) : teamHref(t.code)}" title="${filterPage ? `Filter this page to ${esc(t.name)}` : esc(t.name)}" aria-label="${filterPage ? `Filter this page to ${esc(t.name)}` : esc(t.name)}" class="${t.code === selected ? 'active' : ''}" style="--tc:${teamColor(t.code)}">
       ${PWHL.image(t.logo, '', t.code)}
     </a>`).join('');
+  PWHL.revealActive(document.getElementById('logo-strip'));
   const d = META.last_game_date;
   const nice = d ? new Date(d + 'T12:00:00').toLocaleDateString('en-CA', { day: 'numeric', month: 'short', year: 'numeric' }) : null;
   document.getElementById('data-through').textContent =
@@ -155,7 +165,7 @@ PWHL.fillHeader = function (activeCode) {
   const gameSeason = latestRegular && latestRegular.name.replace(' Regular Season', '');
   const refreshed = META.generated_at.slice(0, 10);
   document.getElementById('data-context').innerHTML = [
-    gameSeason ? `<span><b>Latest game stats</b> ${esc(gameSeason)}</span>` : '',
+    gameSeason ? `<span class="context-season"><b>Latest game stats</b> ${esc(gameSeason)}</span>` : '',
     nice ? `<span><b>Last game</b> ${esc(nice)}</span>` : '',
     `<span><b>Data refreshed</b> ${esc(refreshed)}</span>`,
   ].filter(Boolean).join('<span class="context-sep" aria-hidden="true">·</span>');
@@ -280,12 +290,12 @@ function baseOptions(overrides = {}) {
   const base = {
     responsive: true, maintainAspectRatio: false,
     plugins: {
-      legend: { labels: { color: cssVar('--ink-2'), font: { family: 'Inter', size: 11 }, boxWidth: 12, usePointStyle: true } },
+      legend: { labels: { color: cssVar('--ink-2'), font: { family: 'Inter', size: 12 }, boxWidth: 12, usePointStyle: true } },
       tooltip: { backgroundColor: cssVar('--bg-3'), titleColor: cssVar('--ink'), bodyColor: cssVar('--ink-2'), borderColor: cssVar('--line'), borderWidth: 1 },
     },
     scales: {
-      x: { ticks: { color: cssVar('--ink-3'), font: { size: 10 } }, grid: { color: cssVar('--line') } },
-      y: { ticks: { color: cssVar('--ink-3'), font: { size: 10 } }, grid: { color: cssVar('--line') } },
+      x: { ticks: { color: cssVar('--ink-3'), font: { size: 12 } }, grid: { color: cssVar('--line') } },
+      y: { ticks: { color: cssVar('--ink-3'), font: { size: 12 } }, grid: { color: cssVar('--line') } },
     },
   };
   // Merge `plugins` one level deep so a chart that only hides its legend keeps
@@ -362,7 +372,7 @@ function destroyChart(id) {
 // Legend for "team colour, solid vs. faded" bar pairs: neutral swatches,
 // since each bar's actual colour is its team's.
 function pairedLegend() {
-  return { labels: { color: cssVar('--ink-2'), font: { family: 'Inter', size: 11 }, boxWidth: 12,
+  return { labels: { color: cssVar('--ink-2'), font: { family: 'Inter', size: 12 }, boxWidth: 12,
     generateLabels: chart => chart.data.datasets.map((ds, i) => ({
       text: ds.label, datasetIndex: i, hidden: !chart.isDatasetVisible(i), fontColor: cssVar('--ink-2'),
       fillStyle: i === 0 ? cssVar('--ink-2') : 'transparent', strokeStyle: cssVar('--ink-2'), lineWidth: 1,

@@ -19,11 +19,11 @@
 <link rel="icon" type="image/png" href="../assets/img/avatar.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="pwhl-teams.js?v=usability-1"></script>
-<script src="pwhl-core.js?v=nav-20261027"></script>
-<script src="pwhl-sections.js?v=awards-extras-1"></script>
+<script src="pwhl-core.js?v=type-20261230d"></script>
+<script src="pwhl-sections.js?v=type-20261230d"></script>
 <script>
 // Apply theme before render to avoid a wrong-theme flash.
 (function(){
@@ -32,7 +32,7 @@
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
-<link rel="stylesheet" href="pwhl.css?v=a11y-20261103">
+<link rel="stylesheet" href="pwhl.css?v=type-20261230d">
 <link rel="stylesheet" href="../assets/site-theme.css?v=a11y-20261103">
 <script src="../assets/site-theme.js?v=share-20261103"></script>
 <script defer src="../assets/author-credit.js?v=audit-20261103"></script>
@@ -262,7 +262,7 @@ function renderSeason(sid) {
       backgroundColor: games.map(g => g.gf > g.ga ? teamColor(CODE) : teamColorA(CODE, 0.3)), borderColor: teamColor(CODE), borderWidth: 1 }] },
     options: baseOptions({ plugins: { legend: { display: false },
       tooltip: { callbacks: { title: items => games[items[0].dataIndex].date, label: c => { const g = games[c.dataIndex]; return `${g.home ? 'vs' : '@'} ${g.opp}: ${g.gf}-${g.ga}${g.ot ? ' ' + g.ot : ''}`; } } } },
-      scales: { x: { display: false }, y: { ticks: { color: cssVar('--ink-3'), font: { size: 10 }, stepSize: 1 }, grid: { color: cssVar('--line') } } } }),
+      scales: { x: { display: false }, y: { ticks: { color: cssVar('--ink-3'), font: { size: 12 }, stepSize: 1 }, grid: { color: cssVar('--line') } } } }),
   }));
 
   renderTopContributors(sid);
@@ -283,8 +283,8 @@ function renderTopContributors(sid) {
       onClick: (_e, els) => { if (els.length) location.href = playerHref(top[els[0].index].player_id); },
       plugins: { legend: { display: false }, barLabels: { format: v => fmt(v), size: 10.5 },
         tooltip: { callbacks: { label: c => `${fmt(c.raw)} points · ${top[c.dataIndex].gp} GP` } } },
-      scales: { x: { ticks: { color: cssVar('--ink-3'), font: { size: 10 } }, grid: { color: cssVar('--line') } },
-                y: { ticks: { color: cssVar('--ink-2'), font: { size: 11 } }, grid: { display: false } } } }),
+      scales: { x: { ticks: { color: cssVar('--ink-3'), font: { size: 12 } }, grid: { color: cssVar('--line') } },
+                y: { ticks: { color: cssVar('--ink-2'), font: { size: 12 } }, grid: { display: false } } } }),
   }));
 }
 

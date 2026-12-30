@@ -19,10 +19,10 @@
 <link rel="icon" type="image/png" href="../assets/img/avatar.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="pwhl-teams.js?v=usability-1"></script>
-<script src="pwhl-core.js?v=nav-20261027"></script>
+<script src="pwhl-core.js?v=type-20261230d"></script>
 <script>
 // Apply theme before render to avoid a wrong-theme flash.
 (function(){
@@ -31,7 +31,7 @@
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
-<link rel="stylesheet" href="pwhl.css?v=a11y-20261103">
+<link rel="stylesheet" href="pwhl.css?v=type-20261230d">
 <link rel="stylesheet" href="../assets/site-theme.css?v=a11y-20261103">
 <script src="../assets/site-theme.js?v=share-20261103"></script>
 <script defer src="../assets/author-credit.js?v=audit-20261103"></script>
@@ -267,7 +267,7 @@ function renderLogChart() {
   const games = P.games.filter(g => g.s === seasonId);
   const tc = teamColor(seasonTeam(seasonId));
   const labels = games.map(g => `${shortDate(g.d)} ${g.h ? 'v' : '@'} ${g.opp}`);
-  const axis = (extra = {}) => Object.assign({ ticks: { color: cssVar('--ink-3'), font: { size: 10 } }, grid: { color: cssVar('--line') } }, extra);
+  const axis = (extra = {}) => Object.assign({ ticks: { color: cssVar('--ink-3'), font: { size: 12 } }, grid: { color: cssVar('--line') } }, extra);
   destroyChart('chart-log');
   const ctx = document.getElementById('chart-log').getContext('2d');
   if (isGoalie()) {
@@ -279,8 +279,8 @@ function renderLogChart() {
       ] },
       options: baseOptions({
         plugins: { tooltip: { callbacks: { afterTitle: items => { const g = games[items[0].dataIndex]; return `${g.sv}/${g.sa} saves${g.dec ? ' · ' + g.dec : ''}`; } } } },
-        scales: { x: axis({ ticks: { color: cssVar('--ink-3'), font: { size: 9 }, maxRotation: 60, autoSkip: true } }),
-                  y: axis({ min: Math.min(70, ...games.filter(g => g.sa).map(g => Math.floor(100 * g.sv / g.sa / 5) * 5)), max: 100, ticks: { color: cssVar('--ink-3'), font: { size: 10 }, callback: v => v + '%' } }),
+        scales: { x: axis({ ticks: { color: cssVar('--ink-3'), font: { size: 12 }, maxRotation: 60, autoSkip: true } }),
+                  y: axis({ min: Math.min(70, ...games.filter(g => g.sa).map(g => Math.floor(100 * g.sv / g.sa / 5) * 5)), max: 100, ticks: { color: cssVar('--ink-3'), font: { size: 12 }, callback: v => v + '%' } }),
                   y2: axis({ position: 'right', beginAtZero: true, grid: { display: false } }) },
       }),
     }));
@@ -295,8 +295,8 @@ function renderLogChart() {
     ] },
     options: baseOptions({
       plugins: { tooltip: { callbacks: { afterTitle: items => { const g = games[items[0].dataIndex]; return `${g.sog} shots · ${signed(g.pm)} · ${g.toi ? mmss(g.toi) : '—'} TOI`; } } } },
-      scales: { x: axis({ stacked: true, ticks: { color: cssVar('--ink-3'), font: { size: 9 }, maxRotation: 60, autoSkip: true } }),
-                y: axis({ stacked: true, beginAtZero: true, suggestedMax: 3, ticks: { color: cssVar('--ink-3'), font: { size: 10 }, stepSize: 1 } }),
+      scales: { x: axis({ stacked: true, ticks: { color: cssVar('--ink-3'), font: { size: 12 }, maxRotation: 60, autoSkip: true } }),
+                y: axis({ stacked: true, beginAtZero: true, suggestedMax: 3, ticks: { color: cssVar('--ink-3'), font: { size: 12 }, stepSize: 1 } }),
                 y2: axis({ position: 'right', beginAtZero: true, grid: { display: false } }) },
     }),
   }));

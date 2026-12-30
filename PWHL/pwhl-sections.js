@@ -52,7 +52,7 @@ function renderStandingsTable(seasonId) {
     </tr></thead>
     <tbody>
       ${teams.map(t => `
-        <tr>
+        <tr${t.code && t.code === PWHL.favTeam ? ' class="fav-team"' : ''}>
           <td class="rank-badge">${t.rank ?? '—'}</td>
           <td class="team-stripe" style="--tc:${teamColor(t.code)}"><a href="${teamHref(t.code)}" class="team-cell" aria-label="${esc(t.name || t.code)}">${PWHL.image(t.logo)}<span class="nm-full">${esc(t.name || t.code)}</span><span class="nm-code">${esc(t.code || t.name)}</span></a></td>
           <td>${fmt(t.gp)}</td><td>${fmt(t.w)}</td><td>${fmt(t.otw || 0)}</td><td>${fmt(t.sow || 0)}</td><td>${fmt(t.l)}</td>
@@ -127,7 +127,7 @@ function renderSpecialTeamsChart(seasonId) {
           borderColor: teams.map(t => teamColor(t.code)), borderWidth: 1 },
       ],
     },
-    options: baseOptions({ plugins: { legend: pairedLegend() }, scales: { x: { ticks: { color: cssVar('--ink-3'), font: { size: 10 } }, grid: { color: cssVar('--line') } }, y: { beginAtZero: true, ticks: { color: cssVar('--ink-3'), font: { size: 10 }, callback: v => v + '%' }, grid: { color: cssVar('--line') } } } }),
+    options: baseOptions({ plugins: { legend: pairedLegend() }, scales: { x: { ticks: { color: cssVar('--ink-3'), font: { size: 12 } }, grid: { color: cssVar('--line') } }, y: { beginAtZero: true, ticks: { color: cssVar('--ink-3'), font: { size: 12 }, callback: v => v + '%' }, grid: { color: cssVar('--line') } } } }),
   });
   trackChart(chart);
 }
@@ -181,8 +181,8 @@ function renderLeaders(seasonId, statKey) {
         barLabels: { format: (v, i) => `${valueText(v)}  ·  ${rows[i].gp} GP`, size: 11 },
       },
       scales: {
-        x: { beginAtZero: !isPct, ticks: { color: cssVar('--ink-3'), font: { size: 10 } }, grid: { color: cssVar('--line') } },
-        y: { ticks: { color: cssVar('--ink-2'), font: { size: 11.5 } }, grid: { display: false } },
+        x: { beginAtZero: !isPct, ticks: { color: cssVar('--ink-3'), font: { size: 12 } }, grid: { color: cssVar('--line') } },
+        y: { ticks: { color: cssVar('--ink-2'), font: { size: 12 } }, grid: { display: false } },
       },
     }),
   });
@@ -522,9 +522,12 @@ function renderHomeAwards() {
     const j = Math.floor(random() * (i + 1));
     [regular[i], regular[j]] = [regular[j], regular[i]];
   }
-  grid.innerHTML = regular.slice(0, 5).map(({ def, season, winner, formatter }) => `
+  const seen = new Set();
+  const picks = regular.filter(({ def }) => !seen.has(def.key) && seen.add(def.key)).slice(0, 6);
+  grid.innerHTML = picks.map(({ def, season, winner, formatter }) => `
     <article class="aw-card home-award">
       <div class="aw-head">${awardIcon(def)}<span class="aw-title">${esc(def.title)}</span></div>
+      <div class="aw-blurb">${esc(def.blurb)}</div>
       <div class="aw-list">
         <div class="aw-row">
           <span class="nm">${plLink(winner.r.player_id, winner.r.name, season.season_id)}<span class="tm">${teamDot(winner.r.team_code)}${esc(winner.r.team_code || '')}</span></span>
@@ -679,7 +682,7 @@ function renderEventsChart() {
       labels: order.map(k => labelMap[k]),
       datasets: [{ data: order.map(k => EVENTS.event_counts[k] || 0), backgroundColor: colors.map(cssVar) }],
     },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { color: cssVar('--ink-2'), font: { size: 10 }, boxWidth: 10 } } } },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { color: cssVar('--ink-2'), font: { size: 12 }, boxWidth: 10 } } } },
   }));
 }
 
@@ -864,8 +867,8 @@ function renderEloChart() {
       parsing: false,
       scales: {
         x: { type: 'category', labels: [...new Set(teams.flatMap(t => (ELO.history[t.code] || []).map(h => h[0])))].sort(),
-             ticks: { color: cssVar('--ink-3'), font: { size: 10 }, maxTicksLimit: 8 }, grid: { color: cssVar('--line') } },
-        y: { ticks: { color: cssVar('--ink-3'), font: { size: 10 } }, grid: { color: cssVar('--line') } },
+             ticks: { color: cssVar('--ink-3'), font: { size: 12 }, maxTicksLimit: 8 }, grid: { color: cssVar('--line') } },
+        y: { ticks: { color: cssVar('--ink-3'), font: { size: 12 } }, grid: { color: cssVar('--line') } },
       },
     }),
   }));
@@ -906,8 +909,8 @@ function renderAttendance(seasonId) {
              avgHome: h.length ? sum(h, g => g.attendance) / h.length : null, pct: capPct(h) };
   });
   const byTotal = teams.slice().sort((a, b) => (b.home + b.tko) - (a.home + a.tko));
-  const intAxis = { ticks: { color: cssVar('--ink-3'), font: { size: 10 }, callback: v => v >= 1000 ? (v / 1000) + 'k' : v }, grid: { color: cssVar('--line') } };
-  const catAxis = { ticks: { color: cssVar('--ink-2'), font: { size: 11 } }, grid: { display: false } };
+  const intAxis = { ticks: { color: cssVar('--ink-3'), font: { size: 12 }, callback: v => v >= 1000 ? (v / 1000) + 'k' : v }, grid: { color: cssVar('--line') } };
+  const catAxis = { ticks: { color: cssVar('--ink-2'), font: { size: 12 } }, grid: { display: false } };
 
   destroyChart('chart-att-total');
   trackChart(new Chart(document.getElementById('chart-att-total').getContext('2d'), {
@@ -941,7 +944,7 @@ function renderAttendance(seasonId) {
       plugins: { legend: { display: false },
         tooltip: { callbacks: { label: c => `${pctTxt(c.raw)} full · avg ${fmt(Math.round(byPct[c.dataIndex].avgHome))} over ${byPct[c.dataIndex].nHome} games` } },
         barLabels: { format: (v, i) => `${pctTxt(v)} · avg ${fmt(Math.round(byPct[i].avgHome))}`, size: 10.5 } },
-      scales: { x: { min: 0, suggestedMax: 100, ticks: { color: cssVar('--ink-3'), font: { size: 10 }, callback: v => v + '%' }, grid: { color: cssVar('--line') } }, y: catAxis },
+      scales: { x: { min: 0, suggestedMax: 100, ticks: { color: cssVar('--ink-3'), font: { size: 12 }, callback: v => v + '%' }, grid: { color: cssVar('--line') } }, y: catAxis },
     }),
   }));
 
@@ -974,7 +977,7 @@ function renderAttendance(seasonId) {
       indexAxis: 'y',
       plugins: { legend: { display: false }, tooltip: { callbacks: { title: () => '', label: c => gameTip(tko[c.dataIndex]) } },
         barLabels: { format: (v, i) => tko[i].capacity ? `${fmt(v)} · ${pctTxt(100 * v / tko[i].capacity)}` : fmt(v), size: 10.5 } },
-      scales: { x: { ...intAxis, grace: '5%' }, y: { ticks: { color: cssVar('--ink-2'), font: { size: 10.5 } }, grid: { display: false } } },
+      scales: { x: { ...intAxis, grace: '5%' }, y: { ticks: { color: cssVar('--ink-2'), font: { size: 12 } }, grid: { display: false } } },
     }),
   }));
 

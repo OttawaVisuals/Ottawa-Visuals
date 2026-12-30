@@ -19,11 +19,11 @@
 <link rel="icon" type="image/png" href="../assets/img/avatar.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="pwhl-teams.js?v=usability-1"></script>
-<script src="pwhl-core.js?v=nav-20261027"></script>
-<script src="pwhl-sections.js?v=season-first-1"></script>
+<script src="pwhl-core.js?v=team-20261230"></script>
+<script src="pwhl-sections.js?v=team-20261230"></script>
 <script>
 // Apply theme before render to avoid a wrong-theme flash.
 (function(){
@@ -32,8 +32,8 @@
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
-<link rel="stylesheet" href="pwhl-facts.css?v=facts-3">
-<link rel="stylesheet" href="pwhl.css?v=season-first-1">
+<link rel="stylesheet" href="pwhl-facts.css?v=team-20261230">
+<link rel="stylesheet" href="pwhl.css?v=team-20261230">
 <!-- Shared Retrofit-style theme: re-points this page's tokens + top bar; adds light/dark/colour-blind switch -->
 <link rel="stylesheet" href="../assets/site-theme.css?v=a11y-20261103">
 <script src="../assets/site-theme.js?v=share-20261103"></script>
@@ -44,18 +44,37 @@
 
 <div id="pwhl-header"></div>
 <script>PWHL.header('home');</script>
-<script src="home-facts.js?v=home-facts-1"></script>
+<script src="home-facts.js?v=team-pick-2"></script>
+<script src="home-team.js?v=team-pick-2"></script>
 
 <div class="report">
-  <div class="hero ov-report-hero"><div class="ov-report-copy">
+  <div class="hero">
     <span class="eyebrow">Ottawa Visuals · Hockey</span>
     <h1>PWHL Dashboard</h1>
-    <p>League-wide stats, standings, leaders, and playoff results across every recorded PWHL season.</p>
-  </div><img class="ov-report-art" src="../assets/report-art/hockey.webp" width="512" height="256" alt="" aria-hidden="true" decoding="async"></div>
+    <p>The odd facts, joke awards and long bus rides behind the league. <a class="hero-skip" href="#season-now">Just here for the standings? ↓</a></p>
+  </div>
+  <section class="fact-banner" id="fact-banner" aria-label="Fact of the day" aria-busy="true"><p class="fact-note">Finding today's fact…</p></section>
   <p id="page-loading" role="status">Loading PWHL data…</p>
   <div id="load-error">Could not load this page. Check your connection and try again.</div>
 
   <div id="app" style="display:none;flex-direction:column;gap:30px;">
+    <div class="section" id="team-pick">
+      <div class="section-head"><div><h2 class="ov-section-marker" style="--ov-marker-art:url('../assets/report-art/hockey.webp');">Pick your team</h2>
+        <p>The page puts on its colours and digs up its oddities. Remembered on this device.</p></div></div>
+      <div id="team-pick-body"></div>
+    </div>
+
+    <div class="section" id="did-you-know">
+      <div class="section-head"><div><h2 class="ov-section-marker" style="--ov-marker-art:url('../assets/report-art/hockey.webp');">Did you know?</h2>
+        <p>More oddities from the data. Pick one to dig in.</p></div></div>
+      <div id="did-you-know-body" aria-live="polite"><p class="fact-note">Loading facts…</p></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><div><h2 class="ov-section-marker" style="--ov-marker-art:url('../assets/report-art/hockey.webp');">Awards nobody hands out</h2><p>Six leaders from any season, reshuffled every week. <a class="text-link" href="superlatives.html">See every award →</a></p></div></div>
+      <div class="awards-grid home-awards" id="home-awards"></div>
+    </div>
+
     <div class="section" id="season-now">
       <div class="section-head">
         <div>
@@ -104,10 +123,18 @@
       </div>
     </div>
 
-    <div class="section" id="did-you-know">
-      <div class="section-head"><div><h2 class="ov-section-marker" style="--ov-marker-art:url('../assets/report-art/hockey.webp');">Did you know?</h2>
-        <p>Oddities pulled from the data: where players grew up, how far they travel, and who has played for the most clubs. Click one to dig in.</p></div></div>
-      <div id="did-you-know-body" aria-live="polite"><p class="fact-note">Loading facts…</p></div>
+    <div class="section">
+      <div class="section-head"><div><h2 class="ov-section-marker" style="--ov-marker-art:url('../assets/report-art/hockey.webp');">Explore</h2><p>Everything else, one page each.</p></div></div>
+      <div class="explore">
+        <a href="origins.html"><span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 96 64" focusable="false"><use href="icon-concepts/explore.svg?v=explore-3#origins"></use></svg></span><b>Player origins</b><span>The smallest hometowns, towns that sent several players, birthday twins and who plays farthest from home, plus a birthplace map.</span></a>
+        <a href="teams.html"><span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 96 64" focusable="false"><use href="icon-concepts/explore.svg?v=explore-3#teams"></use></svg></span><b>Teams</b><span>Oldest and youngest rosters, most homegrown, name twins and shared birthdays, then records, goals and attendance.</span></a>
+        <a href="players.html"><span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 96 64" focusable="false"><use href="icon-concepts/explore.svg?v=explore-3#players"></use></svg></span><b>Players</b><span>Club-hoppers, long layoffs, ironwomen and one-game wonders, plus sortable tables and a page for every player.</span></a>
+        <a href="superlatives.html"><span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 96 64" focusable="false"><use href="icon-concepts/awards.svg?v=awards-redraw-1#goon"></use></svg></span><b>Superlatives</b><span>The Goon, the Vulture, the Shin-Pad Shooter, the Rap Sheet and other hardware nobody hands out.</span></a>
+        <a href="movement.html"><span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 96 64" focusable="false"><use href="icon-concepts/explore.svg?v=explore-3#movement"></use></svg></span><b>Movement</b><span>Explore player clusters by team and follow individual trades and changes between seasons.</span></a>
+        <a href="travel.html"><span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 96 64" focusable="false"><use href="icon-concepts/explore.svg?v=explore-3#travel"></use></svg></span><b>Team travel</b><span>Animate estimated routes for every team, this season so far or 2025–26, with bus, flight and airport-drive distances.</span></a>
+        <a href="recap.html"><span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 96 64" focusable="false"><use href="icon-concepts/explore.svg?v=explore-3#replay"></use></svg></span><b>Season replay</b><span>Replay each regular-season game day with team routes, standings, scoring leaders and playoff status.</span></a>
+        <a href="methodology.html"><span class="fact-icon" aria-hidden="true"><svg viewBox="0 0 96 64" focusable="false"><use href="icon-concepts/explore.svg?v=explore-3#howto"></use></svg></span><b>How it works</b><span>Data sources, definitions, and known coverage limits.</span></a>
+      </div>
     </div>
 
     <div class="section">
@@ -127,20 +154,6 @@
     </div>
 
     <div class="section">
-      <div class="section-head"><div><h2 class="ov-section-marker" style="--ov-marker-art:url('../assets/report-art/hockey.webp');">Explore</h2><p>Everything else, one page each.</p></div></div>
-      <div class="explore">
-        <a href="origins.html"><span class="n">01</span><b>Player origins</b><span>The smallest hometowns, towns that sent several players, birthday twins and who plays farthest from home, plus a birthplace map.</span></a>
-        <a href="teams.html"><span class="n">02</span><b>Teams</b><span>Oldest and youngest rosters, most homegrown, name twins and shared birthdays, then records, goals and attendance.</span></a>
-        <a href="players.html"><span class="n">03</span><b>Players</b><span>Club-hoppers, long layoffs, ironwomen and one-game wonders, plus sortable tables and a page for every player.</span></a>
-        <a href="superlatives.html"><span class="n">04</span><b>Superlatives</b><span>The Goon, the Vulture, the Shin-Pad Shooter, the Rap Sheet and other hardware nobody hands out.</span></a>
-        <a href="movement.html"><span class="n">05</span><b>Movement</b><span>Explore player clusters by team and follow individual trades and changes between seasons.</span></a>
-        <a href="travel.html"><span class="n">06</span><b>Team travel</b><span>Animate estimated routes for every team, this season so far or 2025–26, with bus, flight and airport-drive distances.</span></a>
-        <a href="recap.html"><span class="n">07</span><b>Season replay</b><span>Replay each regular-season game day with team routes, standings, scoring leaders and playoff status.</span></a>
-        <a href="methodology.html"><span class="n">08</span><b>How it works</b><span>Data sources, definitions, and known coverage limits.</span></a>
-      </div>
-    </div>
-
-    <div class="section">
       <div class="section-head">
         <div>
           <h2 class="ov-section-marker" style="--ov-marker-art:url('../assets/report-art/hockey.webp');">Playoff bracket</h2>
@@ -153,10 +166,6 @@
       </div>
     </div>
 
-    <div class="section">
-      <div class="section-head"><div><h2 class="ov-section-marker" style="--ov-marker-art:url('../assets/report-art/hockey.webp');">Random awards</h2><p>Five historical award leaders, refreshed weekly.</p></div></div>
-      <div class="awards-grid home-awards" id="home-awards"></div>
-    </div>
   </div>
 </div>
 
@@ -166,6 +175,7 @@
 </footer>
 
 <script>
+window.homeFacts(document.getElementById('did-you-know-body'), document.getElementById('fact-banner'));
 function renderHomeSeason(sid) {
   renderStandingsTable(sid);
   renderGoalsChart(sid);
@@ -174,11 +184,11 @@ function renderHomeSeason(sid) {
 PWHL.load(['meta', 'standings', 'leaders', 'games', 'elo', 'bracket', 'awards', 'overview'], { overview:'season-summary-v1', awards:'awards-extras-1' }).then(() => {
   PWHL.fillHeader();
   document.getElementById('app').style.display = 'flex';
-  window.homeFacts(document.getElementById('did-you-know-body'));
   currentBracketSeasonId = META.current_playoff_season_id || Object.keys(BRACKET)[0];
   buildLeaderTabs();
   buildBracketTabs();
   PWHL.seasonSelect(document.getElementById('season-select'), PWHL.statSeasons(), renderHomeSeason);
+  window.homeTeam(document.getElementById('team-pick-body'), () => renderStandingsTable(currentSeasonId));
   renderSeasonGames();
   renderOverview();
   renderHomeSeason(currentSeasonId);
