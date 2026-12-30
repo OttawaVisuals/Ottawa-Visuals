@@ -710,7 +710,7 @@ p{margin:0;}
             <div class="chart-note" id="bracket-note"></div>
           </div>
           <div>
-            <div style="font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-3);margin-bottom:6px;">MLS benchmark price history — <span id="afford-board-lbl">Ottawa</span> (2005–present)</div>
+            <div style="font-family:var(--font-mono);font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-3);margin-bottom:6px;">MLS benchmark price history — <span id="afford-board-lbl">Ottawa</span> (2005–<span id="afford-end">2026</span>)</div>
             <div class="chart-wrap" style="height:110px;"><canvas id="afford-chart"></canvas></div>
             <div class="legend" style="margin-top:4px;">
               <div class="li"><div class="ld" style="background:#e85a44;"></div>Actual benchmark</div>
@@ -798,7 +798,7 @@ p{margin:0;}
           <p style="font-weight:600;color:var(--ink);margin-bottom:4px;">Neighbourhood profile</p>
           <p>Source: Statistics Canada 2021 Census Profile by forward sortation area (FSA).</p>
           <p style="margin-top:8px;font-weight:600;color:var(--ink);">CPI adjustment</p>
-          <p>Source: Statistics Canada table 18-10-0005-01 (annual average, all-items, Canada, base 2002=100). Used to inflation-adjust the 2005 Ottawa benchmark price to today's dollars for comparison.</p>
+          <p>Source: Statistics Canada table 18-10-0004-01 (monthly, all-items, Canada, 2002=100). The December 2005 benchmark price is raised by inflation to the month of each later price for comparison.</p>
           <p style="margin-top:8px;font-weight:600;color:var(--ink);">Housing data</p>
           <p>Ottawa data provided by <a href="https://www.reddit.com/user/ottawaagent/" target="_blank" style="color:var(--accent);">u/ottawaagent</a> (Reddit). CREA MLS HPI benchmark prices.</p>
           <p style="margin-top:8px;font-weight:600;color:var(--ink);">Average Spending</p>
@@ -1721,10 +1721,10 @@ function renderAffordChart(grossIncome, downpayment, rate, amort, proptax, heat,
   const boardLblEl = document.getElementById('afford-board-lbl');
   if (boardLblEl) boardLblEl.textContent = boardKey.replace(/_/g,' ').replace(/([A-Z])/g, m => m).toLowerCase().replace(/^./, s => s.toUpperCase());
 
-  // Year → composite price
-  const byYear = {};
+  // Year → last composite price of that year, and the month it is from
+  const byYear = {}, monthOf = {};
   boardData.history.forEach(h => {
-    if (h.composite) byYear[h.date.substring(0,4)] = h.composite;
+    if (h.composite) { byYear[h.date.substring(0,4)] = h.composite; monthOf[h.date.substring(0,4)] = h.date; }
   });
 
   const allYears  = Object.keys(byYear).sort();
@@ -1736,17 +1736,18 @@ function renderAffordChart(grossIncome, downpayment, rate, amort, proptax, heat,
   }
 
   const baseYear  = '2005';
-  const baseCpi   = parseFloat(cpi[baseYear]) || 107.0;
-  const nowCpi    = parseFloat(cpi[showYears[showYears.length-1]]) || baseCpi;
-  const basePrice = parseFloat(byYear[baseYear]) || parseFloat(byYear[showYears[0]]) || 0;
+  // CPI for the same month as each price, so both lines cover the same period
+  const cpiFor    = y => parseFloat(cpi[monthOf[y]]) || null;
+  const baseCpi   = cpiFor(baseYear);
+  const basePrice = parseFloat(byYear[baseYear]) || 0;
 
   // Line 1: actual benchmark
   const actualPrices = showYears.map(y => byYear[y] ? byYear[y] / 1000 : null);
 
   // Line 2: 2005 price × CPI ratio (pure inflation path)
   const cpiLine = showYears.map(y => {
-    const c = parseFloat(cpi[y]);
-    return c && basePrice ? Math.round(basePrice * c / baseCpi) / 1000 : null;
+    const c = cpiFor(y);
+    return c && baseCpi && basePrice ? Math.round(basePrice * c / baseCpi) / 1000 : null;
   });
 
   // Line 3: max affordable each year with TODAY'S income at stress rate
@@ -1828,9 +1829,11 @@ function renderAffordChart(grossIncome, downpayment, rate, amort, proptax, heat,
   const latestA  = byYear[latestY];
   const latestC  = cpiLine[cpiLine.length - 1] * 1000;
   const premium  = latestA && latestC ? Math.round((latestA / latestC - 1) * 100) : null;
+  const latestMonth = new Date(monthOf[latestY] + '-15').toLocaleDateString('en-CA', {month:'long', year:'numeric'});
+  document.getElementById('afford-end').textContent = latestMonth;
   const stressDisp = Math.max(rate + 2, 5.25).toFixed(2);
   document.getElementById('afford-note').textContent = premium != null
-    ? `${boardKey.replace(/_/g,' ')} prices are ${premium}% above the 2005 CPI-adjusted baseline. ` +
+    ? `${boardKey.replace(/_/g,' ')} prices in ${latestMonth} were ${Math.abs(premium)}% ${premium >= 0 ? 'above' : 'below'} the 2005 price adjusted for inflation. ` +
       `Green = max affordable (GDS ≤ 39% at ${stressDisp}% stress rate) with today's income.`
     : 'Source: CREA MLS HPI · StatCan CPI.';
 }

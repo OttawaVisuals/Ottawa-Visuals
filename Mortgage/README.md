@@ -30,5 +30,8 @@ ending at the newest reading and prints that date under the chart.
 ## Method
 
 Qualifying uses OSFI B-20 rules: GDS ≤ 39% and TDS ≤ 44% at the greater of your
-rate + 2% or 5.25%. Ottawa MLS benchmark prices (CREA HPI) run 2005–present,
-inflation-adjusted with Statistics Canada CPI.
+rate + 2% or 5.25%. Ottawa MLS benchmark prices (CREA HPI) run from 2005,
+inflation-adjusted with Statistics Canada's monthly CPI for the same month as each price.
+
+Inflation refreshes itself every Monday (`Pipeline/fetch_cpi.py`). Benchmark prices are
+updated by hand in `Static/crea_benchmarks_*.csv` and currently end at April 2026.
