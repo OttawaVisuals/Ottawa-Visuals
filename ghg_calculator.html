@@ -60,7 +60,8 @@ html[data-embedded] body{background:transparent}
 .input-row input::placeholder{color:var(--ink-3)}
 .unit{font-size:14px;color:var(--ink-2)}
 .section-sub{font-size:12px;color:var(--ink-3);margin:2px 0 12px}
-.section-sub a{color:var(--blue-text)}
+.factor-notes{margin:12px 0 0 16px;font-size:12px;line-height:1.6;color:var(--ink-2)}
+.factor-notes a{color:var(--blue-text)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .met{background:var(--bg-3);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
 .met svg{width:40px;height:40px;display:block;margin-bottom:8px}
@@ -117,7 +118,7 @@ html[data-embedded] body{background:transparent}
 
   <section class="rcard">
   <h2>Vehicles</h2>
-  <p class="section-sub">Round trip St. John's to Vancouver (14,198 km)</p>
+  <p class="section-sub">Round trip St. John's to Vancouver (14,804 km)</p>
   <div class="grid">
 
     <div class="met">
@@ -192,7 +193,7 @@ html[data-embedded] body{background:transparent}
 
   <section class="rcard">
   <h2>Other equivalents</h2>
-  <p class="section-sub">Flights are for the whole aircraft, not one passenger</p>
+  <p class="section-sub">Flights are for a whole Airbus A320, not one passenger</p>
   <div class="grid">
 
     <div class="met">
@@ -249,26 +250,33 @@ html[data-embedded] body{background:transparent}
   <section class="rcard">
   <h2>Emission factors</h2>
   <ul class="factors">
-    <li>Ford F-150 <b>256.6 gCO₂e/km</b></li>
-    <li>Honda Civic <b>149.6 gCO₂e/km</b></li>
-    <li>Hyundai Ioniq (Alberta) <b>139.8 gCO₂e/km</b></li>
-    <li>Hyundai Ioniq (Ontario) <b>6.2 gCO₂e/km</b></li>
-    <li>Flight St. John's–Vancouver <b>75.72 tCO₂e/flight</b></li>
+    <li>Ford F-150 (2026, 2.7 L, 2WD) <b>264 gCO₂/km</b></li>
+    <li>Honda Civic sedan (2026, gas) <b>156 gCO₂/km</b></li>
+    <li>Hyundai Ioniq Electric (2021), Alberta <b>54.7 gCO₂e/km</b></li>
+    <li>Hyundai Ioniq Electric (2021), Ontario <b>11.5 gCO₂e/km</b></li>
+    <li>Flight St. John's–Vancouver (Airbus A320) <b>about 46 tCO₂/flight</b></li>
     <li>Oil <b>0.43 tCO₂/barrel</b></li>
     <li>Forest, per Central Park <b>843 tCO₂/year</b></li>
     <li>Propane cylinder <b>0.0244 tCO₂e/cylinder</b></li>
   </ul>
-  <p class="section-sub" style="margin:10px 0 0">Oil and forest factors: <a href="https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references">US EPA</a>, checked December 30, 2026. Forest: 1.00 tonne per acre a year × 843 acres.</p>
+  <ul class="factor-notes">
+    <li>Cars: <a href="https://open.canada.ca/data/en/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64">Natural Resources Canada fuel ratings</a>, city and highway combined. Gas cars count exhaust CO₂ only.</li>
+    <li>Ioniq: 15.8 kWh per 100 km × the grid's emissions in 2024, 346 g/kWh in Alberta and 73 g/kWh in Ontario (<a href="https://www.canada.ca/en/environment-climate-change/services/climate-change/pricing-pollution-how-it-will-work/output-based-pricing-system/federal-greenhouse-gas-offset-system/emission-factors-reference-values.html">Environment and Climate Change Canada</a>).</li>
+    <li>Road distance: 7,402 km each way (<a href="https://financial-affairs.mcmaster.ca/app/uploads/2018/08/kmscanadiancities.pdf">Canadian city distance table</a>).</li>
+    <li>Flight: our estimate for 5,009 km, from the <a href="https://www.icao.int/sites/default/files/sp-files/environmental-protection/CarbonOffset/Documents/ICAO%20MethodologyV3.pdf">ICAO aircraft fuel table</a> (2010), extended slightly past its longest A320 distance. Larger jets emit more.</li>
+    <li>Oil and forest: <a href="https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references">US EPA</a>. Forest is 1.00 tonne per acre a year × 843 acres.</li>
+    <li>Checked December 30, 2026.</li>
+  </ul>
   </section>
 </main>
 
 <script>
-var TRIP_KM = 14198;
+var TRIP_KM = 14804;
 var vehicles = [
-  {gco2_per_km: 256.6},
-  {gco2_per_km: 149.6},
-  {gco2_per_km: 139.8},
-  {gco2_per_km: 6.2}
+  {gco2_per_km: 264},
+  {gco2_per_km: 156},
+  {gco2_per_km: 54.7},
+  {gco2_per_km: 11.5}
 ];
 
 function fmt(n) {
@@ -295,7 +303,7 @@ function calc() {
     set("v" + i + "-km",    fmt(km));
   }
 
-  set("o0-val", fmt(tco2 > 0 ? tco2 / 75.72266667 : 0));
+  set("o0-val", fmt(tco2 > 0 ? tco2 / 46 : 0));
   set("o1-val", fmt(tco2 > 0 ? tco2 / 0.43 : 0));
   set("o2-val", fmt(tco2 > 0 ? tco2 / 843 : 0));
   set("o3-val", fmt(tco2 > 0 ? tco2 / 0.024390244 : 0));
