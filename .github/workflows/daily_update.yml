@@ -91,6 +91,10 @@ jobs:
         # by hand when new players with unseen hometowns appear.
         run: python PWHL/scripts/build_origins_facts.py
 
+      - name: Build origins map
+        # A new season joins the map once its first games are in.
+        run: python PWHL/scripts/build_origins_map.py
+
       - name: Build team oddities
         run: python PWHL/scripts/build_team_oddities.py
 

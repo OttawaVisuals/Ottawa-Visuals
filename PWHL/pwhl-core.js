@@ -220,19 +220,23 @@ PWHL.fail = function (err) {
 // --------------------------------------------------------- season picker
 // The chosen season follows you between pages (URL ?season=, then the last
 // pick, then the current regular season).
-PWHL.initialSeason = function (valid) {
+PWHL.wantedSeasons = function () {
   const fromUrl = new URLSearchParams(location.search).get('season');
   let saved = null;
   try { saved = localStorage.getItem('pwhl-season'); } catch (e) {}
-  for (const s of [fromUrl, saved, META.current_season_id]) if (s && valid.includes(s)) return s;
-  return valid[valid.length - 1];
+  return [fromUrl, saved, META.current_season_id].filter(Boolean);
+};
+PWHL.initialSeason = function (valid) {
+  return PWHL.wantedSeasons().find(s => valid.includes(s)) || valid[valid.length - 1];
 };
 PWHL.seasonSelect = function (selectEl, seasonIds, onChange) {
   selectEl.innerHTML = seasonIds.slice().sort((a, b) => Number(b) - Number(a))
     .map(s => `<option value="${s}">${esc(seasonName(s))}</option>`).join('');
   currentSeasonId = PWHL.initialSeason(seasonIds);
   selectEl.value = currentSeasonId;
-  if (currentSeasonId) PWHL.rememberSeason(currentSeasonId);
+  // A page without the season you're on shows another one, but that stand-in
+  // isn't your pick, so it must not follow you to the other pages.
+  if (currentSeasonId && currentSeasonId === PWHL.wantedSeasons()[0]) PWHL.rememberSeason(currentSeasonId);
   selectEl.addEventListener('change', () => {
     PWHL.rememberSeason(selectEl.value);
     onChange(currentSeasonId);

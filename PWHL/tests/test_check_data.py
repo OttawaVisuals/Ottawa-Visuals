@@ -1,6 +1,7 @@
 """The publish check must stop each kind of bad data it was built for."""
 
 import copy
+import json
 import os
 import sys
 import tempfile
@@ -82,6 +83,18 @@ class PublishCheck(unittest.TestCase):
         rep = run(d)
         self.assertEqual(rep.failures, [])
         self.assertTrue(any("match the play-by-play" in w for w in rep.warnings))
+
+    def test_season_missing_from_origins_map_stops(self):
+        d = good()
+        d["seasons"][0]["season_name"] = "2025-26"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "pwhl_origins_map.json"
+            places = [{"name": "A", "count": 3, "coordinates": [1, 2]}]
+            for seasons, failures in (({}, 1), ({"8": {"players": 3, "places": places}}, 0)):
+                path.write_text(json.dumps({"seasons": seasons}))
+                rep = cd.Report()
+                cd.check_origins_map(d, rep, Path(tmp))
+                self.assertEqual(len(rep.failures), failures)
 
     def test_reformatted_birthplace_stops(self):
         player = {"player_id": "1", "player_name": "A", "birthplace": "Toronto, Ontario, Canada"}

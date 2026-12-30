@@ -5,7 +5,7 @@ function originsRender(seasonId) {
   originsMarkers.clearLayers();
   const grouped = new Map();
   let mappedPlayers = 0;
-  for (const place of season.birthplaces.places) {
+  for (const place of season.places) {
     const coords = place.coordinates;
     if (!coords || coords.length !== 2 || !coords.every(Number.isFinite)) continue;
     mappedPlayers += Number(place.count || 1);
@@ -33,9 +33,9 @@ function originsRender(seasonId) {
   } else {
     originsMap.setView([45,-90],3);
   }
-  const missing = season.birthplaces.players-mappedPlayers;
+  const missing = season.players-mappedPlayers;
   originsMap.invalidateSize();
-  document.getElementById('origins-summary').textContent = `${season.label} · ${mappedPlayers} of ${season.birthplaces.players} player origins mapped · ${points.length} mapped places${missing ? ` · ${missing} unknown or unmatched` : ''}`;
+  document.getElementById('origins-summary').textContent = `${season.label} · ${mappedPlayers} of ${season.players} player origins mapped · ${points.length} mapped places${missing ? ` · ${missing} unknown or unmatched` : ''}`;
   document.getElementById('origins-status').hidden = false;
   document.getElementById('origins-status').textContent = 'Select a marker for birthplace names and player count. Zoom in to separate nearby locations.';
 }
@@ -50,7 +50,7 @@ fetch('data/json/pwhl_origins_facts.json?v=facts-1')
 
 Promise.all([
   PWHL.load(['meta']),
-  fetch('data/json/pwhl_season_recap.json?v=origins-1').then(r => {if(!r.ok) throw Error(`Origins data HTTP ${r.status}`);return r.json()}),
+  fetch('data/json/pwhl_origins_map.json').then(r => {if(!r.ok) throw Error(`Origins data HTTP ${r.status}`);return r.json()}),
 ]).then(([,data]) => {
   originsData = data;
   PWHL.fillHeader();

@@ -44,6 +44,7 @@ Mobile layout checks, fixes and device-testing limits are recorded in
 | `scripts/pwhl_stats.py` | Shared rules for duplicate stat rows, league-wide player totals, club-specific splits and matching shot/goal events |
 | `data/json/pwhl_team_players.json` | Season × club × player splits for team pages; league leaderboards and awards use separate combined-player totals |
 | `tests/test_stats.py` | Counting regressions, including traded players, shot/goal reconciliation and roster labels; run after the dashboard and team-award builders |
+| `scripts/build_origins_map.py` | Daily: the birthplace map on `origins.html`, one entry per regular season with games. Prints any place it cannot locate |
 | `scripts/check_data.py` | Last step before the daily commit: every finished game is complete, sources agree, no file suddenly shrank. Any failure skips the publish, so the last good version stays live |
 | `tests/test_check_data.py` | Feeds `check_data.py` each kind of bad data and confirms that it stops |
 | `scripts/build_pwhl_overview.py` | Builds league-wide completed-game totals for the dashboard home KPIs |

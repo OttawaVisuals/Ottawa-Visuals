@@ -34,6 +34,7 @@ SMALL_DIFFERENCES = 3
 MIN_SIZE_KEPT = 0.7      # a file may not fall below 70% of its published size
 MIN_ROWS_KEPT = 0.99     # raw history only grows; allow a few removed rows
 MIN_READABLE = 0.8       # share of shots whose on-ice player lists can be read
+MIN_MAPPED = 0.9         # share of a season's players with a place on the origins map
 OVERDUE_DAYS = 3
 LINES_AFTER_GAMES = 60   # by then every club has a trio and pair over the minimum
 
@@ -302,6 +303,25 @@ def check_shrink(rep, sizes, rows_before):
     rep.expect("No past records were lost", lost)
 
 
+def check_origins_map(d, rep, json_dir):
+    regular = [s for s in d["seasons"] if s["career"] == "1" and s["playoff"] == "0"]
+    played = defaultdict(set)
+    for r in d["logs"]:
+        played[r["season_id"]].add(r["player_id"])
+    seasons = json.loads((json_dir / "pwhl_origins_map.json").read_text(encoding="utf-8"))["seasons"]
+    wrong = []
+    for s in regular:
+        n = len(played[s["season_id"]])
+        if not n:
+            continue
+        m = seasons.get(s["season_id"])
+        if not m or m["players"] != n:
+            wrong.append(f"{s['season_name']} has {m['players'] if m else 0} of {n} players")
+        elif sum(p["count"] for p in m["places"] if p["coordinates"]) < n * MIN_MAPPED:
+            wrong.append(f"{s['season_name']} has too few players located")
+    rep.expect("Every season is on the origins map", wrong)
+
+
 def main():
     rep = Report()
     d = load(DATA)
@@ -310,6 +330,7 @@ def main():
     check_agreement(d, rep)
     check_players(d, rep, DATA / "json")
     check_lines(d, rep, DATA / "json")
+    check_origins_map(d, rep, DATA / "json")
     check_shrink(rep, published_sizes(), published_rows)
     known = json.loads((DATA / "json" / "pwhl_birthplace_coordinates.json").read_text(encoding="utf-8"))["locations"]
     before = published_text((DATA / "pwhl_players_info.csv").as_posix())
