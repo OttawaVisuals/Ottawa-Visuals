@@ -325,6 +325,8 @@ const FSA_PROVINCE = {
   R:'MB',S:'SK',T:'AB',V:'BC',
   X:'NT',Y:'YT'
 };
+// X is shared: X0A, X0B and X0C are Nunavut, the rest Northwest Territories
+const provinceOf = fsa => /^X0[ABC]$/.test(fsa) ? 'NU' : FSA_PROVINCE[fsa[0]];
 
 const PROV_NAMES = {
   NL:'Newfoundland & Labrador',PE:'Prince Edward Island',NS:'Nova Scotia',
@@ -425,8 +427,7 @@ function aggregateBrackets(fsas, dataset) {
 }
 
 function getFSAsForProvince(provCode) {
-  const letters = Object.keys(FSA_PROVINCE).filter(k=>FSA_PROVINCE[k]===provCode);
-  return Object.keys(DATA.income2021).filter(fsa=>letters.includes(fsa[0]));
+  return Object.keys(DATA.income2021).filter(fsa=>provinceOf(fsa)===provCode);
 }
 
 // Income below which a share q of filers fall, assuming filers are spread evenly
@@ -563,7 +564,7 @@ let _lastRender = null;
 function render(fsa, age, income, netWorth) {
   _lastRender = [fsa, age, income, netWorth];
   try {
-    const provCode=FSA_PROVINCE[fsa[0]]||'ON';
+    const provCode=provinceOf(fsa)||'ON';
     const provName=PROV_NAMES[provCode]||provCode;
     const fsaData21=DATA.income2021[fsa];
     const fsaCensus=DATA.census[fsa];
