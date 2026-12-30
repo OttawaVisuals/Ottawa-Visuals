@@ -1,6 +1,7 @@
 // Regular-season replay. Numbers are built by scripts/build_pwhl_recap.py.
 const recapNS = 'http://www.w3.org/2000/svg';
-const recapDuration = 75000;
+// A full season plays in 75 seconds; a season just under way plays faster, not in slow motion.
+const recapDuration = () => Math.min(75000, recapDays.length * 1200);
 let recapData, recapGeography, recapSeason, recapSeasonId, recapDays = [], recapRegularDays = [], recapIndex = -1;
 let recapPosition = 0, recapPlaying = false, recapLastFrame = 0, recapFocus = null;
 let recapCurrentPaths = [], recapMarkers = [], recapFrameId = 0;
@@ -459,7 +460,7 @@ function recapTick(now) {
   if (!recapPlaying) return;
   if (recapLastFrame) {
     const speed = Number(recapEl('recap-speed').value);
-    recapPosition += (now - recapLastFrame) / recapDuration * recapDays.length * speed;
+    recapPosition += (now - recapLastFrame) / recapDuration() * recapDays.length * speed;
   }
   recapLastFrame = now;
   if (recapPosition >= recapDays.length) {
@@ -509,6 +510,7 @@ function recapSetSeason(sid) {
   recapMapBoundsKey = '';
   recapSetProjection();
   recapEl('recap-scrub').max = String(recapDays.length-1);
+  recapEl('recap-speed').querySelector('option[value="1"]').textContent = `1× · ${Math.round(recapDuration() / 1000)} sec`;
   recapEl('recap-team-legend').innerHTML = recapSeason.teams.map(code =>
     `<button type="button" data-team="${esc(code)}" style="--team:${teamColor(code)}" aria-label="Highlight ${esc(recapTeamCity(code))}" aria-pressed="false">${PWHL.image(recapTeamLogoUrl(code))}<span>${esc(recapTeamCity(code))}</span></button>`).join('');
   recapEl('recap-team-legend').querySelectorAll('button').forEach(button =>
@@ -531,7 +533,7 @@ async function recapToggleFullscreen() {
 
 Promise.all([
   PWHL.load(['meta']),
-  fetch('data/json/pwhl_season_recap.json?v=recap-19').then(r => {if(!r.ok) throw Error(`Recap HTTP ${r.status}`);return r.json()}),
+  fetch('data/json/pwhl_season_recap.json').then(r => {if(!r.ok) throw Error(`Recap HTTP ${r.status}`);return r.json()}),
   fetch('data/json/pwhl_movement_geography.json?v=movement-9').then(r => {if(!r.ok) throw Error(`Map HTTP ${r.status}`);return r.json()}),
 ]).then(([,data,geography]) => {
   recapData = data; recapGeography = geography;

@@ -322,6 +322,20 @@ def check_origins_map(d, rep, json_dir):
     rep.expect("Every season is on the origins map", wrong)
 
 
+def check_replay(d, rep, json_dir):
+    """Warns only: an old replay is still right, just missing the latest games."""
+    seasons = json.loads((json_dir / "pwhl_season_recap.json").read_text(encoding="utf-8"))["seasons"]
+    behind = []
+    for s in d["seasons"]:
+        if s["career"] != "1" or s["playoff"] == "1":
+            continue
+        played = {g["date_played"] for g in d["games"] if g["season_id"] == s["season_id"] and true(g["is_final"])}
+        shown = [day["date"] for day in (seasons.get(s["season_id"]) or {}).get("days", [])]
+        if played and (not shown or shown[-1] < max(played)):
+            behind.append(f"{s['season_name']} stops at {shown[-1] if shown else 'nothing'}, games run to {max(played)}")
+    rep.warn("Season replay includes the latest games", behind)
+
+
 def main():
     rep = Report()
     d = load(DATA)
@@ -331,6 +345,7 @@ def main():
     check_players(d, rep, DATA / "json")
     check_lines(d, rep, DATA / "json")
     check_origins_map(d, rep, DATA / "json")
+    check_replay(d, rep, DATA / "json")
     check_shrink(rep, published_sizes(), published_rows)
     known = json.loads((DATA / "json" / "pwhl_birthplace_coordinates.json").read_text(encoding="utf-8"))["locations"]
     before = published_text((DATA / "pwhl_players_info.csv").as_posix())

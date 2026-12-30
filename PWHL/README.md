@@ -21,7 +21,7 @@ through" date) and remembers the season you picked (`?season=` / localStorage).
 | `player.html?id=<player_id>` | One player: role tag, season tiles, game-by-game chart, shot map, goalie matchups, home/away split, best games, career table, game log |
 | `superlatives.html` | Tongue-in-cheek player awards (totals or per 60), historical team awards, the Rap Sheet, the Hall of Sustained Quirk |
 | `travel.html` | Animated, estimated regular-season itineraries for every team (2026–27 so far, updated daily, and 2025–26), with road, air and airport-drive distances and times |
-| `recap.html` | 75-second replay of each completed regular season through playoffs and the champion finale, with modeled routes, playoff bracket, game highlights, counters and team trends |
+| `recap.html` | Replay of each regular season, up to 75 seconds long, through playoffs and the champion finale; the season in progress gains a frame per game date (its playoffs wait for a bracket that fits the 2026-27 format), with modeled routes, playoff bracket, game highlights, counters and team trends |
 | `origins.html` | Origins and oddities: players per country, province and state (total and per capita), smallest hometowns, same-town teammates, birthday twins, home-to-arena distance, plus the zoomable birthplace map with season selector |
 | `movement.html` | Player movement: a team network (one dot per player-team, one directional line per move between clubs) and a map view, with a team filter and period selector |
 | `methodology.html` | Data sources, stat definitions, known coverage limits and league shot patterns |
@@ -50,7 +50,7 @@ Mobile layout checks, fixes and device-testing limits are recorded in
 | `scripts/build_pwhl_overview.py` | Builds league-wide completed-game totals for the dashboard home KPIs |
 | `scripts/import_pwhl_salary_guide.py` | One-time extraction of the supplied PWHLPA 2025–26 salary PDF into the reviewable salary CSV (requires `pypdf`) |
 | `scripts/build_pwhl_team_awards.py` | Builds season-by-season team scoring concentration, penalty-rate and listed-salary distribution comparisons |
-| `scripts/build_pwhl_recap.py` | Reconstructs regular-season standings, playoff bracket snapshots, game highlights, birthplace counts and running counters; validates season-end team totals and writes `pwhl_season_recap.json` |
+| `scripts/build_pwhl_recap.py` | Daily. Reconstructs regular-season standings, playoff bracket snapshots, game highlights, birthplace counts and running counters; validates season-end team totals and writes `pwhl_season_recap.json` |
 | `scripts/geocode_recap_birthplaces.py` | One-time, cached lookup of player birthplace coordinates; run manually when new birthplace names are added, then rebuild the recap JSON |
 | `scripts/build_elo.py` | Team Elo ratings, upcoming-game win chances and 10,000-run playoff simulations; writes `pwhl_elo.json`. The playoff format per league year lives in its `FORMATS` dict, so update it when the league changes format |
 | `scripts/build_models.py` | Builds optional experimental model artifacts and most-used 5v5 line summaries; active pages do not use the experimental outputs |

@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "PWHL/scripts"))
 from build_models import fix_goal_onice, line_combos
+from build_pwhl_recap import playoff_status
 from pwhl_stats import build_leaders, build_team_players, deduplicate_season_stats, latest_clubs, latest_numbers, unique_shots
 
 
@@ -76,6 +77,15 @@ class CountingRules(unittest.TestCase):
             self.assertEqual(len(teams["A"][kind]), 2)
             self.assertEqual(sum(u["gf"] for u in teams["A"][kind]), 1)
             self.assertEqual(sum(u["ga"] for u in teams["B"][kind]), 1)
+
+    def test_replay_only_marks_certain_playoff_places(self):
+        team = lambda code, p, gp: {"team": code, "p": p, "gp": gp}
+        lead, mid, last = team("A", 20, 8), team("B", 10, 8), team("C", 3, 8)
+        ten = dict.fromkeys("ABC", 10)
+        self.assertEqual(playoff_status(lead, [mid, last], 1, ten), "in")   # B can reach 16
+        self.assertEqual(playoff_status(last, [lead, mid], 1, ten), "out")  # C can reach 9
+        self.assertEqual(playoff_status(lead, [mid, last], 1, dict.fromkeys("ABC", 12)), "")  # B can reach 22
+        self.assertEqual(playoff_status(mid, [lead, last], 2, ten), "in")
 
     def test_latest_number_follows_newest_roster_and_club(self):
         seasons = [{"season_id": "1", "start_date": "2024-01-01"},

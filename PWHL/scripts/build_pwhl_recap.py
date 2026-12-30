@@ -3,6 +3,9 @@
 Usage: python PWHL/scripts/build_pwhl_recap.py
 All numbers come from the local HockeyTech extracts. Map routes are schematic
 venue-to-venue assumptions, not observed team travel.
+
+Runs in the daily update. Every regular season joins once each club has hosted
+a game, and the season in progress grows by one frame per game date.
 """
 
 from __future__ import annotations
@@ -14,11 +17,11 @@ from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 
+from build_elo import FORMATS, league_year
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-SEASONS = {"1": "2024", "5": "2024–25", "8": "2025–26"}
-PLAYOFF_SEASONS = {"1": "3", "5": "6", "8": "9"}
-PLAYOFF_SPOTS = 4
+PLAYOFF_SPOTS = 4         # in the whole league, for seasons without conferences
 BUS_LIMIT_KM = 400 * 1.609344
 
 
@@ -37,6 +40,37 @@ def number(value):
 def game_date(value):
     # strptime accepts the extra space used by the feed before one-digit days.
     return datetime.strptime(value, "%A, %B %d, %Y").date().isoformat()
+
+
+def find_seasons():
+    """{regular season id: (label, playoff season id or None, league year)}"""
+    catalog = rows("pwhl_seasons.csv")
+    # Playoffs are named for the spring: "2026 Playoffs" ends season "2025-26".
+    spring = lambda year: year[:2] + year[-2:]
+    playoffs = {league_year(s["season_name"]): s["season_id"] for s in catalog if s["playoff"] == "1"}
+    found = {}
+    for s in catalog:
+        if s["career"] == "1" and s["playoff"] == "0":
+            year = league_year(s["season_name"])
+            found[s["season_id"]] = (year.replace("-", "–"), playoffs.get(spring(year)), year)
+    return found
+
+
+def playoff_groups(year, id_to_code, teams):
+    """[(clubs competing for the same places, places)]"""
+    fmt = FORMATS.get(year)
+    if not fmt:
+        return [(set(teams), PLAYOFF_SPOTS)]
+    return [({id_to_code[t] for t in ids}, fmt["per_conference"]) for ids in fmt["conferences"].values()]
+
+
+def playoff_status(row, rivals, spots, scheduled):
+    """"in" / "out" once certain, whatever happens in the games left, else ""."""
+    left = lambda r: scheduled[r["team"]] - r["gp"]
+    best = row["p"] + 3 * left(row)
+    could_catch = sum(r["p"] + 3 * left(r) >= row["p"] for r in rivals)
+    safely_ahead = sum(r["p"] > best for r in rivals)
+    return "in" if could_catch < spots else "out" if safely_ahead >= spots else ""
 
 
 def great_circle(a, b):
@@ -64,6 +98,8 @@ def main():
         pbp_by_game[event["game_id"]].append(event)
     playoff_bracket = rows("pwhl_playoff_bracket.csv")
     team_rows = rows("pwhl_teams.csv")
+    schedule = rows("pwhl_season_game_ids.csv")
+    seasons = find_seasons()
     suspension_dates = defaultdict(list)
     for transaction in rows("pwhl_transactions.csv"):
         description = " ".join((transaction.get("title", ""), transaction.get("detail", ""))).casefold()
@@ -71,30 +107,36 @@ def main():
             suspension_dates[(transaction.get("season_id", ""), transaction.get("transaction_date", ""))].append(
                 transaction.get("player_name") or names.get(transaction.get("player_id", ""), "Player"))
     birth_rosters = {(r["season_id"], r["player_id"]): r
-                     for r in rows("pwhl_team_rosters.csv") if r["season_id"] in SEASONS}
+                     for r in rows("pwhl_team_rosters.csv") if r["season_id"] in seasons}
     venues = {}
-    for row in rows("pwhl_venues.csv"):
+    for row in rows("PWHL_Venues.csv"):
         if row.get("Latitude") and row.get("Longitude"):
             venues[row["venue"]] = [float(row["Longitude"]), float(row["Latitude"])]
     coordinate_path = DATA / "json/pwhl_birthplace_coordinates.json"
     birthplace_coordinates = json.loads(coordinate_path.read_text(encoding="utf-8"))["locations"] if coordinate_path.exists() else {}
 
     result = {"seasons": {}}
-    for sid, label in SEASONS.items():
-        games = sorted(games_by_season[sid], key=lambda g: (game_date(g["date"]), number(g["game_id"])))
+    for sid, (label, psid, year) in seasons.items():
+        games = sorted(games_by_season.get(sid, []), key=lambda g: (game_date(g["date"]), number(g["game_id"])))
         game_ids = {g["game_id"] for g in games}
         id_to_code = {r["team_id"]: r["team_code"] for r in team_rows if r["season_id"] == sid}
         teams = sorted({g["home_code"] for g in games} | {g["away_code"] for g in games})
-        scheduled_games = Counter(code for g in games for code in (g["home_code"], g["away_code"]))
+        # The whole schedule, not just games played, so nobody clinches early.
+        scheduled_games = Counter(id_to_code.get(g[side]) for g in schedule if g["season_id"] == sid
+                                  for side in ("home_team_id", "visiting_team_id"))
+        if not games or set(teams) != set(scheduled_games):
+            print(f"{label}: skipped, not every club has played yet")
+            continue
+        groups = playoff_groups(year, id_to_code, teams)
         official = {r["team_code"]: r for r in rows("pwhl_standings.csv") if r["season_id"] == sid}
         home_venues = defaultdict(Counter)
         for game in games:
             if not game["takeover"]:
                 home_venues[game["home_code"]][game["venue"]] += 1
         bases = {code: counts.most_common(1)[0][0] for code, counts in home_venues.items()}
-        for code in teams:
-            if code not in bases:
-                raise ValueError(f"No home rink for {sid} {code}")
+        if set(teams) - set(bases):
+            print(f"{label}: skipped, no home game yet for {sorted(set(teams) - set(bases))}")
+            continue
 
         def coords(venue):
             if venue in venues:
@@ -249,16 +291,14 @@ def main():
             # official tie-break snapshots, so row order within a tie is display only.
             for index, row in enumerate(standing):
                 row["rank"] = 1 + sum(other["p"] > row["p"] for other in standing)
-                max_points = row["p"] + 3 * (scheduled_games[row["team"]] - row["gp"])
-                could_catch = sum(other["team"] != row["team"] and
-                                  other["p"] + 3 * (scheduled_games[other["team"]] - other["gp"]) >= row["p"]
-                                  for other in standing)
-                safely_ahead = sum(other["team"] != row["team"] and other["p"] > max_points
-                                   for other in standing)
-                row["status"] = ("in" if could_catch < PLAYOFF_SPOTS else
-                                 "out" if safely_ahead >= PLAYOFF_SPOTS else "")
+                clubs, spots = next(g for g in groups if row["team"] in g[0])
+                rivals = [r for r in standing if r["team"] in clubs and r["team"] != row["team"]]
+                row["status"] = playoff_status(row, rivals, spots, scheduled_games)
                 if all(item["gp"] == scheduled_games[item["team"]] for item in standing):
-                    row["status"] = "in" if number(official[row["team"]]["rank"]) <= PLAYOFF_SPOTS else "out"
+                    # Season over: the official ranking settles any ties.
+                    above = sum(number(official[r["team"]]["rank"]) < number(official[row["team"]]["rank"])
+                                for r in rivals)
+                    row["status"] = "in" if above < spots else "out"
             leaders = sorted(skaters.values(), key=lambda r: (-r["points"], -r["goals"], r["name"]))[:5]
             goalie_leaders = sorted(goalie_totals.values(),
                                     key=lambda r: (-r["wins"], -r["seconds"], r["name"]))[:3]
@@ -314,8 +354,9 @@ def main():
         }
 
         # Postseason games share the same animation, but do not alter regular-season points.
-        psid = PLAYOFF_SEASONS[sid]
-        playoff_games = sorted(games_by_season.get(psid, []),
+        # The page draws a two-round, four-club bracket. Leave the playoffs out of
+        # a season with another format until it can draw that one.
+        playoff_games = sorted([] if year in FORMATS else games_by_season.get(psid, []),
                                key=lambda g: (game_date(g["date"]), number(g["game_id"])))
         playoff_ids = {g["game_id"] for g in playoff_games}
         playoff_logs = [r for r in logs if r["season_id"] == psid and r["game_id"] in playoff_ids]

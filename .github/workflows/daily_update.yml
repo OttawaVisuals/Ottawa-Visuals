@@ -119,6 +119,12 @@ jobs:
         continue-on-error: true
         run: python PWHL/scripts/build_pwhl_travel.py
 
+      - name: Build season replay
+        # Like travel: a new rink needs coordinates by hand, and until then the
+        # saved replay stays. The data check warns when it falls behind.
+        continue-on-error: true
+        run: python PWHL/scripts/build_pwhl_recap.py
+
       - name: Check data before publishing
         # Completeness, agreement between sources, and sudden shrinkage. A
         # failure here (or in any step above) skips the commit, so the live
