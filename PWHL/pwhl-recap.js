@@ -538,7 +538,7 @@ Promise.all([
 ]).then(([,data,geography]) => {
   recapData = data; recapGeography = geography;
   PWHL.fillHeader();
-  const selected = PWHL.seasonSelect(recapEl('recap-season'),Object.keys(recapData.seasons),recapSetSeason);
+  const selected = PWHL.seasonSelect(Object.keys(recapData.seasons),recapSetSeason);
   recapEl('recap-app').hidden = false;
   recapEl('recap-loading').hidden = true;
   recapSetSeason(selected);

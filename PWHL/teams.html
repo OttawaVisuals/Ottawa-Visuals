@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="pwhl-teams.js?v=usability-1"></script>
-<script src="pwhl-core.js?v=season-20261230"></script>
+<script src="pwhl-core.js?v=bar-20261230"></script>
 <script src="pwhl-sections.js?v=type-20261230d"></script>
 <script>
 // Apply theme before render to avoid a wrong-theme flash.
@@ -32,8 +32,8 @@
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
-<link rel="stylesheet" href="pwhl.css?v=type-20261230d">
-<link rel="stylesheet" href="pwhl-facts.css?v=type-20261230d">
+<link rel="stylesheet" href="pwhl.css?v=bar-20261230">
+<link rel="stylesheet" href="pwhl-facts.css?v=bar-20261230">
 <!-- Shared Retrofit-style theme: re-points this page's tokens + top bar; adds light/dark/colour-blind switch -->
 <link rel="stylesheet" href="../assets/site-theme.css?v=a11y-20261103">
 <script src="../assets/site-theme.js?v=share-20261103"></script>
@@ -53,7 +53,6 @@
     <div class="section">
     <div class="section-head">
       <div><h2>Teams</h2><p>Pick a team for its own page: roster, lines, results and outlook.</p></div>
-      <div class="filters"><select id="season-select" class="ov-select" aria-label="Season"></select></div>
     </div>
       <div class="team-grid" id="team-grid"></div>
     </div>
@@ -143,7 +142,7 @@ PWHL.load(['meta', 'standings', 'games']).then(() => {
   PWHL.fillHeader();
   document.getElementById('app').style.display = 'flex';
   const seasons = META.seasons.map(s => s.season_id).filter(s => STANDINGS[s] && STANDINGS[s].length);
-  PWHL.seasonSelect(document.getElementById('season-select'), seasons, renderTeamsSeason);
+  PWHL.seasonSelect(seasons, renderTeamsSeason);
   renderTeamsSeason(currentSeasonId);
   PWHL.onTheme(() => { renderTeamsSeason(currentSeasonId); PWHL.fillHeader(); });
 }).catch(PWHL.fail);

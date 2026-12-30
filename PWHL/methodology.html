@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="pwhl-teams.js?v=usability-1"></script>
-<script src="pwhl-core.js?v=season-20261230"></script>
+<script src="pwhl-core.js?v=bar-20261230"></script>
 <script src="pwhl-sections.js?v=type-20261230d"></script>
 <script>
 // Apply theme before render to avoid a wrong-theme flash.
@@ -32,7 +32,7 @@
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
-<link rel="stylesheet" href="pwhl.css?v=type-20261230d">
+<link rel="stylesheet" href="pwhl.css?v=bar-20261230">
 <!-- Shared Retrofit-style theme: re-points this page's tokens + top bar; adds light/dark/colour-blind switch -->
 <link rel="stylesheet" href="../assets/site-theme.css?v=a11y-20261103">
 <script src="../assets/site-theme.js?v=share-20261103"></script>
@@ -91,7 +91,7 @@
           <li>Coordinates in the play-by-play feed are in feet from center ice/center width,
             matching a standard 200×85 ft rink; they aren't normalized for which end a team was
             attacking, so the map shows raw shot locations rather than "offensive zone" shots.</li>
-          <li><strong>Team pages</strong>: team records and player totals follow the selected season and include only games for that club. Franchise scoring leaders sum those club-specific regular-season splits. Player award rankings use full-season league totals across clubs; the latest roster is labelled separately and does not follow the historical selector.</li>
+          <li><strong>Team pages</strong>: team records and player totals follow the selected season and include only games for that club. Franchise scoring leaders sum those club-specific regular-season splits. Player award rankings use full-season league totals across clubs; the latest roster is labelled separately and does not follow the historical selector. The standings race breaks ties by regulation wins, then goal difference; the latest date uses the league's own order.</li>
           <li><strong>Most-used lines</strong>: shared time is estimated from consecutive play-by-play lineups, assigning half each interval to each endpoint lineup when it contains five skaters. These are not measured shifts; missing or incomplete lineups limit coverage.</li>
           <li><strong>Season replay</strong>: player leaders update through the regular season. During playoffs the boards explicitly show final regular-season leaders; playoff results and the bracket update separately.</li>
           <li><strong>Player pages</strong>: season lines and game logs come from the league's box-score feed. Shot maps include only shots with valid play-by-play coordinates.</li>

@@ -376,11 +376,10 @@ Promise.all([
 ]).then(async ([,geography]) => {
   travelGeography = geography;
   PWHL.fillHeader();
-  const seasonSelect = document.getElementById('travel-season-select');
   const requested = new URLSearchParams(location.search).get('team')?.toUpperCase();
-  const season = PWHL.seasonSelect(seasonSelect, Object.keys(TRAVEL_FILES), sid => {
+  const season = PWHL.seasonSelect(Object.keys(TRAVEL_FILES), sid => {
     travelLoadSeason(sid).then(data => {
-      if (seasonSelect.value === sid) travelShowSeason(data, travelTeamCode);
+      if (currentSeasonId === sid) travelShowSeason(data, travelTeamCode);
     }).catch(error => {
       console.error(error);
       document.getElementById('travel-coverage').textContent = 'Could not load that season. Check your connection and pick it again.';

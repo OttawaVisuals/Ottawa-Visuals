@@ -16,8 +16,8 @@ through" date) and remembers the season you picked (`?season=` / localStorage).
 |---|---|
 | `pwhl.html` | Home: a shareable fact of the day (`?fact=<id>` links to one fact) and a rotating "Did you know?" strip (`home-facts.js`, from the origins, team and career-quirk data), a team picker that recolours the page and shows that roster's oddities (`home-team.js`), six weekly award picks, then current standings, latest results and next games (schedule from `pwhl_elo.json`, without forecasts), player leaders, links to every page, all-time league KPIs, a season-by-season summary and the playoff bracket |
 | `teams.html` | Team cards, team oddities (roster age and height, hometown distance, name twins, shared birthdays, travel), goals for/against, special teams and attendance |
-| `team.html?code=OTT` | One team: historical record tiles, results, top contributors, home/away team and goalie shot maps, player award leaders, most-used lines, roster stats, game log, franchise leaders, current roster |
-| `players.html` | Career quirks (club-hoppers, long layoffs, ironwomen, oldest and youngest, one-game wonders), player search and sortable tables of every skater and goalie |
+| `team.html?code=OTT` | One team: historical record tiles, place in the standings and results against every club, top contributors, home/away team shot maps with a game-by-game timeline, goalie shot maps, player award leaders, most-used lines, roster stats, game log, franchise leaders, current roster |
+| `players.html` | Career quirks as pictures (ages, club-hoppers, ironwomen, long layoffs, players here from the start, one-game wonders), player search and sortable tables of every skater and goalie |
 | `player.html?id=<player_id>` | One player: role tag, season tiles, game-by-game chart, shot map, goalie matchups, home/away split, best games, career table, game log |
 | `superlatives.html` | Tongue-in-cheek player awards (totals or per 60), historical team awards, the Rap Sheet, the Hall of Sustained Quirk |
 | `travel.html` | Animated, estimated regular-season itineraries for every team (2026–27 so far, updated daily, and 2025–26), with road, air and airport-drive distances and times |
@@ -37,7 +37,8 @@ Mobile layout checks, fixes and device-testing limits are recorded in
 |---|---|
 | `pwhl.css` | Shared styles for all pages |
 | `pwhl-teams.js` | Team colours (`PWHL_TEAM_COLORS`), the in-bar label Chart.js plugin, the "show all rows" helper |
-| `pwhl-core.js` | Shared header/nav/logo strip, theme hook, JSON loader (`PWHL.load`), season picker, chart helpers, sortable tables |
+| `team-compare.js`, `team-shots.js` | Team page: standings race and win-loss strips; playback of the shot maps |
+| `pwhl-core.js` | Shared header: page links, season control (year plus preseason/regular/playoffs) and team logos, which always open the team page; theme hook, JSON loader (`PWHL.load`), chart helpers, sortable tables |
 | `pwhl-sections.js` | Render functions for the dashboard sections; each page calls the ones it shows |
 | `scripts/daily_update.R` | Pulls the latest games/standings/players from the PWHL stats feed. Re-reads the last 14 days of games and this season's player profiles on every run, to pick up scoring corrections and moves |
 | `scripts/build_dashboard_json.py` | Aggregates the raw CSVs in `data/` into the `data/json/` files the pages read, including one `players/<id>.json` per player, home/away team shot maps, goalie lines, the rap sheet and current rosters |

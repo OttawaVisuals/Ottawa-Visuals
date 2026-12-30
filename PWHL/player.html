@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="pwhl-teams.js?v=usability-1"></script>
-<script src="pwhl-core.js?v=season-20261230"></script>
+<script src="pwhl-core.js?v=bar-20261230"></script>
 <script>
 // Apply theme before render to avoid a wrong-theme flash.
 (function(){
@@ -31,7 +31,7 @@
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
-<link rel="stylesheet" href="pwhl.css?v=type-20261230d">
+<link rel="stylesheet" href="pwhl.css?v=bar-20261230">
 <link rel="stylesheet" href="../assets/site-theme.css?v=a11y-20261103">
 <script src="../assets/site-theme.js?v=share-20261103"></script>
 <script defer src="../assets/author-credit.js?v=audit-20261103"></script>
@@ -121,18 +121,18 @@ Promise.all([
   P = p;
   document.title = `${P.name} — PWHL — Ottawa Visuals`;
   const sids = seasonsPlayed();
-  // The season picked on other pages if the player has it, else the latest regular season.
-  const regular = sids.filter(s => /Regular/.test(seasonName(s)));
-  const fromUrl = new URLSearchParams(location.search).get('season');
-  let saved = null; try { saved = localStorage.getItem('pwhl-season'); } catch (e) {}
-  seasonId = [fromUrl, saved].find(s => s && sids.includes(s)) || (regular.length ? regular : sids).slice(-1)[0] || null;
-  if (seasonId) PWHL.rememberSeason(seasonId);
+  seasonId = sids.length ? PWHL.seasonSelect(sids, showSeason) : null;
   PWHL.fillHeader(seasonTeam(seasonId));
   document.getElementById('app').style.display = 'flex';
   render();
   PWHL.onTheme(() => { render(); PWHL.fillHeader(seasonTeam(seasonId)); });
 }).catch(PWHL.fail);
 
+function showSeason(sid) {
+  seasonId = sid;
+  render();
+  PWHL.fillHeader(seasonTeam(sid));
+}
 function seasonsPlayed() {
   const s = new Set(P.seasons.map(l => l.season_id));
   P.games.forEach(g => s.add(g.s));
@@ -173,7 +173,6 @@ function renderHead() {
     ['Born', P.dob ? `${P.dob}${age ? ` (${age})` : ''}` : null],
     ['From', P.hometown], ['Height', P.height], [isGoalie() ? 'Catches' : 'Shoots', P.shoots], ['Nation', P.nationality],
   ].filter(([, v]) => v);
-  const sids = seasonsPlayed();
   head.innerHTML = `
     ${P.action ? `<div class="p-action" style="background-image:url('${esc(P.action)}')"></div>` : ''}
     ${PWHL.image(P.image, 'p-photo', '', false)}
@@ -183,17 +182,7 @@ function renderHead() {
       <div class="p-team"><b>Selected season:</b> ${seasonTeams.length ? seasonTeams.map(code => teamLink(code, teamName(code))).join(' · ') : 'Team unavailable'}</div>
       ${P.team ? `<div class="p-bio"><span><b>Latest roster</b><a class="pl-link" href="${teamHref(P.team, null)}">${esc(P.team_name || P.team)}</a></span></div>` : ''}
       <div class="p-bio">${bio.map(([k, v]) => `<span><b>${k}</b>${esc(v)}</span>`).join('')}</div>
-    </div>
-    <div class="p-controls">
-      <select class="ov-select" id="season-select" aria-label="Season">
-        ${sids.slice().reverse().map(s => `<option value="${s}"${s === seasonId ? ' selected' : ''}>${esc(seasonName(s))}</option>`).join('')}
-      </select>
     </div>`;
-  document.getElementById('season-select').addEventListener('change', e => {
-    seasonId = e.target.value;
-    PWHL.rememberSeason(seasonId);
-    render(); PWHL.fillHeader(seasonTeam(seasonId));
-  });
 }
 
 function renderSeason() {
@@ -379,7 +368,7 @@ function renderCareer() {
         pct1(l.goals, l.shots), l.hits, l.blocks, l.foa ? pct1(l.fow, l.foa) : '—', l.toi && l.gp ? mmss(l.toi / l.gp) : '—'])).join('')}</tbody>`;
   }
   table.querySelectorAll('tbody tr').forEach(tr => tr.addEventListener('click', () => {
-    seasonId = tr.dataset.sid; PWHL.rememberSeason(seasonId); render(); PWHL.fillHeader(seasonTeam(seasonId)); window.scrollTo({ top: 0, behavior: 'smooth' });
+    PWHL.rememberSeason(tr.dataset.sid); PWHL.drawSeasonBar(seasonsPlayed(), showSeason); showSeason(tr.dataset.sid); window.scrollTo({ top: 0, behavior: 'smooth' });
   }));
 }
 

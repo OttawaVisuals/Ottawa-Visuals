@@ -112,3 +112,43 @@ ul.fact-list{list-style:none;padding-left:0}
 [data-team] .home-award{border-top:3px solid var(--team)}
 [data-team] .ov-section-marker::before{border:2px solid var(--team)}
 [data-team] .tbl tr.fav-team td{background:color-mix(in srgb,var(--team) 20%,var(--bg-2));font-weight:600}
+
+/* ── Career quirks (players.html): faces, logos and small charts ── */
+.cq-card{display:flex;flex-direction:column}
+.cq-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:var(--text-sm)}
+.cq-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.cq-face{width:40px;height:40px}
+.cq-club{width:24px;height:24px;object-fit:contain;vertical-align:middle}
+.cq-code{font-size:var(--text-xs);color:var(--ink-2)}
+.cq-path{display:flex;align-items:center;gap:5px}
+.cq-arrow{color:var(--ink-3);font-size:var(--text-xs)}
+.cq-value{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.cq-sub{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;font-size:var(--text-xs);color:var(--ink-2)}
+.cq-bar-row .cq-face,.cq-gap-row .cq-face{grid-row:span 2}
+/* Fixed last column, so every bar is drawn to the same scale. */
+.cq-bar-row{grid-template-columns:40px minmax(0,1fr) 34px}
+.cq-bar-row .cq-path{grid-column:2/-1;grid-row:1;justify-self:end}
+.cq-bar-row .fact-player{grid-column:2;grid-row:1;justify-self:start}
+.cq-bar-row .cq-bar{grid-column:2;height:10px;border-radius:5px;background:var(--bg-3);overflow:hidden}
+.cq-bar i{display:block;height:100%;border-radius:5px}
+.cq-gap-row .cq-track{grid-column:2/-1;position:relative;height:10px;border-radius:5px;background:var(--bg-3)}
+.cq-track i{position:absolute;top:4px;height:2px;background:var(--accent)}
+.cq-track i::before,.cq-track i::after{content:"";position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.cq-track i::before{left:-5px}.cq-track i::after{right:-5px}
+.cq-axis{position:relative;height:18px;margin:6px 0 0 50px;font-size:var(--text-xs);color:var(--ink-3)}
+.cq-axis span{position:absolute;border-left:1px solid var(--line-2);padding-left:4px}
+.cq-ages{display:flex;gap:3px;height:150px}
+.cq-ages span{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;font-size:11px;color:var(--ink-3)}
+.cq-ages b{font-weight:500;color:var(--ink-2)}
+.cq-ages i{width:100%;min-height:1px;border-radius:3px 3px 0 0;background:var(--accent);opacity:.45}
+.cq-ages .mid i{opacity:1}.cq-ages .mid small{color:var(--ink);font-weight:700}
+.cq-ages small{font-size:11px}
+.cq-ends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
+.cq-faces{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
+.cq-portrait{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;min-width:0;line-height:1.25}
+.cq-portrait .cq-face{width:60px;height:60px}
+.cq-ends .cq-portrait .cq-face{width:48px;height:48px}
+.cq-dots{display:grid;grid-template-columns:repeat(auto-fill,minmax(11px,1fr));gap:5px}
+.cq-dots i{aspect-ratio:1;border-radius:50%;background:var(--line)}
+.cq-dots .on{background:var(--accent)}
+@media(max-width:560px){.cq-ends{grid-template-columns:1fr}.cq-club{width:21px;height:21px}.cq-ages{gap:2px}.cq-ages span,.cq-ages small{font-size:10px}}

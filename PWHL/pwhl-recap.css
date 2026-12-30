@@ -7,14 +7,11 @@
 .recap-champion p{font-size:13px}
 .recap-champion-logo img{width:100px;height:100px;object-fit:contain}
 .recap-champion-actions{display:flex;justify-content:center;gap:10px;margin-top:20px}
-.recap-page .logo-strip,.recap-page .data-context{display:none}
-.recap-page #pwhl-header small,.recap-page #pwhl-header .pwhl-nav-brand,.recap-page #pwhl-header .data-through,.recap-page footer span{font-size:12px}
+.recap-page #pwhl-header small,.recap-page #pwhl-header .data-through,.recap-page footer span{font-size:12px}
 .recap-page .report{max-width:1320px;padding:8px 16px 36px;gap:8px}
 .recap-hero{display:flex;flex-direction:row;align-items:center;gap:10px 20px;flex-wrap:wrap}
 .recap-hero h1{font-size:19px}
 .recap-hero p{font-size:12px;flex:1;min-width:230px;max-width:none}
-.recap-season-label{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;white-space:nowrap}
-.recap-season-label select{min-width:185px}
 .recap-stage,.recap-trends{padding:8px}
 .recap-method{padding:12px}
 .recap-stage-head{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:32px;padding-bottom:4px}
@@ -129,7 +126,7 @@
 .recap-event-box.short-handed-goal{color:#3e85a5;background:rgba(62,133,165,.14)}
 .recap-event-box.is-new{animation:recap-event-in .45s ease-out both}
 @keyframes recap-event-in{from{opacity:0;transform:translateX(-16px) scale(.96)}to{opacity:1;transform:translateX(0) scale(1)}}
-@media(max-height:800px) and (min-width:1001px){.recap-hero p,.recap-hero .eyebrow{display:none}.recap-hero .recap-season-label{margin-left:auto}}
+@media(max-height:800px) and (min-width:1001px){.recap-hero p,.recap-hero .eyebrow{display:none}}
 @media(max-width:960px){.recap-main-grid{grid-template-columns:1fr}.recap-boards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);order:0}}
 @media(max-width:750px){.recap-top-grid{grid-template-columns:1fr}.recap-counters{grid-template-columns:repeat(3,minmax(0,1fr))}.recap-counters>div{display:block}.recap-charts{grid-template-columns:1fr}}
 @media(max-width:580px){.recap-page .report{padding:10px 10px 36px}.recap-hero{align-items:flex-start}.recap-hero p{flex-basis:100%;order:3}.recap-stage-head{display:block}.recap-score{justify-content:flex-start;margin-top:6px}.recap-boards{grid-template-columns:1fr}.recap-map-wrap{overflow-x:auto;aspect-ratio:auto}#recap-map{min-width:620px;height:236px}.recap-map-caption{position:sticky;display:inline-block;left:7px;bottom:7px}.recap-controls .tab-btn{padding:6px 8px}.recap-counters{grid-template-columns:repeat(2,minmax(0,1fr))}}

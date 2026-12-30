@@ -54,8 +54,7 @@ Promise.all([
 ]).then(([,data]) => {
   originsData = data;
   PWHL.fillHeader();
-  const seasonSelect = document.getElementById('origins-season');
-  const selected = PWHL.seasonSelect(seasonSelect,Object.keys(originsData.seasons),originsRender);
+  const selected = PWHL.seasonSelect(Object.keys(originsData.seasons),originsRender);
   originsMap = L.map('origins-map',{worldCopyJump:true,minZoom:2,maxZoom:16});
   const tileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
     minZoom:2,maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',

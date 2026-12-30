@@ -233,7 +233,6 @@ function initMovementPage() {
     if (code && code !== 'all') url.searchParams.set('team', code);
     else url.searchParams.delete('team');
     history.replaceState(null, '', url);
-    PWHL.fillHeader();
   };
   const requestedTeam = (new URLSearchParams(location.search).get('team') || '').toUpperCase();
   if (MOVEMENT.teams.some(team => team.code === requestedTeam)) {

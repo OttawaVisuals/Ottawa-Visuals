@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="pwhl-teams.js?v=usability-1"></script>
-<script src="pwhl-core.js?v=season-20261230"></script>
+<script src="pwhl-core.js?v=bar-20261230"></script>
 <script src="pwhl-sections.js?v=type-20261230d"></script>
 <script>
 // Apply theme before render to avoid a wrong-theme flash.
@@ -32,7 +32,7 @@
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
-<link rel="stylesheet" href="pwhl.css?v=type-20261230d">
+<link rel="stylesheet" href="pwhl.css?v=bar-20261230">
 <link rel="stylesheet" href="../assets/site-theme.css?v=a11y-20261103">
 <script src="../assets/site-theme.js?v=share-20261103"></script>
 <script defer src="../assets/author-credit.js?v=audit-20261103"></script>
@@ -56,11 +56,27 @@
         <div class="stat-grid" id="t-tiles"></div>
       </div>
 
+      <section class="section" id="compare-section">
+        <div class="section-head"><div><h2>Against the league</h2><p id="cmp-summary"></p></div></div>
+        <div id="cmp-grid">
+          <div class="card" id="cmp-race">
+            <div class="card-title cmp-title"><span>Standings race</span>
+              <span class="tabs" id="cmp-tabs"><button class="tab-btn active" data-view="rank">Place</button><button class="tab-btn" data-view="pts">Points</button></span></div>
+            <div class="cw cw-race"><canvas id="chart-t-race"></canvas></div>
+            <p class="note">Each dot is a game this club played, coloured by result. Ties are broken by regulation wins, then goal difference.</p>
+          </div>
+          <div class="card">
+            <div class="card-title cmp-title"><span>Every club's results</span><span class="cmp-legend cmp-games"><span><i class="W"></i>win</span><span><i class="OW"></i>OT/SO win</span><span><i class="OL"></i>OT/SO loss</span><span><i class="L"></i>loss</span></span></div>
+            <div id="cmp-strips"></div>
+            <p class="note">First game on the left. Short marks went to overtime or a shootout. Click a club to open its page.</p>
+          </div>
+        </div>
+      </section>
+
       <div class="grid-2">
         <div class="card">
-          <div class="card-title"><span>Results, game by game</span><span class="legend" style="margin:0"><span><i style="background:var(--green)"></i>win</span><span><i style="background:var(--amber)"></i>OT/SO loss</span><span><i style="background:var(--red)"></i>loss</span></span></div>
-          <div class="results" id="t-results"></div>
-          <div class="cw" style="margin-top:10px"><canvas id="chart-t-margin"></canvas></div>
+          <div class="card-title"><span>Goal margin, game by game</span><span class="legend"><span><i style="background:var(--green)"></i>win</span><span><i style="background:var(--amber)"></i>OT/SO loss</span><span><i style="background:var(--red)"></i>loss</span></span></div>
+          <div class="cw"><canvas id="chart-t-margin"></canvas></div>
         </div>
         <div class="card">
           <div class="card-title">Top scorers: points this season</div>
@@ -70,6 +86,11 @@
 
       <section class="section" id="team-shot-section">
         <div class="section-head"><div><h2>Team shots and goals</h2><p>Located shots are oriented with the attacking team moving right. Away games are on the left; home games are on the right.</p></div></div>
+        <div class="shot-player" id="shot-player" hidden>
+          <button type="button" class="tab-btn active" id="shot-play">Play the season</button>
+          <input type="range" id="shot-scrub" min="1" step="1" aria-label="Show shots up to this game">
+          <span id="shot-now"></span>
+        </div>
         <div class="team-shot-grid" id="team-shot-grid">
           <article class="card"><div class="card-title" id="team-away-title">Away games · left</div><div class="rink-wrap"><canvas id="team-away-shots" width="420" height="357" role="img"></canvas></div></article>
           <article class="card"><div class="card-title" id="team-home-title">Home games · right</div><div class="rink-wrap"><canvas id="team-home-shots" width="420" height="357" role="img"></canvas></div></article>
@@ -146,7 +167,9 @@ let teamSeasons = [];     // seasons with standings for this team
 let selectedGoalieId = null;
 const isD = pos => /D/.test((pos || '').toUpperCase());
 
-PWHL.load(['meta', 'standings', 'games', 'awards', 'goalies', 'lines', 'rosters', 'players_index', 'team_shots', 'team_players'], { team_shots: 'team-shotmaps-1', awards:'awards-extras-1' })
+const pageData = PWHL.load(['meta', 'standings', 'games', 'awards', 'goalies', 'lines', 'rosters', 'players_index', 'team_shots', 'team_players'], { team_shots: 'timeline-1', awards:'awards-extras-1' });
+// team-compare.js and team-shots.js load after this script.
+document.addEventListener('DOMContentLoaded', () => pageData
   .then(() => {
     // Latest identity for the code (names changed after the inaugural season).
     Object.keys(META.teams_by_season).sort((a, b) => Number(a) - Number(b)).forEach(sid => {
@@ -158,11 +181,10 @@ PWHL.load(['meta', 'standings', 'games', 'awards', 'goalies', 'lines', 'rosters'
     PWHL.fillHeader(CODE);
     teamSeasons = META.seasons.map(s => s.season_id).filter(s => (STANDINGS[s] || []).some(t => t.code === CODE));
     document.getElementById('app').style.display = 'flex';
-    if (teamSeasons.length) currentSeasonId = PWHL.initialSeason(teamSeasons);
-    if (currentSeasonId) PWHL.rememberSeason(currentSeasonId);
+    if (teamSeasons.length) PWHL.seasonSelect(teamSeasons, render);
     render();
     PWHL.onTheme(() => { render(); PWHL.fillHeader(CODE); });
-  }).catch(PWHL.fail);
+  }).catch(PWHL.fail));
 
 function render() {
   document.querySelector('.back').href = 'teams.html' + (currentSeasonId ? '?season=' + encodeURIComponent(currentSeasonId) : '');
@@ -207,15 +229,7 @@ function renderHead() {
       <div class="p-num">PWHL</div>
       <h1 class="p-name">${esc(TEAM.name)}</h1>
       <div class="p-bio">${facts.map(([k, v]) => `<span><b>${k}</b>${esc(v)}</span>`).join('')}</div>
-    </div>
-    ${teamSeasons.length ? `<div class="p-controls"><select class="ov-select" id="season-select" aria-label="Season">
-      ${teamSeasons.slice().reverse().map(s => `<option value="${s}"${s === currentSeasonId ? ' selected' : ''}>${esc(seasonName(s))}</option>`).join('')}
-    </select></div>` : ''}`;
-  const sel = document.getElementById('season-select');
-  if (sel) sel.addEventListener('change', () => {
-    PWHL.rememberSeason(sel.value);
-    render();
-  });
+    </div>`;
 }
 
 // ---- Season sections ---------------------------------------------------
@@ -252,14 +266,13 @@ function renderSeason(sid) {
   renderGoalieShotMaps(sid);
   renderTeamAwards(sid);
 
-  // Results strip + goal margin per game.
-  document.getElementById('t-results').innerHTML = games.map(g =>
-    `<a class="${g.res}" title="${esc(g.date)}: ${g.home ? 'vs' : '@'} ${esc(g.opp)} ${g.gf}-${g.ga}${g.ot ? ' (' + g.ot + ')' : ''}">${g.res === 'O' ? g.ot : g.res}</a>`).join('');
+  renderCompare(sid);
+  const resultColor = g => cssVar({ W: '--green', O: '--amber', L: '--red' }[g.res]);
   destroyChart('chart-t-margin');
   trackChart(new Chart(document.getElementById('chart-t-margin').getContext('2d'), {
     type: 'bar',
     data: { labels: games.map(g => `${g.home ? 'vs' : '@'} ${g.opp}`), datasets: [{ label: 'Goal margin', data: games.map(g => g.gf - g.ga),
-      backgroundColor: games.map(g => g.gf > g.ga ? teamColor(CODE) : teamColorA(CODE, 0.3)), borderColor: teamColor(CODE), borderWidth: 1 }] },
+      backgroundColor: games.map(resultColor), borderRadius: 2 }] },
     options: baseOptions({ plugins: { legend: { display: false },
       tooltip: { callbacks: { title: items => games[items[0].dataIndex].date, label: c => { const g = games[c.dataIndex]; return `${g.home ? 'vs' : '@'} ${g.opp}: ${g.gf}-${g.ga}${g.ot ? ' ' + g.ot : ''}`; } } } },
       scales: { x: { display: false }, y: { ticks: { color: cssVar('--ink-3'), font: { size: 12 }, stepSize: 1 }, grid: { color: cssVar('--line') } } } }),
@@ -381,14 +394,24 @@ function drawShotRink(ctx, W, H) {
   return { px, py };
 }
 
-function drawTeamShotMap(canvasId, shots, label, noteId) {
+// live = { game, part } while the season plays: that game's shots stand out.
+function drawTeamShotMap(canvasId, shots, label, noteId, live) {
   const canvas = document.getElementById(canvasId);
   const ctx = canvas.getContext('2d');
   const { px, py } = drawShotRink(ctx, canvas.width, canvas.height);
   const goals = shots.filter(s => s[5]).length;
   shots.forEach(s => {
+    const now = live && s[6] === live.game;
+    ctx.globalAlpha = live && !now && !s[5] ? 0.7 : 1;
+    if (now && s[5]) {  // a goal sends out a ring
+      ctx.beginPath();
+      ctx.arc(px(s[3]), py(s[4]), 5 + 14 * live.part, 0, Math.PI * 2);
+      ctx.strokeStyle = teamColorA(CODE, 1 - live.part);
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
     ctx.beginPath();
-    ctx.arc(px(s[3]), py(s[4]), s[5] ? 4.4 : 2.8, 0, Math.PI * 2);
+    ctx.arc(px(s[3]), py(s[4]), (s[5] ? 4.4 : 2.8) * (now ? 1.35 : 1), 0, Math.PI * 2);
     if (s[5]) {
       ctx.fillStyle = teamColor(CODE);
       ctx.fill();
@@ -396,33 +419,29 @@ function drawTeamShotMap(canvasId, shots, label, noteId) {
       ctx.lineWidth = 1.1;
       ctx.stroke();
     } else {
-      ctx.strokeStyle = teamColorA(CODE, 0.55);
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = teamColorA(CODE, now ? 1 : 0.55);
+      ctx.lineWidth = now ? 2 : 1.2;
       ctx.stroke();
     }
   });
+  ctx.globalAlpha = 1;
   canvas.setAttribute('aria-label', `${label}: ${fmt(shots.length)} located shots, ${fmt(goals)} goals. Hollow markers are shots; filled markers are goals.`);
   canvas.setAttribute('aria-describedby', noteId);
   return { shots: shots.length, goals };
 }
 
 function renderTeamShotMaps(sid) {
-  const section = document.getElementById('team-shot-section');
   const grid = document.getElementById('team-shot-grid');
   const note = document.getElementById('team-shot-note');
   const events = TEAM_SHOTS && TEAM_SHOTS[sid];
   if (!Array.isArray(events) || !events.length) {
     grid.style.display = 'none';
+    document.getElementById('shot-player').hidden = true;
     note.textContent = 'No coordinate-level play-by-play shots are available for this season.';
     return;
   }
   grid.style.display = '';
-  const away = events.filter(s => s[0] === CODE && s[1] !== CODE);
-  const home = events.filter(s => s[0] === CODE && s[1] === CODE);
-  const awayN = drawTeamShotMap('team-away-shots', away, `${seasonName(sid)} team shots, away games`, 'team-shot-note');
-  const homeN = drawTeamShotMap('team-home-shots', home, `${seasonName(sid)} team shots, home games`, 'team-shot-note');
-  document.getElementById('team-away-title').textContent = `Away games · left · ${fmt(awayN.shots)} shots / ${fmt(awayN.goals)} goals`;
-  document.getElementById('team-home-title').textContent = `Home games · right · ${fmt(homeN.shots)} shots / ${fmt(homeN.goals)} goals`;
+  renderTeamShots(sid);
   note.textContent = 'Only shots with valid play-by-play coordinates are mapped; counts can be lower than official shot totals. Filled markers are goals.';
 }
 
@@ -525,5 +544,7 @@ function renderRoster() {
     group('Forwards', p => !isD(p.pos) && p.pos !== 'G') + group('Defence', p => isD(p.pos)) + group('Goalies', p => p.pos === 'G');
 }
 </script>
+<script src="team-compare.js?v=compare-1"></script>
+<script src="team-shots.js?v=timeline-1"></script>
 </body>
 </html>

@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="pwhl-teams.js?v=usability-1"></script>
-<script src="pwhl-core.js?v=season-20261230"></script>
+<script src="pwhl-core.js?v=bar-20261230"></script>
 <script src="pwhl-sections.js?v=type-20261230d"></script>
 <script>
 // Apply theme before render to avoid a wrong-theme flash.
@@ -32,8 +32,8 @@
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
-<link rel="stylesheet" href="pwhl.css?v=type-20261230d">
-<link rel="stylesheet" href="pwhl-facts.css?v=type-20261230d">
+<link rel="stylesheet" href="pwhl.css?v=bar-20261230">
+<link rel="stylesheet" href="pwhl-facts.css?v=bar-20261230">
 <!-- Shared Retrofit-style theme: re-points this page's tokens + top bar; adds light/dark/colour-blind switch -->
 <link rel="stylesheet" href="../assets/site-theme.css?v=a11y-20261103">
 <script src="../assets/site-theme.js?v=share-20261103"></script>
@@ -52,14 +52,13 @@
   <div id="app" style="display:none;flex-direction:column;gap:30px;">
     <div class="section" id="career-quirks">
       <div class="section-head"><div><h2>Career quirks</h2>
-        <p>Club-hoppers, long layoffs, ironwomen, the oldest and youngest to play, and one-game wonders. All seasons.</p></div></div>
+        <p>The odd paths players have taken, across all seasons. Pick a name for the player page.</p></div></div>
       <div id="career-quirks-body" aria-live="polite"><p class="fact-note">Loading career quirks…</p></div>
     </div>
 
     <div class="section">
     <div class="section-head">
       <div><h2>All players</h2><p>Players with a recorded game in the selected season. Click a column to sort, a name for the player page.</p></div>
-      <div class="filters"><select id="season-select" class="ov-select" aria-label="Season"></select></div>
     </div>
       <form class="player-search" id="player-search" autocomplete="off">
         <input id="player-search-input" placeholder="Find a player…" aria-label="Find a player">
@@ -83,9 +82,9 @@
         <div class="player-shooting-chart" id="player-shooting-card">
           <div class="card-title">Shot volume vs. shooting percentage</div>
           <div class="player-shooting-chart-wrap">
-            <canvas id="player-shooting-chart" role="img" aria-label="Scatter chart comparing shots on goal with shooting percentage for skaters who took at least 50 shots."></canvas>
+            <canvas id="player-shooting-chart" role="img" aria-label="Scatter chart comparing shots on goal with shooting percentage for skaters with enough shots to compare."></canvas>
           </div>
-          <p class="note" id="player-shooting-note">Each point is a skater. Tap or click a point for player stats. Players with fewer than 50 shots are excluded to reduce small-sample noise.</p>
+          <p class="note" id="player-shooting-note">Each point is a skater. Tap or click a point for player stats. Players with few shots are left out to reduce small-sample noise.</p>
           <div class="player-shooting-selection" id="player-shooting-selection" role="status" aria-live="polite"></div>
         </div>
         <p class="note" id="goalie-min-note" hidden>Small-sample filter, not an official league qualification. Set minimum games to 0 to include all goalies.</p>
@@ -102,16 +101,7 @@
   <span>Unofficial fan project, not affiliated with the PWHL · Data: PWHL / HockeyTech</span>
 </footer>
 
-<script src="career-quirks.js?v=quirks-1"></script>
-<script>
-fetch('data/json/pwhl_career_quirks.json?v=quirks-1')
-  .then(r => { if (!r.ok) throw Error(`Career quirks HTTP ${r.status}`); return r.json(); })
-  .then(d => window.careerQuirks(d, document.getElementById('career-quirks-body')))
-  .catch(err => {
-    console.error(err);
-    document.getElementById('career-quirks-body').textContent = 'Could not load the career quirks. Check your connection and try again.';
-  });
-</script>
+<script src="career-quirks.js?v=visual-1"></script>
 <script>
 const playerFilters = new URLSearchParams(location.search);
 let plKind = playerFilters.get('kind') === 'goalies' ? 'goalies' : 'skaters';
@@ -133,7 +123,10 @@ function renderPlayerShootingChart(rows) {
   card.hidden = plKind !== 'skaters';
   if (card.hidden) return;
 
-  const eligible = rows.filter(r => Number(r.shots) >= 50 && Number(r.shots) > 0);
+  // 50 shots is a fair sample, but early in a season nobody has that many yet.
+  const all = AWARDS[currentSeasonId] || [];
+  const minShots = [50, 30, 20, 10].find(n => all.filter(r => Number(r.shots) >= n).length >= 20) || 5;
+  const eligible = rows.filter(r => Number(r.shots) >= minShots);
   const teams = [...new Set(eligible.map(r => r.team_code || '—'))].sort();
   const datasets = teams.map(team => ({
     label: team,
@@ -154,8 +147,8 @@ function renderPlayerShootingChart(rows) {
     pointHitRadius: 10
   }));
   document.getElementById('player-shooting-note').textContent = eligible.length
-    ? `${eligible.length} skaters shown · at least 50 shots · filtered with the controls above. Tap or click a point for stats and a profile link; hover also shows stats.`
-    : 'No skaters meet the 50-shot minimum with the current filters.';
+    ? `${eligible.length} skaters shown · at least ${minShots} shots · filtered with the controls above. Tap or click a point for stats and a profile link; hover also shows stats.`
+    : `No skaters meet the ${minShots}-shot minimum with the current filters.`;
 
   const ctx = document.getElementById('player-shooting-chart').getContext('2d');
   const ink = getComputedStyle(document.documentElement).getPropertyValue('--ink-2').trim() || '#777';
@@ -250,6 +243,16 @@ function renderPlayersTable(sid) {
     document.getElementById('players-note').textContent = `${rows.length} goalies shown · minimum ${minGames} games · ${matches.length - rows.length} excluded by the games filter.`;
   }
 }
+// Needs META for club logos; player photos come from the search index.
+function loadCareerQuirks() {
+  const get = name => fetch(`${DATA_BASE}${name}.json`).then(r => { if (!r.ok) throw Error(`${name} HTTP ${r.status}`); return r.json(); });
+  Promise.all([get('pwhl_career_quirks'), get('pwhl_players_index')])
+    .then(([d, players]) => window.careerQuirks(d, document.getElementById('career-quirks-body'), new Map(players.map(p => [String(p.id), p.image]))))
+    .catch(err => {
+      console.error(err);
+      document.getElementById('career-quirks-body').textContent = 'Could not load the career quirks. Check your connection and try again.';
+    });
+}
 function renderPlayersSeason(sid) {
   const teams = [...new Set([...(AWARDS[sid] || []), ...((GOALIES && GOALIES[sid]) || [])].map(r => r.team_code).filter(c => c && c !== 'NA'))].sort();
   const sel = document.getElementById('pl-team'), cur = sel.value;
@@ -265,10 +268,10 @@ function syncPlayerFilters() {
   PWHL.updateUrl({q:document.getElementById('pl-filter').value.trim(), team:document.getElementById('pl-team').value,
     pos:document.getElementById('pl-pos').value, kind:plKind === 'goalies' ? 'goalies' : null,
     min_gp:plKind === 'goalies' ? goalieMinimumGames() : null});
-  PWHL.fillHeader();
 }
 PWHL.load(['meta', 'standings', 'awards', 'goalies'], { awards:'awards-extras-1' }).then(() => {
   PWHL.fillHeader();
+  loadCareerQuirks();
   document.getElementById('app').style.display = 'flex';
   PWHL.playerSearch(document.getElementById('player-search'));
   document.getElementById('pl-filter').value = playerFilters.get('q') || '';
@@ -281,7 +284,7 @@ PWHL.load(['meta', 'standings', 'awards', 'goalies'], { awards:'awards-extras-1'
     .addEventListener('input', () => { renderPlayersTable(currentSeasonId); syncPlayerFilters(); }));
   document.getElementById('pl-min-gp').addEventListener('change', event => { event.target.value = goalieMinimumGames(); });
   const seasons = META.seasons.map(s => s.season_id).filter(s => AWARDS[s]);
-  PWHL.seasonSelect(document.getElementById('season-select'), seasons, renderPlayersSeason);
+  PWHL.seasonSelect(seasons, renderPlayersSeason);
   renderPlayersSeason(currentSeasonId);
   PWHL.onTheme(() => { renderPlayersSeason(currentSeasonId); PWHL.fillHeader(); });
 }).catch(PWHL.fail);

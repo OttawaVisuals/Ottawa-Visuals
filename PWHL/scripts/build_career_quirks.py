@@ -8,6 +8,7 @@ Scope: regular-season and playoff games (preseason excluded), deduplicated by
 
 import csv
 import json
+import statistics
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
@@ -88,6 +89,9 @@ def main():
 
     oldest = sorted(((age_at(pid, s["last"]), pid) for pid, s in stats.items() if s["dob"]), reverse=True)[:5]
     youngest = sorted(((age_at(pid, s["first"]), pid) for pid, s in stats.items() if s["dob"]))[:5]
+    # Everyone who has played in the newest regular season, by age at their last game.
+    newest = max((sid for s in stats.values() for sid in s["reg_seasons"]), key=int)
+    ages = [int(age_at(pid, s["last"])) for pid, s in stats.items() if s["dob"] and newest in s["reg_seasons"]]
     most_games = sorted(((s["games"], pid) for pid, s in stats.items()), reverse=True)[:5]
     one_club = sorted(((s["games"], pid) for pid, s in stats.items() if s["distinct"] == 1 and len(s["reg_seasons"]) >= 3),
                       reverse=True)[:5]
@@ -106,6 +110,8 @@ def main():
         "layoffs": [ref(pid, days=d, from_date=stats[pid]["gap"][1].isoformat(), to_date=stats[pid]["gap"][2].isoformat()) for d, pid in layoffs[:6]],
         "oldest": [ref(pid, age=a, club=stats[pid]["clubs"][-1]) for a, pid in oldest],
         "youngest": [ref(pid, age=a, club=stats[pid]["clubs"][0]) for a, pid in youngest],
+        "ages": {"season": seasons[newest]["season_name"].replace(" Regular Season", ""),
+                 "median": statistics.median_low(ages), "count": dict(sorted(Counter(ages).items()))},
         "most_games": [ref(pid, games=g, clubs=" → ".join(stats[pid]["clubs"])) for g, pid in most_games],
         "one_club_ironwomen": [ref(pid, games=g, club=stats[pid]["clubs"][0]) for g, pid in one_club],
     }

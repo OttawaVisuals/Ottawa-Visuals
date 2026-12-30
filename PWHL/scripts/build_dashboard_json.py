@@ -538,6 +538,7 @@ def main():
                 goalie_id if goalie_id not in (None, "", "NA") else "",
                 round(x * d, 1), round(y, 1),
                 1 if str(e.get("goal")).upper() == "TRUE" else 0,
+                int(gid),  # places the shot on the season timeline
             ])
     write_json("pwhl_team_shots.json", team_shots_by_season)
 
