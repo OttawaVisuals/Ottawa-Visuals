@@ -101,6 +101,10 @@ jobs:
       - name: Build career quirks
         run: python PWHL/scripts/build_career_quirks.py
 
+      - name: Build game pages
+        # One small file per game: replay shots, oddest stats, unofficial award.
+        run: python PWHL/scripts/build_game_pages.py
+
       - name: Check PWHL counting regressions
         run: python -m unittest discover -s PWHL/tests -p "test_*.py"
 

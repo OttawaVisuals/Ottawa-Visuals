@@ -75,8 +75,14 @@ function renderSeasonGames(today = new Date().toLocaleDateString('en-CA', { time
   const teams = {};
   Object.values(META.teams_by_season || {}).forEach(list => list.forEach(t => { teams[t.code] = t; }));
   const side = (code, score, won) => `<a href="${teamHref(code, META.current_season_id)}" class="game-side${won ? ' won' : ''}">${PWHL.image((teams[code] || {}).logo)}<span>${esc((teams[code] || {}).city || code)}</span>${score == null ? '' : `<b>${fmt(score)}</b>`}</a>`;
+  // A finished game links to its own page, with its oddest stat as the hook.
+  const story = g => {
+    if (g.home_score == null) return '';
+    const t = (TEASERS || {})[g.id];
+    return `<a class="game-story" href="${gameHref(g.id)}">${esc(t ? t.odd : 'Shot replay and oddest stat')} <b>See the game</b></a>`;
+  };
   const row = (g, tag) => `<div class="season-game"><span class="game-date">${esc(day(g.date))}</span>
-    <span class="game-sides">${side(g.away, g.away_score, g.away_score > g.home_score)}<span class="game-at">at</span>${side(g.home, g.home_score, g.home_score > g.away_score)}${tag ? `<span class="game-tag">${esc(tag)}</span>` : ''}</span></div>`;
+    <span class="game-sides">${side(g.away, g.away_score, g.away_score > g.home_score)}<span class="game-at">at</span>${side(g.home, g.home_score, g.home_score > g.away_score)}${tag ? `<span class="game-tag">${esc(tag)}</span>` : ''}</span>${story(g)}</div>`;
 
   const played = Object.values(GAMES).flat()
     .map(g => ({ id: String(g.game_id), date: iso(g.date), home: g.home_code, away: g.away_code, home_score: g.home_score, away_score: g.away_score, ot: g.ot }))

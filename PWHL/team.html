@@ -22,8 +22,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="pwhl-teams.js?v=usability-1"></script>
-<script src="pwhl-core.js?v=bar-20261230"></script>
-<script src="pwhl-sections.js?v=type-20261230d"></script>
+<script src="pwhl-core.js?v=games-20261230"></script>
+<script src="pwhl-sections.js?v=games-20261230"></script>
 <script>
 // Apply theme before render to avoid a wrong-theme flash.
 (function(){
@@ -32,7 +32,7 @@
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
-<link rel="stylesheet" href="pwhl.css?v=bar-20261230">
+<link rel="stylesheet" href="pwhl.css?v=games-20261230">
 <link rel="stylesheet" href="../assets/site-theme.css?v=a11y-20261103">
 <script src="../assets/site-theme.js?v=share-20261103"></script>
 <script defer src="../assets/author-credit.js?v=audit-20261103"></script>
@@ -355,14 +355,14 @@ function renderRosterStats(sid) {
 function renderGameLog(sid, games) {
   const rows = games.slice().reverse();
   const w = games.filter(g => g.res === 'W').length;
-  document.getElementById('games-sub').textContent = `${games.length} games, most recent first. ${w} wins.`;
+  document.getElementById('games-sub').textContent = `${games.length} games, most recent first. ${w} wins. Pick a score to see that game.`;
   const table = document.getElementById('t-games');
   table.innerHTML = `<thead><tr><th>Date</th><th>Opponent</th><th>Result</th><th>Score</th><th>Venue</th><th>Crowd</th></tr></thead>
     <tbody>${rows.map(g => `<tr>
       <td>${esc((g.date || '').replace(/^\w+,\s*/, '').replace(/\s+/g, ' '))}</td>
       <td>${g.home ? 'vs' : '@'} ${teamDot(g.opp)}${teamLink(g.opp)}</td>
       <td><b style="color:${g.res === 'W' ? 'var(--green)' : g.res === 'O' ? 'var(--amber-text)' : 'var(--red)'}">${g.res === 'O' ? g.ot + ' L' : g.res}${g.res === 'W' && g.ot ? ' (' + g.ot + ')' : ''}</b></td>
-      <td>${g.gf}-${g.ga}</td>
+      <td><a class="pl-link" href="${gameHref(g.game_id)}" aria-label="${g.gf}-${g.ga}, see this game">${g.gf}-${g.ga}</a></td>
       <td style="text-align:right">${esc((g.venue || '').split('|')[0].trim())}${g.takeover ? ' <span class="txn-tag">takeover</span>' : ''}</td>
       <td>${g.attendance ? fmt(g.attendance) : 'N/A'}</td></tr>`).join('')}</tbody>`;
   collapseRows(table, 10, 'games');

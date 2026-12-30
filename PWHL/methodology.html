@@ -22,8 +22,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="pwhl-teams.js?v=usability-1"></script>
-<script src="pwhl-core.js?v=bar-20261230"></script>
-<script src="pwhl-sections.js?v=type-20261230d"></script>
+<script src="pwhl-core.js?v=games-20261230"></script>
+<script src="pwhl-sections.js?v=games-20261230"></script>
 <script>
 // Apply theme before render to avoid a wrong-theme flash.
 (function(){
@@ -32,7 +32,7 @@
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
-<link rel="stylesheet" href="pwhl.css?v=bar-20261230">
+<link rel="stylesheet" href="pwhl.css?v=games-20261230">
 <!-- Shared Retrofit-style theme: re-points this page's tokens + top bar; adds light/dark/colour-blind switch -->
 <link rel="stylesheet" href="../assets/site-theme.css?v=a11y-20261103">
 <script src="../assets/site-theme.js?v=share-20261103"></script>
@@ -94,6 +94,7 @@
           <li><strong>Team pages</strong>: team records and player totals follow the selected season and include only games for that club. Franchise scoring leaders sum those club-specific regular-season splits. Player award rankings use full-season league totals across clubs; the latest roster is labelled separately and does not follow the historical selector. The standings race breaks ties by regulation wins, then goal difference; the latest date uses the league's own order.</li>
           <li><strong>Most-used lines</strong>: shared time is estimated from consecutive play-by-play lineups, assigning half each interval to each endpoint lineup when it contains five skaters. These are not measured shifts; missing or incomplete lineups limit coverage.</li>
           <li><strong>Season replay</strong>: player leaders update through the regular season. During playoffs the boards explicitly show final regular-season leaders; playoff results and the bracket update separately.</li>
+          <li><strong>Game pages</strong>: every stat on the list is worked out for every game, and the page shows the one that the fewest regular-season and playoff games since 2024 matched or beat. The unofficial award is picked the same way from single-game player stats. Preseason games get a page but are not part of the comparison. Shots on goal, goals and penalty minutes come from the play-by-play; hits, blocks and faceoffs come from the box score, and games where the feed recorded no hits or blocks are left out of those comparisons. The replay turns the rink so the away team always shoots left.</li>
           <li><strong>Player pages</strong>: season lines and game logs come from the league's box-score feed. Shot maps include only shots with valid play-by-play coordinates.</li>
           <li><strong>Career quirks</strong> (Players page): built from game logs for regular-season and playoff games, preseason excluded, de-duplicated by season, game and player. A player's club is the team on each game-log row, so a mid-season trade counts as a new club. "One-game wonders" played exactly one game and have not dressed for at least 60 days before the latest game. Ages use the profile birth date.</li>
           <li><strong>Team oddities</strong> (Teams page): regular seasons only. A player counts for a club if they appeared in a game for it that season. Ages are as of the season start. Hometown distance is straight-line from a GeoNames city reference point to the club's most-used home arena; players whose hometown could not be sized are left out of those columns. Travel totals come from the Travel page estimates and exist for 2025–26 only.</li>

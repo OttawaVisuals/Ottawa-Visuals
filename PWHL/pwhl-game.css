@@ -1,0 +1,90 @@
+/* game.html: one game's score, oddest stat, award and shot replay. */
+.game-page #app{display:flex;flex-direction:column;gap:22px;}
+.game-page [hidden],.game-page #app[hidden]{display:none;}
+.game-page .text-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
+.game-nav{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;}
+#game-steps{display:flex;gap:6px;flex-wrap:wrap;}
+#game-steps .tab-btn{display:inline-flex;align-items:center;}
+.game-head{display:grid;gap:12px;justify-items:center;text-align:center;}
+.game-score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:18px;align-items:center;width:100%;max-width:760px;}
+.game-team{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:2px 16px;color:var(--ink-2);}
+.game-team img{grid-column:1;width:76px;height:76px;object-fit:contain;grid-row:1;}
+.game-team span{grid-column:1 / -1;font-size:var(--text-md);font-weight:600;}
+.game-team:hover span{text-decoration:underline;}
+.game-team b{grid-row:1;grid-column:2;font-size:56px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums;}
+.game-team.won,.game-team.won b{color:var(--ink);font-weight:700;}
+.game-vs{color:var(--ink-3);font-size:var(--text-sm);}
+.game-vs small{display:block;font-size:var(--text-xs);}
+.game-where{color:var(--ink-2);font-size:var(--text-sm);}
+.game-head .table-scroll{max-width:100%;overflow-x:auto;}
+.game-line th,.game-line td{text-align:center!important;min-width:44px;}
+.game-line tbody th{text-transform:none;color:var(--ink);border-bottom:1px solid var(--line);}
+
+.game-fun{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;}
+.game-fun>.card{display:flex;flex-direction:column;gap:14px;padding:20px;}
+.game-odd{border-top:4px solid var(--accent);}
+.game-award{border-top:4px solid var(--tc);}
+.game-kicker{font-size:var(--text-xs);font-weight:600;color:var(--ink-2);}
+.game-fun-top{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center;}
+.game-icon svg{display:block;width:84px;height:56px;color:var(--ink);}
+.game-fun h2{font-size:var(--text-title);line-height:1.2;font-weight:700;}
+.game-big{font-size:var(--text-lg);line-height:1.4;margin-top:4px;}
+.game-joke{color:var(--ink-2);margin-top:4px;}
+.game-rare{font-size:var(--text-sm);color:var(--ink-2);margin-top:auto;}
+.game-also{border-top:1px solid var(--line);padding-top:10px;font-size:var(--text-sm);}
+.game-also ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:5px;}
+.game-also li span{color:var(--ink-3);font-size:var(--text-xs);white-space:nowrap;}
+.game-winner{display:flex;align-items:center;gap:14px;}
+.game-winner b{display:block;font-size:var(--text-lg);}
+.game-winner span{display:block;color:var(--ink-2);font-size:var(--text-sm);}
+.game-photo{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--tc);background:var(--bg-3);flex:none;}
+
+.replay-board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px;}
+.replay-side{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:8px;border-left:5px solid var(--tc);background:var(--bg-3);font-weight:700;}
+.replay-side.home{flex-direction:row-reverse;text-align:right;border-left:0;border-right:5px solid var(--tc);}
+.replay-side img{width:34px;height:34px;object-fit:contain;}
+.replay-side span{flex:1;}
+.replay-side small{display:block;font-weight:400;color:var(--ink-2);font-size:var(--text-xs);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.replay-side b{font-size:30px;line-height:1;font-variant-numeric:tabular-nums;}
+.replay-clock{min-width:92px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;}
+#replay-rink{display:block;width:100%;}
+.replay-call{min-height:1.5em;margin:10px 0;text-align:center;font-weight:600;}
+.replay-track canvas{display:block;width:100%;pointer-events:none;}
+.replay-track input{display:block;width:100%;margin:0;accent-color:var(--accent);}
+.replay-controls{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-top:10px;}
+.replay-controls .tab-btn{padding:9px 18px;font-size:var(--text-sm);}
+
+.game-details{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;align-items:start;}
+.goal-list{list-style:none;padding:0;margin:0;}
+.goal-list li{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0 7px 10px;border-left:4px solid var(--tc);border-bottom:1px solid var(--line);font-size:var(--text-sm);}
+.goal-list li:last-child{border-bottom:none;}
+.goal-list small{display:block;color:var(--ink-2);font-size:var(--text-xs);}
+.goal-jump{font:inherit;font-size:var(--text-xs);font-variant-numeric:tabular-nums;color:var(--ink);background:var(--bg-3);border:1px solid var(--line-2);border-radius:6px;padding:5px 8px;cursor:pointer;}
+.goal-jump:hover,.goal-jump:focus-visible{border-color:var(--accent);color:var(--accent);}
+.goal-score{font-weight:700;font-variant-numeric:tabular-nums;}
+.tape-head{display:flex;justify-content:space-between;font-size:var(--text-sm);font-weight:600;margin-bottom:6px;}
+.tape-head span:last-child .team-dot{margin:0 0 0 5px;}
+.tape-row{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px 8px;align-items:center;padding:7px 0;font-size:var(--text-sm);text-align:center;font-variant-numeric:tabular-nums;}
+.tape-row b:first-child{text-align:left;}
+.tape-row b:nth-of-type(2){text-align:right;}
+.tape-row i{grid-column:1 / -1;height:7px;border-radius:4px;background:linear-gradient(90deg,var(--ca) calc(var(--a) - 1px),var(--bg-2) calc(var(--a) - 1px) calc(var(--a) + 1px),var(--cb) calc(var(--a) + 1px));}
+
+@media (max-width:820px){
+  .game-fun,.game-details{grid-template-columns:minmax(0,1fr);}
+}
+@media (max-width:560px){
+  .game-score{gap:8px;}
+  .game-team{gap:2px 10px;}
+  .game-team img{width:48px;height:48px;}
+  .game-team b{font-size:40px;}
+  .game-fun>.card{padding:16px;}
+  .game-fun-top{grid-template-columns:60px minmax(0,1fr);gap:12px;}
+  .game-icon svg{width:60px;height:40px;}
+  .replay-board{gap:6px;}
+  .replay-side{padding:5px 6px;gap:6px;}
+  .replay-side img{width:24px;height:24px;}
+  .replay-side b{font-size:24px;}
+  .replay-clock{min-width:70px;font-size:var(--text-sm);}
+  .goal-list li{grid-template-columns:84px minmax(0,1fr) auto;gap:8px;}
+  .goal-jump{min-height:44px;}
+}

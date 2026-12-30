@@ -9,7 +9,7 @@ const DATA_BASE = 'data/json/';
 let META = null, STANDINGS = null, LEADERS = null, GAMES = null, SHOTMAP = null,
     EVENTS = null, BRACKET = null, TXN = null, AWARDS = null,
     ELO = null, GOALIES = null, RAPSHEET = null, ROSTERS = null, LINES = null, PINDEX = null,
-    MOVEMENT = null, TEAM_SHOTS = null, OVERVIEW = null, TEAM_AWARDS = null, TEAM_PLAYERS = null;
+    MOVEMENT = null, TEAM_SHOTS = null, OVERVIEW = null, TEAM_AWARDS = null, TEAM_PLAYERS = null, TEASERS = null;
 const CHARTS = [];
 let currentSeasonId = null;
 
@@ -19,6 +19,7 @@ function esc(s){ return (s == null ? '' : String(s)).replace(/[&<>"']/g, c => ({
 const plLink = (id, name, season = currentSeasonId) => id ? `<a class="pl-link" href="${playerHref(id, season)}">${esc(name)}</a>` : esc(name);
 const teamDot = code => `<span class="team-dot" style="background:${teamColor(code)}"></span>`;
 const teamHref = (code, season = currentSeasonId) => 'team.html?code=' + encodeURIComponent(code) + (season ? '&season=' + encodeURIComponent(season) : '');
+const gameHref = id => 'game.html?id=' + encodeURIComponent(id);
 const teamLink = (code, label) => code ? `<a class="pl-link" href="${teamHref(code)}">${esc(label || code)}</a>` : esc(label || '');
 const seasonName = sid => ((META && META.seasons.find(s => s.season_id === sid)) || {}).name || ('Season ' + sid);
 
@@ -188,9 +189,10 @@ const _DATA_VARS = {
   overview: v => OVERVIEW = v,
   team_awards: v => TEAM_AWARDS = v,
   team_players: v => TEAM_PLAYERS = v,
+  game_teasers: v => TEASERS = v,
 };
 // Model outputs and other extras may be missing; the core files may not.
-const _OPTIONAL = new Set(['elo', 'goalies', 'rapsheet', 'rosters', 'lines', 'players_index', 'team_shots']);
+const _OPTIONAL = new Set(['elo', 'goalies', 'rapsheet', 'rosters', 'lines', 'players_index', 'team_shots', 'game_teasers']);
 PWHL.load = function (names, versions = {}) {
   return Promise.all(names.map(n => fetch(DATA_BASE + 'pwhl_' + n + '.json'
     + (versions[n] ? '?v=' + encodeURIComponent(versions[n]) : ''))

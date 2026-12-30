@@ -336,6 +336,22 @@ def check_replay(d, rep, json_dir):
     rep.warn("Season replay includes the latest games", behind)
 
 
+def check_games(d, rep, json_dir):
+    """Warns only: a missing page says so to the reader, and the rest is still right."""
+    wrong = []
+    for g in d["games"]:
+        if not true(g["is_final"]):
+            continue
+        path = json_dir / "games" / f"{g['game_id']}.json"
+        if not path.exists():
+            wrong.append(f"game {g['game_id']} ({g['date_played']}) has no page")
+            continue
+        final = json.loads(path.read_text(encoding="utf-8"))["final"]
+        if final != [int(num(g["visiting_score"])), int(num(g["home_score"]))]:
+            wrong.append(f"game {g['game_id']} ({g['date_played']}) shows an old score")
+    rep.warn("Every finished game has an up-to-date page", wrong)
+
+
 def main():
     rep = Report()
     d = load(DATA)
@@ -346,6 +362,7 @@ def main():
     check_lines(d, rep, DATA / "json")
     check_origins_map(d, rep, DATA / "json")
     check_replay(d, rep, DATA / "json")
+    check_games(d, rep, DATA / "json")
     check_shrink(rep, published_sizes(), published_rows)
     known = json.loads((DATA / "json" / "pwhl_birthplace_coordinates.json").read_text(encoding="utf-8"))["locations"]
     before = published_text((DATA / "pwhl_players_info.csv").as_posix())

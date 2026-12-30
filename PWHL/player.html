@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="pwhl-teams.js?v=usability-1"></script>
-<script src="pwhl-core.js?v=bar-20261230"></script>
+<script src="pwhl-core.js?v=games-20261230"></script>
 <script>
 // Apply theme before render to avoid a wrong-theme flash.
 (function(){
@@ -31,7 +31,7 @@
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
-<link rel="stylesheet" href="pwhl.css?v=bar-20261230">
+<link rel="stylesheet" href="pwhl.css?v=games-20261230">
 <link rel="stylesheet" href="../assets/site-theme.css?v=a11y-20261103">
 <script src="../assets/site-theme.js?v=share-20261103"></script>
 <script defer src="../assets/author-credit.js?v=audit-20261103"></script>
@@ -242,7 +242,7 @@ function renderSplits() {
 function renderBestGames() {
   const games = P.games.filter(g => g.s === seasonId);
   const row = g => `<div class="aw-row"><span class="rk"></span>
-    <span class="nm">${esc(shortDate(g.d))} ${g.h ? 'vs' : '@'} ${teamDot(g.opp)}${esc(g.opp)}</span>
+    <span class="nm"><a class="pl-link" href="${gameHref(g.gid)}">${esc(shortDate(g.d))}</a> ${g.h ? 'vs' : '@'} ${teamDot(g.opp)}${esc(g.opp)}</span>
     <span class="vl">${isGoalie() ? `${sv3(g.sa ? g.sv / g.sa : null)} · ${g.sv}/${g.sa}` : `${g.g}G ${g.a}A · ${g.p} PTS`}</span></div>`;
   const top = isGoalie()
     ? games.filter(g => g.sa > 0).sort((a, b) => b.sv / b.sa - a.sv / a.sa || b.sa - a.sa).slice(0, 5)
@@ -379,11 +379,11 @@ function renderGames() {
   const opp = g => `${g.h ? 'vs' : '@'} ${teamDot(g.opp)}${teamLink(g.opp)}`;
   if (isGoalie()) {
     table.innerHTML = `<thead><tr><th>Date</th><th>Opponent</th><th>Dec.</th><th>SA</th><th>Saves</th><th>GA</th><th>SV%</th><th>TOI</th></tr></thead>
-      <tbody>${games.map(g => `<tr><td>${esc(g.d)}</td><td>${opp(g)}</td><td>${esc(g.dec || '—')}</td><td>${g.sa}</td><td>${g.sv}</td><td>${g.ga}</td>
+      <tbody>${games.map(g => `<tr><td><a class="pl-link" href="${gameHref(g.gid)}">${esc(g.d)}</a></td><td>${opp(g)}</td><td>${esc(g.dec || '—')}</td><td>${g.sa}</td><td>${g.sv}</td><td>${g.ga}</td>
         <td>${g.sa ? sv3(g.sv / g.sa) : '—'}</td><td>${g.toi ? mmss(g.toi) : '—'}</td></tr>`).join('')}</tbody>`;
   } else {
     table.innerHTML = `<thead><tr><th>Date</th><th>Opponent</th><th>G</th><th>A</th><th>PTS</th><th>+/−</th><th>S</th><th>PIM</th><th>Hits</th><th>Blk</th><th>TOI</th></tr></thead>
-      <tbody>${games.map(g => `<tr><td>${esc(g.d)}</td><td>${opp(g)}</td><td>${g.g}</td><td>${g.a}</td><td><b>${g.p}</b></td><td>${signed(g.pm)}</td>
+      <tbody>${games.map(g => `<tr><td><a class="pl-link" href="${gameHref(g.gid)}">${esc(g.d)}</a></td><td>${opp(g)}</td><td>${g.g}</td><td>${g.a}</td><td><b>${g.p}</b></td><td>${signed(g.pm)}</td>
         <td>${g.sog}</td><td>${g.pim}</td><td>${g.hits}</td><td>${g.blk}</td><td>${g.toi ? mmss(g.toi) : '—'}</td></tr>`).join('')}</tbody>`;
   }
   if (!games.length) table.innerHTML = '<tbody><tr><td style="color:var(--ink-3)">No game log for this season.</td></tr></tbody>';

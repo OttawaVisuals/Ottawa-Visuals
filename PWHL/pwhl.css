@@ -193,6 +193,9 @@ a.pl-link:hover{color:var(--accent);border-bottom-color:var(--accent);}
 .game-side img{width:18px;height:18px;object-fit:contain;border-radius:3px;}
 .game-side b{font-weight:400;}
 .game-side.won,.game-side.won b{font-weight:700;}
+.game-story{grid-column:2;color:var(--ink-2);font-size:var(--text-xs);line-height:1.4;}
+.game-story b{color:var(--accent);font-weight:600;white-space:nowrap;}
+.game-story:hover b{text-decoration:underline;}
 .game-at,.game-tag{color:var(--ink-2);font-size:var(--text-xs);}
 .game-tag{font-family:var(--font-mono);font-size:var(--text-xs);}
 @media (max-width:1140px){ .season-now{grid-template-columns:minmax(0,1fr);} .season-now-games{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;} }
