@@ -4,12 +4,12 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>PWHL team travel — Ottawa Visuals</title>
-<meta name="description" content="Animated, estimated 2025–26 PWHL team itineraries, with bus and air travel separated by a 400-mile road threshold."/>
+<meta name="description" content="Animated, estimated PWHL team itineraries for this season so far and 2025–26, with bus and air travel separated by a 400-mile road threshold."/>
 <!-- link preview: assets/build_previews.py -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ottawa Visuals">
 <meta property="og:title" content="PWHL team travel — Ottawa Visuals">
-<meta property="og:description" content="Animated, estimated 2025–26 PWHL team itineraries, with bus and air travel separated by a 400-mile road threshold.">
+<meta property="og:description" content="Animated, estimated PWHL team itineraries for this season so far and 2025–26, with bus and air travel separated by a 400-mile road threshold.">
 <meta property="og:image" content="https://ottawavisuals.github.io/Ottawa-Visuals/assets/previews/hockey.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
 <script src="pwhl-core.js?v=nav-20261027"></script>
 <script>(function(){let t;try{t=localStorage.getItem('ov-theme')}catch(e){};document.documentElement.setAttribute('data-theme',t|| (matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'))})()</script>
 <link rel="stylesheet" href="pwhl.css?v=a11y-20261103"/>
-<link rel="stylesheet" href="pwhl-travel.css?v=mobile-comparisons-1"/>
+<link rel="stylesheet" href="pwhl-travel.css?v=seasons-1"/>
 <link rel="stylesheet" href="../assets/site-theme.css?v=a11y-20261103"/>
 <script src="../assets/site-theme.js?v=share-20261103"></script>
 <script defer src="../assets/author-credit.js?v=audit-20261103"></script>
@@ -33,10 +33,11 @@
 <div id="pwhl-header"></div><script>PWHL.header('travel')</script>
 <main class="report">
   <div class="hero">
-    <span class="eyebrow">PWHL · 2025–26 regular season</span>
+    <span class="eyebrow" id="travel-eyebrow">PWHL · Team travel</span>
     <h1 id="travel-page-title">On the road</h1>
-    <p>Estimated routes for all eight teams. Pick a team, follow its season, then inspect bus rides, airport drives and assumed flights in the table.</p>
-    <div class="travel-team-picker"><label for="travel-team-select">Team</label><select id="travel-team-select" class="ov-select" aria-label="Team to animate"></select></div>
+    <p>Estimated routes for every team. Pick a season and team, follow the route, then inspect bus rides, airport drives and assumed flights in the table.</p>
+    <div class="travel-team-picker"><span><label for="travel-season-select">Season</label><select id="travel-season-select" class="ov-select"></select></span><span><label for="travel-team-select">Team</label><select id="travel-team-select" class="ov-select" aria-label="Team to animate"></select></span></div>
+    <p id="travel-coverage" role="status"></p>
   </div>
   <p id="travel-loading" role="status">Loading travel estimate…</p>
   <div id="travel-app" hidden>
@@ -56,7 +57,7 @@
       <div class="travel-current" id="travel-current" aria-live="polite"></div>
     </section>
     <section class="card travel-ranking-card" aria-labelledby="travel-ranking-title">
-      <div class="travel-head"><div><h2 id="travel-ranking-title">Compare teams</h2><p>Estimated total distance; select a team to show its route above.</p></div></div>
+      <div class="travel-head"><div><h2 id="travel-ranking-title">Compare teams</h2><p id="travel-ranking-note">Estimated total distance; select a team to show its route above.</p></div></div>
       <div id="travel-ranking" class="travel-ranking"></div>
     </section>
     <section class="card travel-table-card" aria-labelledby="travel-table-title">
@@ -66,17 +67,17 @@
     <section class="card travel-method" aria-labelledby="travel-method-title">
       <h2 id="travel-method-title">How this estimate works</h2>
       <ul>
-        <li>Games and venues: all eight teams' 30 completed <strong>2025–26 regular-season</strong> games in the PWHL/HockeyTech feed. A home-designated game outside its team's home market still requires travel.</li>
-        <li>Each team starts from its most-used home rink. The route follows the next game venue. For gaps over four days while outside its home market, it assumes a return to that rink, then a new departure. Ottawa's December 4 Toronto trip and December 16–23 trip stay separate under this rule.</li>
+        <li>Games and venues: completed <strong>regular-season</strong> games in the PWHL/HockeyTech feed. The current season stops at each team's latest game, because the feed lists rinks only once a game is played. A home-designated game outside its team's home market still requires travel.</li>
+        <li>Each team starts from its most-used home rink that season. The route follows the next game venue. For gaps over four days while outside its home market, it assumes a return to that rink, then a new departure. In 2025–26, Ottawa's December 4 Toronto trip and December 16–23 trip stay separate under this rule.</li>
         <li><strong>Bus if the modeled road route is 400 miles (644 km) or less; air if longer.</strong> This is a simplified scenario. The <a href="https://assets.contentstack.io/v3/assets/bltebdb4296e05d53db/blt45a7e5bea61daaf7/PWHL-CBA-thpwhlcom.pdf" target="_blank" rel="noopener noreferrer">PWHL agreement, §12.1</a> also has a six-hour rule and exceptions, which this model does not apply.</li>
         <li>Air legs assume a direct flight between the listed major commercial airports nearest the two rinks, plus drives to and from those airports. They do not verify actual flights or team bookings. Flight distance is great-circle distance. Flight time assumes 800 km/h plus two hours of total airport/flight overhead.</li>
         <li>Road distance and time use <a href="https://project-osrm.org/docs/v5.22.0/api/" target="_blank" rel="noopener noreferrer">OSRM</a> estimates. Airport coordinates: <a href="https://ourairports.com/data/" target="_blank" rel="noopener noreferrer">OurAirports</a>. Venue coordinates: the site's PWHL venues file. Times exclude border delays, congestion, weather, stops and game-day logistics. The map draws schematic straight or curved lines, not road geometry.</li>
-        <li>Ottawa captain Brianne Jenner described her daughter riding with the team on a <a href="https://www.sportsnet.ca/pwhl/article/q-and-a-brianne-jenner-talks-charge-team-canada-and-whats-ahead/" target="_blank" rel="noopener noreferrer">Toronto trip in 2024–25</a>. That supports bus use on a Toronto trip, but does not confirm travel modes for this season or other teams.</li>
+        <li>Ottawa captain Brianne Jenner described her daughter riding with the team on a <a href="https://www.sportsnet.ca/pwhl/article/q-and-a-brianne-jenner-talks-charge-team-canada-and-whats-ahead/" target="_blank" rel="noopener noreferrer">Toronto trip in 2024–25</a>. That supports bus use on a Toronto trip, but does not confirm travel modes for other seasons or teams.</li>
       </ul>
     </section>
   </div>
 </main>
 <footer><span>Ottawa Visuals</span><span>Source: PWHL / HockeyTech · Mode and itinerary estimates</span></footer>
-<script src="pwhl-travel.js?v=mobile-comparisons-1"></script>
+<script src="pwhl-travel.js?v=seasons-1"></script>
 </body>
 </html>

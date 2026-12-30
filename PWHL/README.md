@@ -20,7 +20,7 @@ through" date) and remembers the season you picked (`?season=` / localStorage).
 | `players.html` | Career quirks (club-hoppers, long layoffs, ironwomen, oldest and youngest, one-game wonders), player search and sortable tables of every skater and goalie |
 | `player.html?id=<player_id>` | One player: role tag, season tiles, game-by-game chart, shot map, goalie matchups, home/away split, best games, career table, game log |
 | `superlatives.html` | Tongue-in-cheek player awards (totals or per 60), historical team awards, the Rap Sheet, the Hall of Sustained Quirk |
-| `travel.html` | Animated, estimated 2025–26 regular-season itineraries for all eight teams, with road, air and airport-drive distances and times |
+| `travel.html` | Animated, estimated regular-season itineraries for every team (2026–27 so far, updated daily, and 2025–26), with road, air and airport-drive distances and times |
 | `recap.html` | 75-second replay of each completed regular season through playoffs and the champion finale, with modeled routes, playoff bracket, game highlights, counters and team trends |
 | `origins.html` | Origins and oddities: players per country, province and state (total and per capita), smallest hometowns, same-town teammates, birthday twins, home-to-arena distance, plus the zoomable birthplace map with season selector |
 | `movement.html` | Player movement: a team network (one dot per player-team, one directional line per move between clubs) and a map view, with a team filter and period selector |
@@ -95,8 +95,11 @@ On narrow screens the map centres on the current route marker. Manual panning
 pauses following; the Follow route button, a new team, or selecting another leg
 recentres it. A swipe/keyboard hint appears when the map is wider than its panel.
 
-`python PWHL/scripts/build_pwhl_travel.py` rebuilds the static travel JSON from
-season 8 game summaries and venue coordinates. Airport positions are a selected
+`python PWHL/scripts/build_pwhl_travel.py` rebuilds one travel JSON per
+season in its `SEASONS` list, from game summaries and venue coordinates. The daily job runs it.
+A season in progress stops at each team's latest game. A rink without coordinates or a mapped
+airport stops the build with its name and keeps the saved files. To add a season, extend
+`SEASONS` and `TRAVEL_FILES` in `pwhl-travel.js`. Airport positions are a selected
 snapshot from OurAirports in `data/pwhl_travel_airports.csv`. On first build the
 script queries OSRM for road distance/time and saves responses in
 `data/pwhl_travel_road_cache.json`; later builds work from that cache.

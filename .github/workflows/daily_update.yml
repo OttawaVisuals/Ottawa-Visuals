@@ -101,6 +101,12 @@ jobs:
         # Needs only the schedule/results CSVs, not the play-by-play.
         run: python PWHL/scripts/build_elo.py
 
+      - name: Build team travel
+        # A new rink needs coordinates and an airport by hand; until then the
+        # saved travel files stay and the rest of the update still publishes.
+        continue-on-error: true
+        run: python PWHL/scripts/build_pwhl_travel.py
+
       - name: Upload play-by-play artifact
         if: always()
         uses: actions/upload-artifact@v4

@@ -5,7 +5,8 @@
 #travel-stats .lbl{display:flex;align-items:center;justify-content:center;gap:5px;}
 #travel-app[hidden]{display:none;}
 .travel-map-card,.travel-table-card,.travel-ranking-card,.travel-method{padding:16px;}
-.travel-team-picker{display:flex;align-items:center;gap:9px;margin-top:7px;font-size:12px;font-weight:700;}
+.travel-team-picker{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:7px;font-size:12px;font-weight:700;}
+.travel-team-picker>span{display:flex;align-items:center;gap:9px;}
 .travel-team-picker select{min-width:225px;}
 .travel-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px;}
 .travel-head h2,.travel-method h2{font-size:16px;}
@@ -43,6 +44,7 @@
 .travel-rank{border:1px solid var(--line);background:var(--bg-3);border-radius:7px;text-align:left;padding:8px 10px;cursor:pointer;}
 .travel-rank:hover,.travel-rank:focus-visible,.travel-rank.active{border-color:var(--accent);background:var(--accent-bg);}
 .travel-rank-top{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;}
+.travel-rank-top small{font-weight:400;color:var(--ink-2);}
 .travel-rank-top span{font-family:var(--font-mono);font-weight:700;white-space:nowrap;}
 .travel-rank-track{display:block;height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:6px;}
 .travel-rank-fill{display:block;height:100%;border-radius:5px;}

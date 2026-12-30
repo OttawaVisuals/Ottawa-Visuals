@@ -1,4 +1,6 @@
-// Static 2025–26 team itineraries. The animation shows a model, not GPS traces.
+// Estimated team itineraries, one file per season. The animation shows a model, not GPS traces.
+const TRAVEL_FILES = {8:'pwhl_travel_2025_26.json', 11:'pwhl_travel_2026_27.json'};
+const travelSeasons = {};
 const travelNS = 'http://www.w3.org/2000/svg';
 let travelAllData, travelData, travelGeography, travelTeamCode;
 let travelPaths = [], travelMarker;
@@ -87,7 +89,7 @@ function travelPlaces(svg) {
     Winnipeg:[11,-13,'start'], Calgary:[11,-13,'start'], Lowell:[12,-11,'start'],
     Boston:[12,-13,'start'], Montréal:[13,-19,'start'], 'Quebec City':[10,-15,'start'],
     'New York':[10,-16,'start'], Washington:[10,19,'start'], Dallas:[10,-12,'start'],
-    Detroit:[10,-14,'start'], Denver:[10,-13,'start'], Hamilton:[-9,22,'end'],
+    Detroit:[-10,18,'end'], 'San Jose':[10,20,'start'], 'Las Vegas':[10,-12,'start'], Denver:[10,-13,'start'], Hamilton:[-9,22,'end'],
     Edmonton:[10,-13,'start'],
   };
   const cities = new Map();
@@ -96,7 +98,9 @@ function travelPlaces(svg) {
     if (!cities.has(leg.to_city)) cities.set(leg.to_city,leg.segments.at(-1).to);
   });
   const placed = [];
-  cities.forEach((coords,city) => {
+  // Ottawa first: otherwise nearby Montréal's label can take the spot beside Ottawa's dot.
+  const ordered = [...cities].sort((a,b) => (b[0] === 'Ottawa') - (a[0] === 'Ottawa'));
+  ordered.forEach(([city,coords]) => {
     const p = travelProject(coords);
     const group = travelSvgNode('g',{class:'travel-place'});
     const title = travelSvgNode('title');
@@ -198,7 +202,7 @@ function travelRenderRanking() {
   const maxKm = teams[0][1].totals.km;
   document.getElementById('travel-ranking').innerHTML = teams.map(([code,team]) =>
     `<button type="button" class="travel-rank${code === travelTeamCode ? ' active' : ''}" data-team="${code}" aria-pressed="${code === travelTeamCode}">
-      <span class="travel-rank-top"><strong>${esc(team.team)}</strong><span>${travelNumber(team.totals.km)} km</span></span>
+      <span class="travel-rank-top"><strong>${esc(team.team)}${travelAllData.complete ? '' : ` <small>${team.games} games</small>`}</strong><span>${travelNumber(team.totals.km)} km</span></span>
       <span class="travel-rank-track"><span class="travel-rank-fill" style="width:${(team.totals.km/maxKm*100).toFixed(1)}%;background:${teamColor(code)}"></span></span>
     </button>`).join('');
 }
@@ -339,24 +343,55 @@ function travelControls() {
   });
 }
 
-Promise.all([
-  PWHL.load(['meta']),
-  fetch('data/json/pwhl_travel_2025_26.json?v=travel-3').then(r => {if(!r.ok) throw Error(`Travel HTTP ${r.status}`);return r.json()}),
-  fetch('data/json/pwhl_movement_geography.json?v=movement-9').then(r => {if(!r.ok) throw Error(`Map HTTP ${r.status}`);return r.json()}),
-]).then(([,data,geography]) => {
+function travelLoadSeason(sid) {
+  if (!travelSeasons[sid]) {
+    travelSeasons[sid] = fetch(`data/json/${TRAVEL_FILES[sid]}?v=travel-4`)
+      .then(r => {if(!r.ok) throw Error(`Travel HTTP ${r.status}`);return r.json()});
+    travelSeasons[sid].catch(() => { delete travelSeasons[sid]; }); // allow a retry
+  }
+  return travelSeasons[sid];
+}
+
+function travelShowSeason(data, code) {
   travelAllData = data;
-  travelGeography = geography;
-  PWHL.fillHeader();
-  document.getElementById('data-through').textContent = '2025–26 travel estimate';
-  document.getElementById('travel-loading').remove();
-  document.getElementById('travel-app').hidden = false;
+  const label = data.season.split(' ')[0], count = Object.keys(data.teams).length;
+  const through = travelDate(data.through);
+  document.getElementById('travel-eyebrow').textContent = `PWHL · ${label} regular season${data.complete ? '' : ' so far'}`;
+  document.getElementById('travel-coverage').textContent = data.complete
+    ? `Full season: ${data.games} games, ${count} teams.`
+    : `Games through ${through}: ${data.games} of ${data.scheduled}, ${count} teams. Updated daily.`;
+  document.getElementById('travel-ranking-note').textContent = data.complete
+    ? 'Estimated total distance; select a team to show its route above.'
+    : 'Estimated distance so far. Teams have not all played the same number of games. Select a team to show its route above.';
+  document.getElementById('data-through').textContent = data.complete ? `${label} travel estimate` : `Travel through ${through}`;
   const select = document.getElementById('travel-team-select');
   select.innerHTML = Object.entries(data.teams).sort((a,b) => a[1].team.localeCompare(b[1].team))
-    .map(([code,team]) => `<option value="${code}">${esc(team.team)}</option>`).join('');
+    .map(([team,row]) => `<option value="${team}">${esc(row.team)}</option>`).join('');
+  travelSetTeam(data.teams[code] ? code : 'OTT');
+}
+
+Promise.all([
+  PWHL.load(['meta']),
+  fetch('data/json/pwhl_movement_geography.json?v=movement-9').then(r => {if(!r.ok) throw Error(`Map HTTP ${r.status}`);return r.json()}),
+]).then(async ([,geography]) => {
+  travelGeography = geography;
+  PWHL.fillHeader();
+  const seasonSelect = document.getElementById('travel-season-select');
+  const requested = new URLSearchParams(location.search).get('team')?.toUpperCase();
+  const season = PWHL.seasonSelect(seasonSelect, Object.keys(TRAVEL_FILES), sid => {
+    travelLoadSeason(sid).then(data => {
+      if (seasonSelect.value === sid) travelShowSeason(data, travelTeamCode);
+    }).catch(error => {
+      console.error(error);
+      document.getElementById('travel-coverage').textContent = 'Could not load that season. Check your connection and pick it again.';
+    });
+  });
+  const data = await travelLoadSeason(season);
+  document.getElementById('travel-loading').remove();
+  document.getElementById('travel-app').hidden = false;
   travelControls();
   travelRenderLegend();
-  const requested = new URLSearchParams(location.search).get('team')?.toUpperCase();
-  travelSetTeam(data.teams[requested] ? requested : 'OTT');
+  travelShowSeason(data, requested);
   PWHL.onTheme(() => travelRenderRanking());
 }).catch(error => {
   console.error(error);

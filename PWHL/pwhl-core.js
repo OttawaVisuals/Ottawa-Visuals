@@ -37,8 +37,6 @@ PWHL.rememberSeason = function (season) {
   try { localStorage.setItem('pwhl-season', season); } catch (e) {}
   PWHL.updateUrl({ season });
   document.querySelectorAll('.pwhl-nav a, #logo-strip a').forEach(link => {
-    // Travel has a fixed season and does not use the shared season picker.
-    if (link.getAttribute('href').startsWith('travel.html')) return;
     const target = new URL(link.href); target.searchParams.set('season', season); link.href = target.href;
   });
 };

@@ -1,5 +1,6 @@
-"""Build reproducible, explicitly estimated 2025-26 PWHL team itineraries.
+"""Build reproducible, explicitly estimated PWHL team itineraries, one file per season.
 
+A season in progress covers completed games only and is rebuilt daily.
 Run from the repository root. Road estimates are cached after the first OSRM
 request; airport coordinates are a small snapshot of OurAirports data.
 """
@@ -8,33 +9,25 @@ import csv
 import datetime as dt
 import json
 import math
+import sys
 import time
 import urllib.request
+from collections import Counter
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
-OUTPUT = DATA / "json" / "pwhl_travel_2025_26.json"
 CACHE = DATA / "pwhl_travel_road_cache.json"
-SEASON = "8"
+SEASONS = {"8": "2025–26", "11": "2026–27"}  # season id: label, also in the output file name
 BUS_LIMIT_KM = 400 * 1.609344
 RETURN_GAP_DAYS = 4
-BASE_VENUE = {
-    "BOS": "Tsongas Center | Lowell",
-    "MIN": "Grand Casino Arena | St. Paul",
-    "MTL": "Place Bell | Laval",
-    "NY": "Prudential Center | Newark",
-    "OTT": "TD Place | Ottawa",
-    "SEA": "Climate Pledge Arena | Seattle",
-    "TOR": "Coca-Cola Coliseum | Toronto",
-    "VAN": "Pacific Coliseum | Vancouver",
-}
 HOME_MARKET_CITIES = {
     "BOS": {"Lowell", "Boston"}, "MIN": {"St. Paul"},
     "MTL": {"Laval", "Montréal"}, "NY": {"Newark", "New York"},
     "OTT": {"Ottawa"}, "SEA": {"Seattle"},
     "TOR": {"Toronto"}, "VAN": {"Vancouver"},
+    "DET": {"Detroit"}, "HAM": {"Hamilton"}, "SJ": {"San Jose"}, "VGS": {"Las Vegas"},
 }
 # Chosen major commercial airport for each venue, without checking flight schedules.
 AIRPORT_FOR_VENUE = {
@@ -63,6 +56,14 @@ AIRPORT_FOR_VENUE = {
     "TD Coliseum | Hamilton": "CYYZ",
     "Scotiabank Arena | Toronto": "CYYZ",
     "Rogers Place | Edmonton": "CYEG",
+    "SAP Center | San Jose": "KSJC",
+    "T-Mobile Arena | Las Vegas": "KLAS",
+    # Mapped rinks that could host a neutral-site game.
+    "Rogers Arena | Vancouver": "CYVR",
+    "Enterprise Center | St. Louis": "KSTL",
+    "KeyBank Center | Buffalo": "KBUF",
+    "Lenovo Center | Raleigh": "KRDU",
+    "PPG Paints Arena | Pittsburgh": "KPIT",
 }
 
 
@@ -119,14 +120,9 @@ airports = {
     row["icao"]: {"name": row["name"], "iata": row["iata"], "point": point(row)}
     for row in read_csv("pwhl_travel_airports.csv")
 }
-all_games = [row for row in read_csv("pwhl_game_summaries.csv")
-             if row["season_id"] == SEASON and row["is_final"] == "TRUE"]
-assert len(all_games) == 120, f"Expected 120 games, got {len(all_games)}"
-assert all(game["venue"] in AIRPORT_FOR_VENUE for game in all_games)
-source_names = {row["team_code"]: row["team_name"]
-                for row in read_csv("pwhl_teams.csv") if row["season_id"] == SEASON}
-assert set(source_names) == set(BASE_VENUE)
-display_names = dict(source_names, MTL="Montréal Victoire")
+summaries = read_csv("pwhl_game_summaries.csv")
+schedule = read_csv("pwhl_season_game_ids.csv")
+team_rows = read_csv("pwhl_teams.csv")
 
 
 def city(venue):
@@ -173,17 +169,23 @@ def make_leg(origin, destination, date, reason, game_id=None):
     }
 
 
-def build_team(code):
-    base = BASE_VENUE[code]
-    name = source_names[code]
-    games = sorted((row for row in all_games if name in (row["home_team"], row["visitor_team"])),
-                   key=lambda row: dt.datetime.strptime(" ".join(row["game_date"].split()), "%A, %B %d, %Y"))
-    assert len(games) == 30, f"Expected 30 games for {code}, got {len(games)}"
+def game_day(game):
+    return dt.datetime.strptime(" ".join(game["game_date"].split()), "%A, %B %d, %Y").date()
+
+
+def build_team(code, name, all_games, complete):
+    games = sorted((row for row in all_games if name in (row["home_team"], row["visitor_team"])), key=game_day)
+    # Most-used home rink so far, inside the team's own market.
+    rinks = Counter(row["venue"] for row in games
+                    if row["home_team"] == name and city(row["venue"]) in HOME_MARKET_CITIES[code])
+    if not rinks:
+        raise SystemExit(f"{code} has no home game yet; kept the saved travel files")
+    base = rinks.most_common(1)[0][0]
     legs = []
     current = base
     previous_date = None
     for game in games:
-        date = dt.datetime.strptime(" ".join(game["game_date"].split()), "%A, %B %d, %Y").date()
+        date = game_day(game)
         venue = game["venue"]
         if (previous_date and (date - previous_date).days > RETURN_GAP_DAYS
                 and city(current) not in HOME_MARKET_CITIES[code]):
@@ -193,7 +195,7 @@ def build_team(code):
             legs.append(make_leg(current, venue, date, "Game", game["game_id"]))
             current = venue
         previous_date = date
-    if current != base:
+    if complete and current != base:
         legs.append(make_leg(current, base, previous_date + dt.timedelta(days=1), "Return after season"))
     totals = {
         "km": round(sum(leg["km"] for leg in legs), 1),
@@ -204,16 +206,38 @@ def build_team(code):
         "bus_legs": sum(leg["mode"] == "bus" for leg in legs),
         "air_legs": sum(leg["mode"] == "air" for leg in legs),
     }
-    assert legs and legs[0]["from"] == base and legs[-1]["to"] == base
+    if not legs:
+        raise SystemExit(f"{code} has not travelled yet; kept the saved travel files")
+    assert legs[0]["from"] == base and (not complete or legs[-1]["to"] == base)
     assert abs(totals["km"] - totals["bus_km"] - totals["air_km"] - totals["airport_drive_km"]) < 0.2
     print(f"{code}: {len(legs)} legs, {totals['km']:,.0f} km", flush=True)
-    return {"team": display_names[code], "games": len(games), "base": base,
+    return {"team": "Montréal Victoire" if code == "MTL" else name, "games": len(games), "base": base,
             "totals": totals, "legs": legs}
 
 
-teams = {code: build_team(code) for code in BASE_VENUE}
-OUTPUT.write_text(json.dumps({
-    "season": "2025–26 regular season", "bus_limit_miles": 400,
-    "return_gap_days": RETURN_GAP_DAYS, "teams": teams,
-}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-print(f"Saved {OUTPUT}")
+def build_season(season, label):
+    games = [row for row in summaries if row["season_id"] == season and row["is_final"] == "TRUE"]
+    scheduled = sum(row["season_id"] == season for row in schedule)
+    unknown = sorted({game["venue"] for game in games
+                      if game["venue"] not in AIRPORT_FOR_VENUE or game["venue"] not in venues})
+    if unknown:
+        raise SystemExit("Add coordinates (PWHL_Venues.csv) and an airport (AIRPORT_FOR_VENUE) for: " + "; ".join(unknown))
+    names = {row["team_code"]: row["team_name"] for row in team_rows if row["season_id"] == season}
+    complete = len(games) == scheduled
+    print(f"{label}: {len(games)} of {scheduled} games")
+    teams = {code: build_team(code, names[code], games, complete) for code in sorted(names)}
+    assert sum(team["games"] for team in teams.values()) == 2 * len(games)
+    output = DATA / "json" / f"pwhl_travel_{label.replace('–', '_')}.json"
+    output.write_text(json.dumps({
+        "season": label + " regular season", "complete": complete,
+        "through": max(map(game_day, games)).isoformat(),
+        "games": len(games), "scheduled": scheduled,
+        "bus_limit_miles": 400, "return_gap_days": RETURN_GAP_DAYS, "teams": teams,
+    }, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"Saved {output.name}")
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    for season_id, season_label in SEASONS.items():
+        build_season(season_id, season_label)
