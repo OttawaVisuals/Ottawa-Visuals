@@ -552,51 +552,28 @@
 },
 "fp": "24f36a028257"
 },
-"30674": {
+"30677": {
 "event": {
-"cause": "traffic signals not working",
-"created": "2026-12-30 06:15:00",
-"cross_street_1": "McArhtur",
-"cross_street_2": null,
+"cause": "a disabled vehicle",
+"created": "2026-12-30 07:35:00",
+"cross_street_1": "Donald",
+"cross_street_2": "McArthur",
 "direction": null,
-"event_id": "30674",
+"event_id": "30677",
 "event_type": "INCIDENT",
 "full_closure": false,
-"headline": "Vanier Pkwy traffic disruptions at McArhtur due to traffic signals not working.",
-"lanes": "traffic disruptions",
-"lat": 45.431082,
-"lon": -75.664002,
+"headline": "Vanier Pkwy northbound lane reduction between Donald and McArthur due to a disabled vehicle.",
+"lanes": "lane reduction",
+"lat": 45.429366,
+"lon": -75.663425,
 "planned_end": null,
 "planned_start": null,
 "priority": "LOW",
 "road": "Prom Vanier Pkwy",
 "source": "city",
-"updated": "2026-12-30 06:15:00"
+"updated": "2026-12-30 07:35:00"
 },
-"fp": "2d06a851d06d"
-},
-"30675": {
-"event": {
-"cause": "a collision",
-"created": "2026-12-30 06:44:00",
-"cross_street_1": "Crestway",
-"cross_street_2": null,
-"direction": null,
-"event_id": "30675",
-"event_type": "INCIDENT",
-"full_closure": false,
-"headline": "Strandherd westbound lane reduction at Crestway due to a collision.",
-"lanes": "lane reduction",
-"lat": 45.276526,
-"lon": -75.715548,
-"planned_end": null,
-"planned_start": null,
-"priority": "LOW",
-"road": "Strandherd",
-"source": "city",
-"updated": "2026-12-30 06:44:00"
-},
-"fp": "c173e2fbe916"
+"fp": "0dbe021c7739"
 }
 }
 }
