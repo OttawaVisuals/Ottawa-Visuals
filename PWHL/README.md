@@ -39,11 +39,13 @@ Mobile layout checks, fixes and device-testing limits are recorded in
 | `pwhl-teams.js` | Team colours (`PWHL_TEAM_COLORS`), the in-bar label Chart.js plugin, the "show all rows" helper |
 | `pwhl-core.js` | Shared header/nav/logo strip, theme hook, JSON loader (`PWHL.load`), season picker, chart helpers, sortable tables |
 | `pwhl-sections.js` | Render functions for the dashboard sections; each page calls the ones it shows |
-| `scripts/daily_update.R` | Pulls the latest games/standings/players from the PWHL stats feed |
+| `scripts/daily_update.R` | Pulls the latest games/standings/players from the PWHL stats feed. Re-reads the last 14 days of games and this season's player profiles on every run, to pick up scoring corrections and moves |
 | `scripts/build_dashboard_json.py` | Aggregates the raw CSVs in `data/` into the `data/json/` files the pages read, including one `players/<id>.json` per player, home/away team shot maps, goalie lines, the rap sheet and current rosters |
 | `scripts/pwhl_stats.py` | Shared rules for duplicate stat rows, league-wide player totals, club-specific splits and matching shot/goal events |
 | `data/json/pwhl_team_players.json` | Season × club × player splits for team pages; league leaderboards and awards use separate combined-player totals |
 | `tests/test_stats.py` | Counting regressions, including traded players, shot/goal reconciliation and roster labels; run after the dashboard and team-award builders |
+| `scripts/check_data.py` | Last step before the daily commit: every finished game is complete, sources agree, no file suddenly shrank. Any failure skips the publish, so the last good version stays live |
+| `tests/test_check_data.py` | Feeds `check_data.py` each kind of bad data and confirms that it stops |
 | `scripts/build_pwhl_overview.py` | Builds league-wide completed-game totals for the dashboard home KPIs |
 | `scripts/import_pwhl_salary_guide.py` | One-time extraction of the supplied PWHLPA 2025–26 salary PDF into the reviewable salary CSV (requires `pypdf`) |
 | `scripts/build_pwhl_team_awards.py` | Builds season-by-season team scoring concentration, penalty-rate and listed-salary distribution comparisons |

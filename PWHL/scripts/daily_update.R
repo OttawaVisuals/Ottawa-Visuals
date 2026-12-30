@@ -57,6 +57,16 @@ game_summary_col_types <- cols(
   .default             = col_guess()
 )
 
+# on_ice_home/on_ice_away are comma-separated player ids. Left to guess, readr
+# reads "6,12,18,78,243,246" as one number with thousands separators and saves
+# 6121878243246, which can't be split back into players. Guessing can also
+# blank out values in columns that start empty. So the whole table stays text.
+pbp_col_types <- cols(.default = col_character())
+
+# The league corrects scoring after the final whistle (an assist moves from one
+# player to another), so games this recent are downloaded again on every run.
+REFRESH_DAYS <- 14
+
 `%||%` <- function(x, y) if (!is.null(x)) x else y
 
 scalar_chr <- function(x) {
@@ -461,14 +471,21 @@ if (nrow(new_games) == 0) {
   message("  ✓ Found ", nrow(new_games), " new completed game(s)")
 }
 
+# Recent games are re-read in full to pick up late scoring corrections.
+recent_games <- current_games %>%
+  filter(is_final, as.Date(date_played) >= Sys.Date() - REFRESH_DAYS) %>%
+  select(season_id, game_id)
+games_to_fetch <- bind_rows(new_games, recent_games) %>% distinct(season_id, game_id)
+message("  ✓ Re-reading ", nrow(recent_games), " game(s) from the last ", REFRESH_DAYS, " days")
+
 # ============================
 # 2) UPDATE GAME SUMMARIES & PLAYERS
 # ============================
 
-if (nrow(new_games) > 0) {
+if (nrow(games_to_fetch) > 0) {
   message("\n=== Updating Game Summaries ===")
   
-  new_game_details <- map(new_games$game_id, function(gid) {
+  new_game_details <- map(games_to_fetch$game_id, function(gid) {
     message("  Fetching game ", gid)
     result <- fetch_game_details(gid)
     Sys.sleep(0.3)
@@ -620,7 +637,11 @@ new_player_list <- bind_rows(
   league_player_seasons %>%
     left_join(logged_counts, by = c("season_id", "player_id")) %>%
     filter(games_played > coalesce(logged, 0L)) %>%
-    select(season_id, player_id)
+    select(season_id, player_id),
+  # Anyone who played recently, so corrected goals and assists come through.
+  existing_log_appearances %>%
+    semi_join(recent_games, by = c("season_id", "game_id")) %>%
+    distinct(season_id, player_id)
 ) %>%
   distinct(season_id, player_id)
 
@@ -701,10 +722,10 @@ new_player_list <- bind_rows(
 }
 
 # ============================
-# 4) UPDATE PLAYER INFO (for new players only)
+# 4) UPDATE PLAYER INFO (new players, plus everyone playing this season)
 # ============================
 
-message("\n=== Checking for New Players ===")
+message("\n=== Updating Player Profiles ===")
 
 existing_players_info <- read_csv(file.path(data_dir, "pwhl_players_info.csv"),
                                  show_col_types = FALSE) %>%
@@ -714,11 +735,19 @@ existing_players_info <- read_csv(file.path(data_dir, "pwhl_players_info.csv"),
 # not just today's new_game_players, so a profile gap from an earlier
 # crashed run still gets caught up once summaries stop finding anything new.
 {
-  new_player_ids <- known_player_ids %>%
+  # Profiles carry the club and jersey number, which change when a player
+  # moves, so this season's players are refreshed on every run.
+  current_player_ids <- league_player_seasons %>%
+    semi_join(current_games %>% filter(is_final) %>% slice_max(date_played, n = 1),
+              by = "season_id") %>%
+    distinct(player_id)
+  unknown_player_ids <- known_player_ids %>%
     anti_join(existing_players_info, by = "player_id")
+  new_player_ids <- bind_rows(unknown_player_ids, current_player_ids) %>% distinct(player_id)
 
   if (nrow(new_player_ids) > 0) {
-    message("  ✓ Found ", nrow(new_player_ids), " new player(s)")
+    message("  ✓ ", nrow(unknown_player_ids), " new player(s), ",
+            nrow(new_player_ids) - nrow(unknown_player_ids), " to refresh")
     
     fetch_player_profile <- function(player_id) {
       res <- GET(base_url, query = c(common_params, list(
@@ -734,6 +763,12 @@ existing_players_info <- read_csv(file.path(data_dir, "pwhl_players_info.csv"),
       
       player <- js$SiteKit$Player
       
+      # The feed now writes "Toronto, ON" as the town and "Ontario" as the
+      # province. Drop the short form so places keep matching the saved ones.
+      if (!is.null(player$birthtown) && !is.null(player$birthprov) && player$birthprov != "") {
+        player$birthtown <- sub(",\\s*[A-Z]{2}$", "", player$birthtown)
+      }
+
       birthplace_parts <- c(
         if (!is.null(player$birthtown) && player$birthtown != "") player$birthtown else NULL,
         if (!is.null(player$birthprov) && player$birthprov != "") player$birthprov else NULL,
@@ -770,11 +805,25 @@ existing_players_info <- read_csv(file.path(data_dir, "pwhl_players_info.csv"),
     })
     
     if (nrow(new_profiles) > 0) {
+      # Known players only get the fields that change: name, number, club and
+      # photo. The feed reformats places and positions over time, which would
+      # break the hometown map. A blank never erases a value we already had.
+      refresh_cols <- c("first_name", "last_name", "player_name", "jersey_number",
+                        "primary_image", "most_recent_team", "most_recent_team_code")
+      new_profiles <- new_profiles %>%
+        mutate(across(where(is.character), ~ na_if(.x, "")))
       updated_info <- existing_players_info %>%
         align_col_types(new_profiles) %>%
-        bind_rows(new_profiles)
+        rows_upsert(new_profiles %>% filter(!player_id %in% existing_players_info$player_id),
+                    by = "player_id") %>%
+        left_join(new_profiles %>% select(player_id, all_of(refresh_cols)),
+                  by = "player_id", suffix = c("", ".new"))
+      for (col in refresh_cols) {
+        updated_info[[col]] <- coalesce(updated_info[[paste0(col, ".new")]], updated_info[[col]])
+      }
+      updated_info <- updated_info %>% select(-ends_with(".new"))
       write_csv(updated_info, file.path(data_dir, "pwhl_players_info.csv"))
-      message("  ✓ Added ", nrow(new_profiles), " player profiles")
+      message("  ✓ Saved ", nrow(new_profiles), " player profiles")
     }
   } else {
     message("  ✓ No new players")
@@ -870,15 +919,24 @@ all_final_games <- read_csv(file.path(data_dir, "pwhl_season_game_ids.csv"), sho
 # let the section below re-fetch every final game.
 pbp_path <- file.path(data_dir, "pwhl_pbp.csv")
 existing_pbp_game_ids <- if (file.exists(pbp_path)) {
-  read_csv(pbp_path, show_col_types = FALSE) %>%
-    mutate(game_id = as.character(game_id)) %>%
-    distinct(game_id)
+  # Games whose player lists were saved as one long number are treated as
+  # missing, so they get downloaded again.
+  read_csv(pbp_path, col_types = pbp_col_types) %>%
+    mutate(game_id = as.character(game_id),
+           damaged = grepl("^[0-9.]+(e\\+?[0-9]+)?$", on_ice_home) & nchar(on_ice_home) > 4) %>%
+    group_by(game_id) %>%
+    summarise(damaged = any(damaged)) %>%
+    filter(!damaged) %>%
+    select(game_id)
 } else {
   tibble(game_id = character())
 }
 
-games_needing_pbp <- all_final_games %>%
-  anti_join(existing_pbp_game_ids, by = "game_id")
+games_needing_pbp <- bind_rows(
+  all_final_games %>% anti_join(existing_pbp_game_ids, by = "game_id"),
+  all_final_games %>% semi_join(recent_games, by = "game_id")
+) %>%
+  distinct(game_id, .keep_all = TRUE)
 
 if (nrow(games_needing_pbp) > 0) {
   # Everything in this section depends on the fastRhockey package hitting an
@@ -909,6 +967,13 @@ if (nrow(games_needing_pbp) > 0) {
     # Filter to only games missing PBP
     new_games_pbp <- sched_for_new %>%
       filter(game_id %in% games_needing_pbp$game_id)
+
+    not_listed <- setdiff(games_needing_pbp$game_id, new_games_pbp$game_id)
+    if (length(not_listed) > 0) {
+      message("  ⚠ ", length(not_listed), " game(s) not in fastRhockey ",
+              packageVersion("fastRhockey"), "'s schedule, no play-by-play: ",
+              paste(head(not_listed, 10), collapse = ", "))
+    }
 
     if (nrow(new_games_pbp) > 0) {
       new_pbp_list <- vector("list", nrow(new_games_pbp))
@@ -952,12 +1017,11 @@ if (nrow(games_needing_pbp) > 0) {
           left_join(sched_join, by = "game_id")
 
         if (file.exists(pbp_path)) {
-          existing_pbp <- read_csv(pbp_path, show_col_types = FALSE) %>%
+          existing_pbp <- read_csv(pbp_path, col_types = pbp_col_types) %>%
             mutate(game_id = as.character(game_id))
           updated_pbp <- existing_pbp %>%
             anti_join(new_pbp, by = "game_id") %>%
-            align_col_types(new_pbp) %>%
-            bind_rows(new_pbp)
+            bind_rows(new_pbp %>% mutate(across(everything(), as.character)))
         } else {
           updated_pbp <- new_pbp
         }

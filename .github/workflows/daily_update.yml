@@ -21,13 +21,16 @@ jobs:
         # (see .gitignore). Cache it between runs so daily_update.R can do
         # incremental PBP fetches instead of re-pulling every game. The run_id
         # key never hits on restore, so restore-keys falls back to the newest
-        # prior cache and the post-step saves a fresh copy each run.
-        uses: actions/cache@v4
+        # prior cache. Saved right after the download step below, so a run that
+        # stops at the data check still keeps what it downloaded.
+        uses: actions/cache/restore@v4
         with:
           path: PWHL/data/pwhl_pbp.csv
-          key: pwhl-pbp-${{ github.run_id }}
+          # v2: the first cache held damaged player lists, so v2 starts empty and
+          # the first run downloads every game again. Bump to force that again.
+          key: pwhl-pbp-v2-${{ github.run_id }}
           restore-keys: |
-            pwhl-pbp-
+            pwhl-pbp-v2-
 
       - name: Setup R
         uses: r-lib/actions/setup-r@v2
@@ -54,6 +57,12 @@ jobs:
       - name: Run daily update script
         run: |
           Rscript PWHL/scripts/daily_update.R
+
+      - name: Save play-by-play cache
+        uses: actions/cache/save@v4
+        with:
+          path: PWHL/data/pwhl_pbp.csv
+          key: pwhl-pbp-v2-${{ github.run_id }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -89,7 +98,6 @@ jobs:
         run: python PWHL/scripts/build_career_quirks.py
 
       - name: Check PWHL counting regressions
-        id: accuracy
         run: python -m unittest discover -s PWHL/tests -p "test_*.py"
 
       - name: Build optional line and model outputs
@@ -107,6 +115,12 @@ jobs:
         continue-on-error: true
         run: python PWHL/scripts/build_pwhl_travel.py
 
+      - name: Check data before publishing
+        # Completeness, agreement between sources, and sudden shrinkage. A
+        # failure here (or in any step above) skips the commit, so the live
+        # site keeps the last good version and this run shows as failed.
+        run: python PWHL/scripts/check_data.py
+
       - name: Upload play-by-play artifact
         if: always()
         uses: actions/upload-artifact@v4
@@ -116,8 +130,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Commit and push changes
-        # Do not publish refreshed data when the accuracy checks fail.
-        if: always() && steps.accuracy.outcome == 'success'
+        # Runs only when every step above succeeded.
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"

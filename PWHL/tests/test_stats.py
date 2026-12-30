@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "PWHL/scripts"))
+from build_models import fix_goal_onice, line_combos
 from pwhl_stats import build_leaders, build_team_players, deduplicate_season_stats, latest_clubs, latest_numbers, unique_shots
 
 
@@ -49,6 +50,32 @@ class CountingRules(unittest.TestCase):
              game("traded", "8", "5", "2025-12-01", "9"), game("traded", "8", "1", "2026-02-01", "10"),
              game("unlisted", "8", "5", "2025-12-01", "9")])
         self.assertEqual(clubs, {"moved": "OTT", "traded": "BOS", "unlisted": "OTT"})
+
+    def test_goal_at_a_line_change_counts_for_one_line_only(self):
+        # The feed lists both the line going off (1-5) and the one coming on (6-10).
+        slots = ("one", "two", "three", "four", "five")
+        both, defenders = "1,2,3,4,5,6,7,8,9,10", "11,12,13,14,15"
+        row = {"game_id": "1", "sec_from_start": "600", "player_id": "1", "goal": "TRUE",
+               "team_id": "A", "home_team_id": "A", "period_of_game": "1",
+               "on_ice_home": both, "on_ice_away": defenders}
+        for n, on, against in zip(slots, range(1, 6), range(11, 16)):
+            row[f"plus_player_{n}_id"], row[f"minus_player_{n}_id"] = str(on), str(against)
+        shot, goal = {**row, "event": "shot"}, {**row, "event": "goal"}
+        fix_goal_onice([shot, goal])
+        self.assertEqual(shot["on_ice_home"], "1,2,3,4,5")
+
+        # Both lines play enough to be listed; only the first gets the goal.
+        play = lambda t, home: (t, 0, {"on_ice_home": home, "on_ice_away": defenders, "period_of_game": "1"})
+        games = {"1": {"season_id": "8", "home": "A", "away": "B", "events": [
+            play(0, "1,2,3,4,5"), play(1300, "1,2,3,4,5"), play(1301, "6,7,8,9,10"), play(2700, "6,7,8,9,10")]}}
+        scored = {"season_id": "8", "team_id": "A", "home": "A", "opp_id": "B", "xg": 0.1, "goal": 1,
+                  "on_home": shot["on_ice_home"].split(","), "on_away": defenders.split(",")}
+        info = {str(p): {"position": "LD" if p % 5 in (4, 0) else "C"} for p in range(1, 16)}
+        teams = line_combos(games, [scored], set(), info, str, {}, ["8"])["8"]
+        for kind in ("trios", "pairs"):
+            self.assertEqual(len(teams["A"][kind]), 2)
+            self.assertEqual(sum(u["gf"] for u in teams["A"][kind]), 1)
+            self.assertEqual(sum(u["ga"] for u in teams["B"][kind]), 1)
 
     def test_latest_number_follows_newest_roster_and_club(self):
         seasons = [{"season_id": "1", "start_date": "2024-01-01"},
