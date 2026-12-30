@@ -46,29 +46,6 @@
 },
 "fp": "e66eabdad973"
 },
-"26792": {
-"event": {
-"cause": "construction",
-"created": "2026-05-11 21:17:00",
-"cross_street_1": "des P\u00e8res Blancs",
-"cross_street_2": "Marier",
-"direction": null,
-"event_id": "26792",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "Longpr\u00e9 closed between des P\u00e8res Blancs and Marier due to construction, May 18th to December 30th . Access for local traffic maintained.",
-"lanes": "closed",
-"lat": 45.439525,
-"lon": -75.664162,
-"planned_end": "2026-12-30T17:00",
-"planned_start": "2026-05-18T07:00",
-"priority": "LOW",
-"road": "Longpr\u00e9",
-"source": "city",
-"updated": "2026-09-04 09:08:00"
-},
-"fp": "2b84362452b6"
-},
 "28171": {
 "event": {
 "cause": "construction",
@@ -414,29 +391,6 @@
 },
 "fp": "e30373856256"
 },
-"30423": {
-"event": {
-"cause": "construction",
-"created": "2026-12-08 14:40:00",
-"cross_street_1": "GLADSTONE",
-"cross_street_2": "YOUNG",
-"direction": null,
-"event_id": "30423",
-"event_type": "CONSTRUCTION",
-"full_closure": true,
-"headline": "BAYSWATER closed between GLADSTONE and YOUNG due to construction. From December 29th to 30th.",
-"lanes": "closed",
-"lat": 45.402576,
-"lon": -75.718222,
-"planned_end": "2026-12-30T17:00",
-"planned_start": "2026-12-25T07:00",
-"priority": "MEDIUM",
-"road": "BAYSWATER",
-"source": "city",
-"updated": "2026-12-25 06:56:00"
-},
-"fp": "41088784e71a"
-},
 "30425": {
 "event": {
 "cause": "construction",
@@ -574,6 +528,52 @@
 "updated": "2026-12-30 13:51:00"
 },
 "fp": "2c55e0093310"
+},
+"30685": {
+"event": {
+"cause": "traffic signals not working",
+"created": "2026-12-30 16:50:00",
+"cross_street_1": "Iris",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30685",
+"event_type": "INCIDENT",
+"full_closure": false,
+"headline": "Woodroffe traffic disruptions at Iris due to traffic signals not working. Duration is unknown.",
+"lanes": "traffic disruptions",
+"lat": 45.357554,
+"lon": -75.766311,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "Woodroffe",
+"source": "city",
+"updated": "2026-12-30 16:50:00"
+},
+"fp": "4d278decf30f"
+},
+"30686": {
+"event": {
+"cause": "a collision",
+"created": "2026-12-30 16:50:00",
+"cross_street_1": "Iris",
+"cross_street_2": null,
+"direction": null,
+"event_id": "30686",
+"event_type": "INCIDENT",
+"full_closure": true,
+"headline": "Woodroffe northbound closed at Iris due to a collision. Duration is unknown. Avoid area.",
+"lanes": "closed",
+"lat": 45.357556,
+"lon": -75.766275,
+"planned_end": null,
+"planned_start": null,
+"priority": "HIGH",
+"road": "Woodroffe",
+"source": "city",
+"updated": "2026-12-30 16:50:00"
+},
+"fp": "8aa6d02d0544"
 }
 }
 }
