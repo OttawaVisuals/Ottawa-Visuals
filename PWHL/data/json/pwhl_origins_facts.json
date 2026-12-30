@@ -1465,6 +1465,14 @@
  "distance": {
   "closest": [
    {
+    "id": "440",
+    "name": "Evelyne Blais-Savoie",
+    "team": "SJ",
+    "km": 1,
+    "place": "San Jose, California",
+    "arena": "SAP Center"
+   },
+   {
     "id": "295",
     "name": "Marah Wagner",
     "team": "SEA",
@@ -1495,17 +1503,17 @@
     "km": 4,
     "place": "North Vancouver, British Columbia",
     "arena": "Pacific Coliseum"
-   },
-   {
-    "id": "309",
-    "name": "Kimberly Newell",
-    "team": "VAN",
-    "km": 7,
-    "place": "Burnaby, British Columbia",
-    "arena": "Pacific Coliseum"
    }
   ],
   "farthest": [
+   {
+    "id": "354",
+    "name": "Josefin Bouveng",
+    "team": "VGS",
+    "km": 8504,
+    "place": "Uppsala, Sweden",
+    "arena": "T-Mobile Arena"
+   },
    {
     "id": "62",
     "name": "Aneta Tejralová",
@@ -1513,6 +1521,14 @@
     "km": 8388,
     "place": "Prague, Czechia",
     "arena": "Climate Pledge Arena"
+   },
+   {
+    "id": "444",
+    "name": "Millie Rose Sirum",
+    "team": "SJ",
+    "km": 8367,
+    "place": "Oslo, Norway",
+    "arena": "SAP Center"
    },
    {
     "id": "161",
@@ -1529,25 +1545,9 @@
     "km": 8148,
     "place": "Chelyabinsk, Russia",
     "arena": "Canadian Tire Centre"
-   },
-   {
-    "id": "240",
-    "name": "Fanuza Kadirova",
-    "team": "OTT",
-    "km": 7689,
-    "place": "Kukmor, Russia",
-    "arena": "Canadian Tire Centre"
-   },
-   {
-    "id": "324",
-    "name": "Emma Nuutinen",
-    "team": "SEA",
-    "km": 7659,
-    "place": "Vantaa, Finland",
-    "arena": "Climate Pledge Arena"
    }
   ],
-  "players_measured": 343
+  "players_measured": 367
  },
  "attribution": "GeoNames cities500 + countryInfo (CC-BY 4.0, geonames.org); region populations: 2021 Canadian and 2020 US censuses."
 }
