@@ -9,7 +9,7 @@ const DATA_BASE = 'data/json/';
 let META = null, STANDINGS = null, LEADERS = null, GAMES = null, SHOTMAP = null,
     EVENTS = null, BRACKET = null, TXN = null, AWARDS = null,
     ELO = null, GOALIES = null, RAPSHEET = null, ROSTERS = null, LINES = null, PINDEX = null,
-    MOVEMENT = null, TEAM_SHOTS = null, OVERVIEW = null, TEAM_AWARDS = null, TEAM_PLAYERS = null, TEASERS = null;
+    MOVEMENT = null, TEAM_SHOTS = null, OVERVIEW = null, TEAM_AWARDS = null, TEAM_PLAYERS = null, TEASERS = null, QUIZ = null;
 const CHARTS = [];
 let currentSeasonId = null;
 
@@ -83,6 +83,7 @@ document.addEventListener('error', event => {
 // ---------------------------------------------------------------- header
 PWHL.PAGES = [
   ['home', 'pwhl.html', 'Home'],
+  ['quiz', 'quiz.html', 'Daily quiz'],
   ['guide', 'guide.html', 'New fan guide'],
   ['teams', 'teams.html', 'Teams'],
   ['players', 'players.html', 'Players'],
@@ -191,6 +192,7 @@ const _DATA_VARS = {
   team_awards: v => TEAM_AWARDS = v,
   team_players: v => TEAM_PLAYERS = v,
   game_teasers: v => TEASERS = v,
+  quiz: v => QUIZ = v,
 };
 // Model outputs and other extras may be missing; the core files may not.
 const _OPTIONAL = new Set(['elo', 'goalies', 'rapsheet', 'rosters', 'lines', 'players_index', 'team_shots', 'game_teasers']);

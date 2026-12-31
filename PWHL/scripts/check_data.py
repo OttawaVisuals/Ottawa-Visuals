@@ -353,6 +353,21 @@ def check_games(d, rep, json_dir):
     rep.warn("Every finished game has an up-to-date page", wrong)
 
 
+def check_quiz(rep, json_dir, today):
+    """Warns only: the page falls back to the newest quiz it has."""
+    path = json_dir / "pwhl_quiz.json"
+    days = json.loads(path.read_text(encoding="utf-8"))["days"] if path.exists() else {}
+    wrong = []
+    for ahead in range(3):
+        day = (today + timedelta(days=ahead)).isoformat()
+        quiz = days.get(day, [])
+        if len(quiz) != 5:
+            wrong.append(f"{day} has {len(quiz)} of 5 questions")
+        wrong += [f"{day} has a broken question: {q['text']}" for q in quiz
+                  if not 0 <= q["answer"] < len(q["options"]) or len(set(q["options"])) != len(q["options"])]
+    rep.warn("The daily quiz is ready for the next days", wrong)
+
+
 def check_calendars(d, rep, folder, today):
     """Warns only: a calendar that is a day old is better than no update."""
     newest = max((s for s in d["seasons"] if s["career"] == "1" and s["playoff"] != "1"), key=lambda s: s["start_date"])
@@ -384,6 +399,7 @@ def main():
     check_replay(d, rep, DATA / "json")
     check_games(d, rep, DATA / "json")
     check_calendars(d, rep, DATA / "calendars", date.today())
+    check_quiz(rep, DATA / "json", date.today())
     check_shrink(rep, published_sizes(), published_rows)
     known = json.loads((DATA / "json" / "pwhl_birthplace_coordinates.json").read_text(encoding="utf-8"))["locations"]
     before = published_text((DATA / "pwhl_players_info.csv").as_posix())

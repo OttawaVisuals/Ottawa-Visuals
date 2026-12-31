@@ -25,6 +25,7 @@ through" date) and remembers the season you picked (`?season=` / localStorage).
 | `recap.html` | Replay of each regular season, up to 75 seconds long, through playoffs and the champion finale; the season in progress gains a frame per game date (its playoffs wait for a bracket that fits the 2026-27 format), with modeled routes, playoff bracket, game highlights, counters and team trends |
 | `origins.html` | Origins and oddities: players per country, province and state (total and per capita), smallest hometowns, same-town teammates, birthday twins, home-to-arena distance, plus the zoomable birthplace map with season selector |
 | `movement.html` | Player movement: a team network (one dot per player-team, one directional line per move between clubs) and a map view, with a team filter and period selector |
+| `quiz.html`, `quiz.js`, `pwhl-quiz.css` | Daily quiz: five questions, the same for everyone; score and streak are kept on the visitor's device |
 | `guide.html`, `guide.js`, `pwhl-guide.css` | New fan guide: games, points, unusual rules and the 2026-27 playoff format, with today's seeds. Rules are written by hand: re-check them against thepwhl.com each fall and update the "Rules checked" date |
 | `methodology.html` | Data sources, stat definitions, known coverage limits and league shot patterns |
 
@@ -52,6 +53,8 @@ Mobile layout checks, fixes and device-testing limits are recorded in
 | `scripts/build_origins_map.py` | Daily: the birthplace map on `origins.html`, one entry per regular season with games. Prints any place it cannot locate |
 | `scripts/build_calendars.py`, `scripts/pwhl_schedule.py` | Daily: `data/calendars/<team code>.ics` and `all.ics`, which people subscribe to, so keep the file names and event UIDs. Start times are Eastern in the feed and UTC in the files; an unannounced time becomes an all-day event |
 | `tests/test_calendars.py` | Start-time reading and calendar file format |
+| `scripts/build_quiz.py` | Daily, after the game pages: `pwhl_quiz.json`, with questions ten days ahead. Days up to tomorrow are locked so nobody's quiz changes. To add a question type, write a function and put it in `SLOTS` |
+| `tests/test_quiz.py` | Quiz answers rechecked from the raw files, and the locking rule |
 | `scripts/build_game_pages.py` | Daily: one `games/<id>.json` per finished game, plus `pwhl_game_teasers.json` for the home page. Oddities and awards are chosen by rarity against all regular-season and playoff games; add one in its `ODD` or `AWARDS` table. Skips games whose goals don't match the score |
 | `tests/test_game_pages.py` | Rules behind the game pages: score matching, shot direction, comebacks, rarity counts |
 | `scripts/check_data.py` | Last step before the daily commit: every finished game is complete, sources agree, no file suddenly shrank. Any failure skips the publish, so the last good version stays live |
@@ -137,6 +140,9 @@ python PWHL/scripts/build_calendars.py
 ```
 ```bash
 python PWHL/scripts/build_game_pages.py
+```
+```bash
+python PWHL/scripts/build_quiz.py
 ```
 ```bash
 python PWHL/scripts/build_pwhl_overview.py

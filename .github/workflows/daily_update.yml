@@ -109,6 +109,10 @@ jobs:
         # One small file per game: replay shots, oddest stats, unofficial award.
         run: python PWHL/scripts/build_game_pages.py
 
+      - name: Build daily quiz
+        # Needs the game files above. Questions up to tomorrow never change.
+        run: python PWHL/scripts/build_quiz.py
+
       - name: Check PWHL counting regressions
         run: python -m unittest discover -s PWHL/tests -p "test_*.py"
 

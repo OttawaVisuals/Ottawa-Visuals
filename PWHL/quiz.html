@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>PWHL Daily Quiz — Ottawa Visuals</title>
+<meta name="description" content="Five PWHL questions a day, the same for everyone, made from real games and players. Play, then share your score."/>
+<!-- link preview: assets/build_previews.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ottawa Visuals">
+<meta property="og:title" content="PWHL Daily Quiz — Ottawa Visuals">
+<meta property="og:description" content="Five PWHL questions a day, the same for everyone, made from real games and players. Play, then share your score.">
+<meta property="og:image" content="https://ottawavisuals.github.io/Ottawa-Visuals/assets/previews/hockey.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration with the words: PWHL stats, teams and players">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /link preview -->
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="icon" type="image/png" href="../assets/img/avatar.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="pwhl-teams.js?v=usability-1"></script>
+<script src="pwhl-core.js?v=quiz-1"></script>
+<script src="pwhl-sections.js?v=calendar-20261231"></script>
+<script>
+// Apply theme before render to avoid a wrong-theme flash.
+(function(){
+  var t; try { t = localStorage.getItem('ov-theme'); } catch(e){}
+  if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<link rel="stylesheet" href="pwhl.css?v=calendar-20261231">
+<link rel="stylesheet" href="pwhl-quiz.css?v=quiz-1">
+<!-- Shared Retrofit-style theme: re-points this page's tokens + top bar; adds light/dark/colour-blind switch -->
+<link rel="stylesheet" href="../assets/site-theme.css?v=a11y-20261103">
+<script src="../assets/site-theme.js?v=share-20261103"></script>
+<script defer src="../assets/author-credit.js?v=audit-20261103"></script>
+</head>
+<body>
+
+<div id="pwhl-header"></div>
+<script>PWHL.header('quiz');</script>
+
+<main class="report quiz-page">
+  <div class="hero">
+    <span class="eyebrow">PWHL · Daily quiz</span>
+    <h1>Five questions a day</h1>
+    <p id="quiz-day">Everyone gets the same five. New ones arrive at midnight.</p>
+  </div>
+  <p id="page-loading" role="status">Setting up today's quiz…</p>
+  <div id="load-error">Couldn't load the quiz. Check your connection and try again.</div>
+  <ol class="quiz-dots" id="quiz-dots" aria-label="Your answers so far" hidden></ol>
+  <section class="card quiz-card" id="quiz-card" hidden></section>
+  <p class="note">Made automatically from finished games, finished seasons and player profiles. An unofficial fan project.</p>
+</main>
+
+<footer>
+  <span>Ottawa Visuals</span>
+  <span>Unofficial fan project, not affiliated with the PWHL · Data: PWHL / HockeyTech</span>
+</footer>
+
+<script src="quiz.js?v=quiz-1"></script>
+</body>
+</html>

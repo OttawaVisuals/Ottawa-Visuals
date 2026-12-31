@@ -48,6 +48,12 @@ ul.fact-list{list-style:none;padding-left:0}
 .fact-tile.dyk-tile .big{font-family:var(--font-display);font-size:var(--text-xl);font-weight:400;margin:6px 0 0}
 .text-link,.hero-skip{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 
+/* ── Link to the daily quiz, under the fact of the day ── */
+.quiz-strip{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:14px 20px;border:1px solid var(--accent);border-radius:12px;background:var(--accent-bg);font-size:var(--text-md);color:var(--ink-2)}
+.quiz-strip b{color:var(--ink);font-size:var(--text-lg)}
+.quiz-strip-go{margin-left:auto;color:var(--accent);font-weight:600}
+.quiz-strip:hover .quiz-strip-go{text-decoration:underline;text-underline-offset:3px}
+
 /* ── Fact of the day: a strip of ice, with the icon on the faceoff circle ── */
 .fact-banner{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:center;min-height:270px;background:var(--bg-2);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:26px 30px}
 .fact-banner[hidden]{display:none}
