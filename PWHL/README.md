@@ -39,6 +39,7 @@ Mobile layout checks, fixes and device-testing limits are recorded in
 | `pwhl.css` | Shared styles for all pages |
 | `pwhl-teams.js` | Team colours (`PWHL_TEAM_COLORS`), the in-bar label Chart.js plugin, the "show all rows" helper |
 | `team-compare.js`, `team-shots.js` | Team page: standings race and win-loss strips; playback of the shot maps |
+| `game-calendar.js` | Home page: start times in the reader's time zone, one-game calendar files and the subscribe buttons |
 | `game-page.js`, `pwhl-game.css` | Game page rendering, replay and styles |
 | `pwhl-core.js` | Shared header: page links, season control (year plus preseason/regular/playoffs) and team logos, which always open the team page; theme hook, JSON loader (`PWHL.load`), chart helpers, sortable tables |
 | `pwhl-sections.js` | Render functions for the dashboard sections; each page calls the ones it shows |
@@ -48,6 +49,8 @@ Mobile layout checks, fixes and device-testing limits are recorded in
 | `data/json/pwhl_team_players.json` | Season × club × player splits for team pages; league leaderboards and awards use separate combined-player totals |
 | `tests/test_stats.py` | Counting regressions, including traded players, shot/goal reconciliation and roster labels; run after the dashboard and team-award builders |
 | `scripts/build_origins_map.py` | Daily: the birthplace map on `origins.html`, one entry per regular season with games. Prints any place it cannot locate |
+| `scripts/build_calendars.py`, `scripts/pwhl_schedule.py` | Daily: `data/calendars/<team code>.ics` and `all.ics`, which people subscribe to, so keep the file names and event UIDs. Start times are Eastern in the feed and UTC in the files; an unannounced time becomes an all-day event |
+| `tests/test_calendars.py` | Start-time reading and calendar file format |
 | `scripts/build_game_pages.py` | Daily: one `games/<id>.json` per finished game, plus `pwhl_game_teasers.json` for the home page. Oddities and awards are chosen by rarity against all regular-season and playoff games; add one in its `ODD` or `AWARDS` table. Skips games whose goals don't match the score |
 | `tests/test_game_pages.py` | Rules behind the game pages: score matching, shot direction, comebacks, rarity counts |
 | `scripts/check_data.py` | Last step before the daily commit: every finished game is complete, sources agree, no file suddenly shrank. Any failure skips the publish, so the last good version stays live |
@@ -127,6 +130,9 @@ Rscript PWHL/scripts/daily_update.R
 ```
 ```bash
 python PWHL/scripts/build_dashboard_json.py
+```
+```bash
+python PWHL/scripts/build_calendars.py
 ```
 ```bash
 python PWHL/scripts/build_game_pages.py

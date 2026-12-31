@@ -23,7 +23,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="pwhl-teams.js?v=usability-1"></script>
 <script src="pwhl-core.js?v=games-20261230"></script>
-<script src="pwhl-sections.js?v=games-20261230"></script>
+<script src="pwhl-sections.js?v=calendar-20261231"></script>
 <script>
 // Apply theme before render to avoid a wrong-theme flash.
 (function(){
@@ -33,7 +33,7 @@
 })();
 </script>
 <link rel="stylesheet" href="pwhl-facts.css?v=bar-20261230">
-<link rel="stylesheet" href="pwhl.css?v=games-20261230">
+<link rel="stylesheet" href="pwhl.css?v=calendar-20261231">
 <!-- Shared Retrofit-style theme: re-points this page's tokens + top bar; adds light/dark/colour-blind switch -->
 <link rel="stylesheet" href="../assets/site-theme.css?v=a11y-20261103">
 <script src="../assets/site-theme.js?v=share-20261103"></script>
@@ -44,8 +44,9 @@
 
 <div id="pwhl-header"></div>
 <script>PWHL.header('home');</script>
+<script src="game-calendar.js?v=calendar-1"></script>
 <script src="home-facts.js?v=team-pick-2"></script>
-<script src="home-team.js?v=team-pick-2"></script>
+<script src="home-team.js?v=calendar-1"></script>
 
 <div class="report">
   <div class="hero">
@@ -95,6 +96,7 @@
           <div class="card">
             <h3 class="card-title">Next games</h3>
             <div class="game-list" id="next-games"></div>
+            <div class="game-calendars" id="game-calendars"></div>
           </div>
         </div>
       </div>
@@ -185,7 +187,7 @@ PWHL.load(['meta', 'standings', 'leaders', 'games', 'elo', 'bracket', 'awards', 
   buildLeaderTabs();
   buildBracketTabs();
   PWHL.seasonSelect(PWHL.statSeasons(), renderHomeSeason);
-  window.homeTeam(document.getElementById('team-pick-body'), () => renderStandingsTable(currentSeasonId));
+  window.homeTeam(document.getElementById('team-pick-body'), () => { renderStandingsTable(currentSeasonId); window.gameCalendar.pickTeam?.(); });
   renderSeasonGames();
   renderOverview();
   renderHomeSeason(currentSeasonId);

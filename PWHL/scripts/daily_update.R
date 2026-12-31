@@ -410,6 +410,8 @@ all_games <- map_dfr(all_seasons$season_id, fetch_schedule_for_season)
 # which already-known game_ids are actually done, not just which exist.
 # Team ids and scores are kept so build_elo.py can rate teams and simulate
 # the rest of the schedule; game_status carries "Final OT" / "Final SO".
+# start_time (always Eastern; midnight while game_status is "TBD") and venue
+# feed the calendars.
 current_games <- all_games %>%
   mutate(
     game_id = as.character(game_id),
@@ -417,7 +419,8 @@ current_games <- all_games %>%
   ) %>%
   select(season_id, game_id, date_played, game_status, is_final,
          home_team_id = home_team, visiting_team_id = visiting_team,
-         home_score = home_goal_count, visiting_score = visiting_goal_count)
+         home_score = home_goal_count, visiting_score = visiting_goal_count,
+         start_time = scheduled_time, venue = venue_name)
 
 write_csv(current_games, file.path(data_dir, "pwhl_season_game_ids.csv"))
 

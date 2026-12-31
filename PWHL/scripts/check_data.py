@@ -24,6 +24,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pwhl_schedule import start_time  # noqa: E402
 from pwhl_stats import latest_clubs, latest_numbers  # noqa: E402
 
 DATA = Path("PWHL/data")
@@ -352,6 +353,25 @@ def check_games(d, rep, json_dir):
     rep.warn("Every finished game has an up-to-date page", wrong)
 
 
+def check_calendars(d, rep, folder, today):
+    """Warns only: a calendar that is a day old is better than no update."""
+    newest = max((s for s in d["seasons"] if s["career"] == "1" and s["playoff"] != "1"), key=lambda s: s["start_date"])
+    path = folder / "all.ics"
+    text = path.read_text(encoding="utf-8").replace("\r\n ", "") if path.exists() else ""
+    wrong = []
+    for g in d["games"]:
+        if g["season_id"] != newest["season_id"] or true(g["is_final"]) or g["date_played"] <= today.isoformat():
+            continue
+        label, start = f"game {g['game_id']} ({g['date_played']})", start_time(g)
+        if start is None and g["game_status"] != "TBD":
+            wrong.append(f"{label} has a start time that can't be read: {g['game_status']}")
+        event = text.partition(f"UID:pwhl-{g['game_id']}@")[2].partition("END:VEVENT")[0]
+        when = f"DTSTART:{start:%Y%m%dT%H%M%SZ}" if start else f"DTSTART;VALUE=DATE:{g['date_played'].replace('-', '')}"
+        if when not in event:
+            wrong.append(f"{label} is missing or has an old time in the calendar")
+    rep.warn("Calendars have every coming game at the right time", wrong)
+
+
 def main():
     rep = Report()
     d = load(DATA)
@@ -363,6 +383,7 @@ def main():
     check_origins_map(d, rep, DATA / "json")
     check_replay(d, rep, DATA / "json")
     check_games(d, rep, DATA / "json")
+    check_calendars(d, rep, DATA / "calendars", date.today())
     check_shrink(rep, published_sizes(), published_rows)
     known = json.loads((DATA / "json" / "pwhl_birthplace_coordinates.json").read_text(encoding="utf-8"))["locations"]
     before = published_text((DATA / "pwhl_players_info.csv").as_posix())

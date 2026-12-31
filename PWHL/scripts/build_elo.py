@@ -30,6 +30,8 @@ import random
 from collections import defaultdict
 from datetime import datetime, timezone
 
+from pwhl_schedule import arena, start_time
+
 DATA_DIR = os.path.join("PWHL", "data")
 OUT_DIR = os.path.join(DATA_DIR, "json")
 
@@ -131,7 +133,7 @@ def load():
             "as": int(r["visiting_score"]) if r.get("visiting_score", "").isdigit() else None,
             "final": r["is_final"] == "TRUE",
             "late": "OT" in r.get("game_status", "") or "SO" in r.get("game_status", ""),
-            "kind": season_kind(s),
+            "kind": season_kind(s), "start": start_time(r), "arena": arena(r),
         })
     games.sort(key=lambda g: (g["date"], int(g["game_id"])))
     return seasons, games
@@ -349,7 +351,8 @@ def main():
         upcoming.append({"game_id": g["game_id"], "date": g["date"],
                          "home": team_info.get(g["home"], {}).get("code", g["home"]),
                          "away": team_info.get(g["away"], {}).get("code", g["away"]),
-                         "home_id": g["home"], "away_id": g["away"], "p_home": round(p, 3)})
+                         "home_id": g["home"], "away_id": g["away"], "p_home": round(p, 3),
+                         "start": g["start"] and g["start"].strftime("%Y-%m-%dT%H:%MZ"), "arena": g["arena"]})
         if len(upcoming) >= 20:
             break
 

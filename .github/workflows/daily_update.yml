@@ -101,6 +101,10 @@ jobs:
       - name: Build career quirks
         run: python PWHL/scripts/build_career_quirks.py
 
+      - name: Build calendars
+        # Start times and arenas for people who subscribed; needs only the schedule.
+        run: python PWHL/scripts/build_calendars.py
+
       - name: Build game pages
         # One small file per game: replay shots, oddest stats, unofficial award.
         run: python PWHL/scripts/build_game_pages.py

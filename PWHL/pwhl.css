@@ -193,6 +193,16 @@ a.pl-link:hover{color:var(--accent);border-bottom-color:var(--accent);}
 .game-side img{width:18px;height:18px;object-fit:contain;border-radius:3px;}
 .game-side b{font-weight:400;}
 .game-side.won,.game-side.won b{font-weight:700;}
+.game-when{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:var(--text-xs);color:var(--ink-2);}
+.game-when b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;}
+.game-cal{display:grid;place-items:center;width:32px;height:32px;margin:-4px 0 -4px auto;padding:0;border:0;border-radius:6px;background:none;color:var(--accent);cursor:pointer;}
+.game-cal:hover,.game-cal:focus-visible{background:var(--accent-bg);}
+.game-calendars:not(:empty){border-top:1px solid var(--line);margin-top:6px;padding-top:12px;}
+.game-calendars label{font-size:var(--text-sm);font-weight:600;}
+.cal-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+.cal-row .tab-btn{display:inline-flex;align-items:center;}
+.game-calendars #cal-status:empty{display:none;}
+@media (max-width:720px){.game-cal{width:44px;height:44px;margin-block:-8px;}}
 .game-story{grid-column:2;color:var(--ink-2);font-size:var(--text-xs);line-height:1.4;}
 .game-story b{color:var(--accent);font-weight:600;white-space:nowrap;}
 .game-story:hover b{text-decoration:underline;}

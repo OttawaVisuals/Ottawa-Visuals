@@ -81,8 +81,14 @@ function renderSeasonGames(today = new Date().toLocaleDateString('en-CA', { time
     const t = (TEASERS || {})[g.id];
     return `<a class="game-story" href="${gameHref(g.id)}">${esc(t ? t.odd : 'Shot replay and oddest stat')} <b>See the game</b></a>`;
   };
-  const row = (g, tag) => `<div class="season-game"><span class="game-date">${esc(day(g.date))}</span>
-    <span class="game-sides">${side(g.away, g.away_score, g.away_score > g.home_score)}<span class="game-at">at</span>${side(g.home, g.home_score, g.home_score > g.away_score)}${tag ? `<span class="game-tag">${esc(tag)}</span>` : ''}</span>${story(g)}</div>`;
+  const cal = window.gameCalendar;
+  const city = code => (teams[code] || {}).city || code;
+  // A game still to come gets its date in the reader's time zone, start time and arena.
+  const ahead = g => cal && g.home_score == null && !cal.over(g) && g.date >= today;
+  const date = g => !ahead(g) ? day(g.date) : cal.date(g) === cal.today(g) ? 'Today'
+    : new Date(cal.date(g) + 'T12:00:00Z').toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const row = (g, tag) => `<div class="season-game"><span class="game-date">${esc(date(g))}</span>
+    <span class="game-sides">${side(g.away, g.away_score, g.away_score > g.home_score)}<span class="game-at">at</span>${side(g.home, g.home_score, g.home_score > g.away_score)}${tag ? `<span class="game-tag">${esc(tag)}</span>` : ''}</span>${ahead(g) ? cal.details(g, `${city(g.away)} at ${city(g.home)}`) : story(g)}</div>`;
 
   const played = Object.values(GAMES).flat()
     .map(g => ({ id: String(g.game_id), date: iso(g.date), home: g.home_code, away: g.away_code, home_score: g.home_score, away_score: g.away_score, ot: g.ot }))
@@ -90,14 +96,17 @@ function renderSeasonGames(today = new Date().toLocaleDateString('en-CA', { time
   const done = new Set(played.map(g => g.id));
   const schedule = ((ELO && ELO.upcoming) || []).filter(g => !done.has(String(g.game_id)));
   // Played since the last data refresh, so there is no score yet.
-  const waiting = schedule.filter(g => g.date < today).reverse();
+  const late = g => g.date < today || (cal && cal.over(g));
+  const waiting = schedule.filter(late).reverse();
   document.getElementById('latest-results').innerHTML =
     waiting.slice(0, 4).map(g => row(g, 'Score not in yet')).join('') + played.slice(0, 5).map(g => row(g, g.ot)).join('');
-  const next = schedule.filter(g => g.date >= today).slice(0, 5);
+  const next = schedule.filter(g => !late(g)).slice(0, 5);
   document.getElementById('next-games').innerHTML = next.length ? next.map(g => row(g)).join('')
     : `<p class="note">${!ELO ? 'The schedule could not be loaded.' : waiting.length ? 'Waiting for the next schedule refresh.' : 'No games on the schedule right now.'}</p>`;
   document.getElementById('games-note').textContent =
-    `Scores and schedule are refreshed once a day; last refresh ${day(META.generated_at.slice(0, 10))}. OT = overtime, SO = shootout.`;
+    `Scores and schedule are refreshed once a day; last refresh ${day(META.generated_at.slice(0, 10))}. Start times are in your time zone. OT = overtime, SO = shootout.`;
+  const box = document.getElementById('game-calendars');
+  if (cal && box && next.length) cal.subscribe(box, (META.teams_by_season[META.current_season_id] || []).filter(t => t.code !== 'TBD'));
 }
 
 function renderGoalsChart(seasonId) {

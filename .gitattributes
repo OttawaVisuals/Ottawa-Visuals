@@ -1,3 +1,6 @@
 # Shell scripts must use LF endings or the shebang breaks on Linux/Pi
 # (e.g. "bad interpreter: /usr/bin/env bash^M").
 *.sh text eol=lf
+
+# Calendar files must keep their CRLF line endings.
+*.ics -text

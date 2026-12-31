@@ -70,12 +70,14 @@
   function nextGame(code) {
     const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
     const played = new Set(Object.values(GAMES).flat().map(g => String(g.game_id)));
-    const g = ((ELO && ELO.upcoming) || []).find(x => x.date >= today && !played.has(String(x.game_id)) && (x.home === code || x.away === code));
+    const g = ((ELO && ELO.upcoming) || []).find(x => x.date >= today && !played.has(String(x.game_id)) && !window.gameCalendar.over(x) && (x.home === code || x.away === code));
     if (!g) return '';
     const other = teams.find(t => t.code === (g.home === code ? g.away : g.home));
-    const when = g.date === today ? 'today'
-      : new Date(g.date + 'T12:00:00Z').toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
-    return `Next: ${g.home === code ? 'home to' : 'away at'} ${other ? other.city : ''}, ${when}`;
+    const cal = window.gameCalendar;
+    const day = cal.date(g);
+    const when = day === cal.today(g) ? 'today'
+      : new Date(day + 'T12:00:00Z').toLocaleDateString('en-CA', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+    return `Next: ${g.home === code ? 'home to' : 'away at'} ${other ? other.city : ''}, ${when}${g.start ? ', ' + cal.time(g) : ''}`;
   }
 
   function panel(team) {
