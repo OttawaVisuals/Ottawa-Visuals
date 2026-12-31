@@ -82,6 +82,7 @@ PAGES = {
     "Mortgage/mortgage.html": ("mortgage", True),
     "Weather/weather.html": ("weather", True),
     "PWHL/pwhl.html": ("hockey", True),
+    "PWHL/guide.html": ("hockey", True),
     "PWHL/teams.html": ("hockey", True),
     "PWHL/players.html": ("hockey", True),
     "PWHL/superlatives.html": ("hockey", True),

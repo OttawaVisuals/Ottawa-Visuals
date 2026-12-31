@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>New to the PWHL? A fan guide — Ottawa Visuals</title>
+<meta name="description" content="A plain-language guide to the PWHL for new fans: how games and points work, the rules only this league has, and the 2026-27 playoff format."/>
+<!-- link preview: assets/build_previews.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ottawa Visuals">
+<meta property="og:title" content="New to the PWHL? A fan guide — Ottawa Visuals">
+<meta property="og:description" content="A plain-language guide to the PWHL for new fans: how games and points work, the rules only this league has, and the 2026-27 playoff format.">
+<meta property="og:image" content="https://ottawavisuals.github.io/Ottawa-Visuals/assets/previews/hockey.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration with the words: PWHL stats, teams and players">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /link preview -->
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<link rel="icon" type="image/png" href="../assets/img/avatar.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="pwhl-teams.js?v=usability-1"></script>
+<script src="pwhl-core.js?v=guide-20261231"></script>
+<script src="pwhl-sections.js?v=calendar-20261231"></script>
+<script>
+// Apply theme before render to avoid a wrong-theme flash.
+(function(){
+  var t; try { t = localStorage.getItem('ov-theme'); } catch(e){}
+  if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<link rel="stylesheet" href="pwhl.css?v=calendar-20261231">
+<link rel="stylesheet" href="pwhl-guide.css?v=guide-1">
+<!-- Shared Retrofit-style theme: re-points this page's tokens + top bar; adds light/dark/colour-blind switch -->
+<link rel="stylesheet" href="../assets/site-theme.css?v=a11y-20261103">
+<script src="../assets/site-theme.js?v=share-20261103"></script>
+<script defer src="../assets/author-credit.js?v=audit-20261103"></script>
+</head>
+<body>
+
+<div id="pwhl-header"></div>
+<script>PWHL.header('guide');</script>
+
+<main class="report guide-page">
+  <div class="hero">
+    <span class="eyebrow">PWHL · New fan guide</span>
+    <h1>New to the PWHL? Start here</h1>
+    <p>How games, points and playoffs work, in about five minutes. No hockey knowledge needed. This is an unofficial fan guide to the 2026-27 season.</p>
+    <nav class="guide-jump" aria-label="On this page"><a href="#game">One game</a><a href="#points">Points</a><a href="#rules">Odd rules</a><a href="#playoffs">Playoffs</a><a href="#words">Hockey words</a></nav>
+  </div>
+  <div id="load-error">Today's standings could not load. The rules below still apply.</div>
+
+  <div class="section">
+    <div class="section-head"><div><h2 class="ov-section-marker" style="--ov-marker-art:url('../assets/report-art/hockey.webp');">The short version</h2></div></div>
+    <div class="guide-facts">
+      <div class="card"><b>12 teams</b><p>Six in the East, six in the West. Each plays 30 games, from December to April.</p></div>
+      <div class="card"><b>60 minutes</b><p>Three 20-minute periods. Most goals wins.</p></div>
+      <div class="card"><b>3 points</b><p>For winning in 60 minutes. Needing extra time to win is worth 2.</p></div>
+      <div class="card"><b>8 teams</b><p>Four from each conference make the playoffs and chase the Walter Cup.</p></div>
+    </div>
+  </div>
+
+  <div class="section" id="game">
+    <div class="section-head"><div><h2 class="ov-section-marker" style="--ov-marker-art:url('../assets/report-art/hockey.webp');">One game, start to finish</h2><p>What happens after a tie depends on the time of year.</p></div>
+      <div class="tabs" id="game-tabs" role="group" aria-label="Type of game"></div></div>
+    <div class="card"><ol class="game-strip" id="game-strip"></ol><p id="game-strip-text" aria-live="polite"></p></div>
+  </div>
+
+  <div class="section" id="points">
+    <div class="section-head"><div><h2 class="ov-section-marker" style="--ov-marker-art:url('../assets/report-art/hockey.webp');">How teams earn points</h2><p>Points decide the standings. Pick how a game ended.</p></div>
+      <div class="tabs" id="points-tabs" role="group" aria-label="How the game ended"></div></div>
+    <div class="card">
+      <div class="points" aria-live="polite"><div class="win"><span>Winner gets</span><b id="points-win">3</b></div><div><span>Loser gets</span><b id="points-lose">0</b></div></div>
+      <p id="points-text"></p>
+      <p class="note" id="extra-share"></p>
+    </div>
+  </div>
+
+  <div class="section" id="rules">
+    <div class="section-head"><div><h2 class="ov-section-marker" style="--ov-marker-art:url('../assets/report-art/hockey.webp');">The odd rules</h2><p>Rules that may surprise you, even if you watch other hockey.</p></div></div>
+    <div class="guide-rules">
+      <div class="card wide"><span class="tag">Penalties</span><h3>The jailbreak</h3>
+        <p>A player who breaks a rule usually sits out for two minutes, and her team plays one short. If that team scores anyway, she gets out right away.</p>
+        <div class="jail"><span class="jail-ice" id="jail-ice" role="img"></span><span class="jail-clock" id="jail-clock"></span><button type="button" class="tab-btn active" id="jail-button"></button><p id="jail-text" aria-live="polite"></p></div>
+        <p class="note">Teams scored 41 goals while short-handed in the first three regular seasons: about one every seven games.</p></div>
+      <div class="card"><span class="tag">Penalties</span><h3>No Escape</h3><p>When a team takes a penalty, the players on the ice have to stay there until after the next faceoff. Tired legs and all.</p></div>
+      <div class="card"><span class="tag">Playoffs</span><h3>Pick your opponent</h3><p>The first-place team in each conference chooses who it plays in the first round: third or fourth place. Choose badly and everyone remembers.</p></div>
+      <div class="card"><span class="tag">Draft</span><h3>The Gold Plan</h3><p>Once a team is out of the playoff race, its points start counting toward the draft. The non-playoff team that earns the most picks first among them, so losing on purpose doesn't pay.</p></div>
+      <div class="card"><span class="tag">New this season</span><h3>High sticks are fine, for the puck</h3><p>A player can knock the puck out of the air with her stick above her shoulders, and even score that way. Hitting another player up high is still a penalty.</p></div>
+      <div class="card full"><span class="tag">Contact</span><h3>Yes, they can hit</h3><p>Body checking is allowed when the player is going for the puck. Hits from the blind side, jumping into someone and hits to the head are penalties. A head hit is called as a major penalty and an ejection by default, then automatically reviewed on video.</p></div>
+    </div>
+  </div>
+
+  <div class="section" id="playoffs">
+    <div class="section-head"><div><h2 class="ov-section-marker" style="--ov-marker-art:url('../assets/report-art/hockey.webp');">How the playoffs work</h2><p>New for 2026-27: eight teams and three rounds, up from four teams and two.</p></div></div>
+    <div id="today" hidden>
+      <div class="section">
+        <div><h3 id="today-title"></h3><p class="note" id="today-text"></p></div>
+        <div class="guide-confs" id="guide-confs"></div>
+        <div class="card"><div class="card-title">Your bracket</div><div class="guide-bracket" id="guide-bracket" aria-live="polite"></div></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><div class="card-title">The three rounds</div>
+        <ul class="picks"><li><b>First round:</b> four series, first to 2 wins.</li><li><b>Conference finals:</b> East and West each crown a winner, first to 3 wins.</li><li><b>Walter Cup Finals:</b> East against West, first to 3 wins.</li></ul></div>
+      <div class="card"><div class="card-title">Has picking an opponent worked?</div>
+        <p>Once in three tries.</p>
+        <ul class="picks"><li><b>2024:</b> Toronto picked Minnesota and lost, 3 games to 2. Minnesota won the Cup.</li><li><b>2025:</b> Montréal picked Ottawa and lost, 3 games to 1.</li><li><b>2026:</b> Montréal picked Minnesota, won 3 games to 2, then won the Cup.</li></ul></div>
+    </div>
+    <details class="card"><summary>What if two teams have the same points?</summary>
+      <ol><li>Fewer games played (only matters during the season)</li><li>More wins in 60 minutes</li><li>More wins in 60 minutes or overtime</li><li>More wins of any kind</li><li>More points in games against each other</li><li>Better goal difference</li><li>More goals scored</li></ol>
+      <p class="note">The table above skips step 5, so a very close tie can look different from the league's.</p></details>
+  </div>
+
+  <div class="section" id="words">
+    <div class="section-head"><div><h2 class="ov-section-marker" style="--ov-marker-art:url('../assets/report-art/hockey.webp');">Hockey words you'll hear</h2></div></div>
+    <div class="card"><dl class="words">
+      <div><dt>Power play</dt><dd>Having more players on the ice because the other team has a penalty.</dd></div>
+      <div><dt>Penalty kill</dt><dd>The other side of that: surviving while short a player.</dd></div>
+      <div><dt>Short-handed goal</dt><dd>Scoring while short a player. In the PWHL, that's a jailbreak.</dd></div>
+      <div><dt>Offside</dt><dd>The puck has to cross the blue line into the attacking end before any attacker does.</dd></div>
+      <div><dt>Icing</dt><dd>Shooting the puck from your own half all the way past the other team's goal line. Play stops and comes back to your end, and your tired players can't change.</dd></div>
+      <div><dt>Faceoff</dt><dd>The puck drop between two players that starts play.</dd></div>
+      <div><dt>Shift</dt><dd>A short burst on the ice before swapping with a fresh teammate. Swaps happen while play goes on.</dd></div>
+      <div><dt>Empty net</dt><dd>A losing team can swap its goalie for an extra attacker near the end. Risky, and fun.</dd></div>
+      <div><dt>Hat trick</dt><dd>Three goals by one player in one game.</dd></div>
+      <div><dt>Assist</dt><dd>A pass that led to a goal. Up to two players get one, and it counts the same as a goal in a player's points.</dd></div>
+      <div><dt>Shutout</dt><dd>A goalie doesn't let in a single goal.</dd></div>
+      <div><dt>Walter Cup</dt><dd>The championship trophy.</dd></div>
+    </dl></div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><div><h2 class="ov-section-marker" style="--ov-marker-art:url('../assets/report-art/hockey.webp');">Now pick a team</h2><p>The best way in is to have someone to cheer for.</p></div></div>
+    <div class="explore">
+      <a href="pwhl.html#team-pick"><b>Pick your team</b><span>The home page puts on its colours and digs up its oddities.</span></a>
+      <a href="pwhl.html#season-now"><b>Find a game to watch</b><span>Next games in your time zone, with a calendar you can add.</span></a>
+      <a href="game.html"><b>See the latest game</b><span>Every shot replayed, plus an award nobody asked for.</span></a>
+    </div>
+    <p class="note">Rules checked December 31, 2026 against the league's <a class="inline" href="https://www.thepwhl.com/en/beginners-guide">beginner's guide</a>, <a class="inline" href="https://www.thepwhl.com/en/news/2026/october/02/pwhl-announces-2026-27-regular-season-schedule">playoff format</a>, <a class="inline" href="https://www.thepwhl.com/en/playoff-tiebreaker-procedure">tiebreakers</a>, and rule announcements for <a class="inline" href="https://www.thepwhl.com/en/news/2024/january/01/professional-womens-hockey-league-pwhl-announces-inaugural-season-rulebook">2024</a>, <a class="inline" href="https://www.thepwhl.com/en/news/2024/november/19/pwhl-announces-rule-innovations-key-dates-for-season-two">2024-25</a> and <a class="inline" href="https://www.thepwhl.com/en/news/2026/november/05/pwhl-announces-rulebook-updates-officiating-team-for-2026-27-season">2026-27</a>. For the exact wording, see the <a class="inline" href="https://www.thepwhl.com/en/rules">official rulebook</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <span>Ottawa Visuals</span>
+  <span>Unofficial fan project, not affiliated with the PWHL · Data: PWHL / HockeyTech</span>
+</footer>
+
+<script src="guide.js?v=guide-1"></script>
+</body>
+</html>

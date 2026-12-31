@@ -25,6 +25,7 @@ through" date) and remembers the season you picked (`?season=` / localStorage).
 | `recap.html` | Replay of each regular season, up to 75 seconds long, through playoffs and the champion finale; the season in progress gains a frame per game date (its playoffs wait for a bracket that fits the 2026-27 format), with modeled routes, playoff bracket, game highlights, counters and team trends |
 | `origins.html` | Origins and oddities: players per country, province and state (total and per capita), smallest hometowns, same-town teammates, birthday twins, home-to-arena distance, plus the zoomable birthplace map with season selector |
 | `movement.html` | Player movement: a team network (one dot per player-team, one directional line per move between clubs) and a map view, with a team filter and period selector |
+| `guide.html`, `guide.js`, `pwhl-guide.css` | New fan guide: games, points, unusual rules and the 2026-27 playoff format, with today's seeds. Rules are written by hand: re-check them against thepwhl.com each fall and update the "Rules checked" date |
 | `methodology.html` | Data sources, stat definitions, known coverage limits and league shot patterns |
 
 ## Layout

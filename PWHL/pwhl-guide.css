@@ -1,0 +1,85 @@
+/* New fan guide (guide.html). Tokens and cards come from pwhl.css. */
+.guide-jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.guide-jump a{padding:8px 14px;border:1px solid var(--line-2);border-radius:999px;background:var(--bg-2);font-size:var(--text-sm);font-weight:600;}
+.guide-jump a:hover{border-color:var(--accent);color:var(--accent);}
+.guide-page .section{scroll-margin-top:110px;gap:12px;}
+.guide-page .card p,.guide-page .card li{color:var(--ink-2);font-size:var(--text-md);line-height:1.55;}
+.guide-page a.inline{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
+.guide-page .tab-btn{min-height:40px;padding:8px 14px;font-size:var(--text-sm);}
+.guide-facts,.guide-rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.guide-rules{grid-template-columns:repeat(3,minmax(0,1fr));}
+.guide-facts .card,.guide-rules .card{padding:16px;}
+.guide-facts b{display:block;font-family:var(--font-display);font-size:30px;line-height:1.1;margin-bottom:6px;font-weight:600;}
+.guide-rules h3{font-size:var(--text-lg);margin-bottom:4px;}
+.guide-rules .tag{display:inline-block;margin-bottom:8px;padding:2px 9px;border-radius:999px;background:var(--accent-bg);color:var(--accent);font-size:var(--text-xs);font-weight:600;}
+.guide-rules .wide{grid-column:span 2;}
+.guide-rules .full{grid-column:1/-1;}
+
+/* Points */
+.points{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 10px;}
+.points div{padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--bg-3);}
+.points span{display:block;color:var(--ink-2);font-size:var(--text-sm);}
+.points b{font-family:var(--font-display);font-size:44px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums;}
+.points .win{border-color:var(--accent);}
+
+/* One game, as a strip of blocks */
+.game-strip{display:flex;gap:6px;margin:14px 0 10px;padding:0;list-style:none;}
+.game-strip li{flex:4;min-width:0;padding:12px;border-radius:8px;background:var(--bg-3);border:1px solid var(--line);}
+.game-strip li.extra{flex:3;border-style:dashed;border-color:var(--accent);}
+.game-strip b{display:block;color:var(--ink);}
+.game-strip span{font-size:var(--text-sm);}
+
+/* Jailbreak demo */
+.jail{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--bg-3);}
+.jail-ice{display:flex;align-items:center;gap:6px;}
+.jail-ice i{width:18px;height:18px;border-radius:50%;background:var(--accent);transition:transform .4s,opacity .4s;}
+.jail-ice i.other{background:var(--ink-3);}
+.jail-ice i.boxed{border:2px dashed var(--accent);background:none;opacity:.7;}
+.jail-ice em{margin:0 6px;font-style:normal;font-size:var(--text-sm);color:var(--ink-3);}
+.jail-clock{font-family:var(--font-display);font-size:26px;font-variant-numeric:tabular-nums;}
+.jail p{flex-basis:100%;}
+@media (prefers-reduced-motion:reduce){.jail-ice i{transition:none;}}
+
+/* Playoffs */
+.guide-confs{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.seed-list{list-style:none;margin:0;padding:0;}
+.seed-list li{display:grid;grid-template-columns:20px 24px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 6px;border-top:1px solid var(--line);}
+.seed-list li:first-child{border-top:0;}
+.seed-list li.cut{border-top:2px dashed var(--accent);}
+.seed-list li.out{opacity:.72;}
+.seed-list li.fav{background:var(--accent-bg);border-radius:6px;}
+.seed-list img{width:22px;height:22px;object-fit:contain;}
+.seed-list a:hover{color:var(--accent);}
+.seed-list .pts{font-variant-numeric:tabular-nums;font-size:var(--text-sm);}
+.picker{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
+.picker .tabs{margin-top:8px;}
+.guide-bracket{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:4px;}
+.guide-bracket h3{font-size:var(--text-md);}
+.guide-bracket h3 small{display:block;font-weight:400;color:var(--ink-3);font-size:var(--text-xs);}
+.guide-bracket .round{display:flex;flex-direction:column;gap:10px;justify-content:space-around;}
+.guide-bracket .round-games{flex:1;display:flex;flex-direction:column;gap:10px;justify-content:space-around;}
+.match{border:1px solid var(--line);border-radius:8px;background:var(--bg-3);overflow:hidden;}
+.match span{display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:var(--text-sm);}
+.match span+span{border-top:1px solid var(--line);}
+.match span.pending{color:var(--ink-3);}
+.match img{width:20px;height:20px;object-fit:contain;}
+.picks{margin:8px 0 0;padding-left:18px;}
+.picks li{margin-bottom:4px;}
+
+.words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 22px;margin:0;}
+.words dt{font-weight:600;color:var(--ink);}
+.words dd{margin:2px 0 0;color:var(--ink-2);font-size:var(--text-sm);line-height:1.5;}
+.guide-page details summary{cursor:pointer;font-weight:600;min-height:32px;}
+.guide-page details ol{margin:8px 0 0;padding-left:22px;}
+
+@media (max-width:900px){
+  .guide-facts,.guide-rules,.words{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:640px){
+  .guide-rules,.guide-confs,.words,.guide-bracket{grid-template-columns:1fr;}
+  .guide-rules .wide{grid-column:auto;}
+  .guide-facts b{font-size:24px;}
+  .guide-facts .card{padding:12px;}
+  .game-strip{flex-direction:column;}
+  .guide-page .tab-btn,.guide-jump a{min-height:44px;display:inline-flex;align-items:center;}
+}

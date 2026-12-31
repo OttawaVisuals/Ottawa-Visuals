@@ -83,6 +83,7 @@ document.addEventListener('error', event => {
 // ---------------------------------------------------------------- header
 PWHL.PAGES = [
   ['home', 'pwhl.html', 'Home'],
+  ['guide', 'guide.html', 'New fan guide'],
   ['teams', 'teams.html', 'Teams'],
   ['players', 'players.html', 'Players'],
   ['superlatives', 'superlatives.html', 'Superlatives'],
